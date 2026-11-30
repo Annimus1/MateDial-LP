@@ -1,0 +1,65 @@
+---
+interface PartnerLogo {
+  name: string;
+  src: string;
+  width: number;
+  height: number;
+}
+
+interface Props {
+  label?: string;
+  partners?: PartnerLogo[];
+}
+
+const defaultPartners: PartnerLogo[] = [
+  { name: "Keller Williams", src: "/images/KellerWilliams_Infor_KW_RGB.png", width: 75, height: 34 },
+  { name: "SERHANT.", src: "/images/KellerWilliams_Infor_KW_RGB.png", width: 125, height: 22 },
+  { name: "Coldwell Banker", src: "/images/KellerWilliams_Infor_KW_RGB.png", width: 146, height: 20 },
+  { name: "Century 21", src: "/images/KellerWilliams_Infor_KW_RGB.png", width: 158, height: 17 },
+  { name: "eXp Realty", src: "/images/KellerWilliams_Infor_KW_RGB.png", width: 65, height: 34 },
+  { name: "Luxury Collective", src: "/images/KellerWilliams_Infor_KW_RGB.png", width: 160, height: 18 },
+  { name: "Compass", src: "/images/KellerWilliams_Infor_KW_RGB.png", width: 148, height: 20 },
+];
+
+const { label = "Trusted by agents and teams at", partners = defaultPartners } = Astro.props;
+---
+
+<section
+  aria-label="Brokerages our users work at"
+  class="overflow-hidden border-y border-[#E2E8F0] bg-[#FFFFFF] py-6"
+>
+  <p class="mb-4 px-5 text-center text-lg font-semibold tracking-[0.22em] text-[#64748B] uppercase">
+    {label}
+  </p>
+
+  <div class="overflow-hidden">
+    <div class="animate-marquee flex w-max" style="--marquee-duration: 55s;">
+      <div class="flex shrink-0 items-center gap-12 pr-12 md:gap-16 md:pr-16">
+        {partners.map((partner) => (
+          <img
+            src={partner.src}
+            alt={partner.name}
+            width={partner.width}
+            height={partner.height}
+            loading="lazy"
+            decoding="async"
+            class="max-w-none opacity-60 grayscale transition hover:opacity-90"
+          />
+        ))}
+      </div>
+      <div aria-hidden="true" class="flex shrink-0 items-center gap-12 pr-12 md:gap-16 md:pr-16">
+        {partners.map((partner) => (
+          <img
+            src={partner.src}
+            alt=""
+            width={partner.width}
+            height={partner.height}
+            loading="lazy"
+            decoding="async"
+            class="max-w-none opacity-60 grayscale"
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
