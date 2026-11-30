@@ -1,0 +1,41 @@
+---
+interface Props {
+  kicker?: string;
+}
+
+const { kicker = "Who it's built for" } = Astro.props;
+---
+
+<section
+  aria-labelledby="solutions-hero-heading"
+  class="relative overflow-clip border-b border-[#E2E8F0] bg-[#FDF7F2]"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-40 -right-32 h-128 w-[44rem] rounded-full bg-[#D3E3FD]/70 blur-3xl"
+  />
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -bottom-32 -left-32 h-96 w-[34rem] rounded-full bg-[#FCE4D8]/65 blur-3xl"
+  />
+
+  <div class="relative mx-auto max-w-360 px-5 py-14 lg:px-8 lg:py-24">
+    <p class="mb-5 text-base font-bold tracking-[0.2em] text-[#0052B4] uppercase">
+      {kicker}
+    </p>
+    <h1
+      id="solutions-hero-heading"
+      class="mb-6 break-words text-[2rem] leading-[0.95] font-black tracking-tight text-[#1E293B] uppercase min-[400px]:text-[2.5rem] sm:text-6xl lg:text-7xl"
+    >
+      <span class="block">Solutions for real estate</span>
+      <span class="block">teams</span>
+      <span class="block text-[#0052B4]">and outbound sales floors.</span>
+    </h1>
+    <p class="max-w-[60ch] text-base leading-relaxed text-[#64748B] sm:text-lg">
+      MateDial is built real estate–first, with dedicated workflows for investors
+      and wholesalers, and for call centers and home-services teams running outbound at
+      scale. Every plan runs multi-line dialing, caller ID protection, and campaign
+      management — pick the path that matches how your team prospects.
+    </p>
+  </div>
+</section>
