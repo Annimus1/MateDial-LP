@@ -1,0 +1,118 @@
+---
+const rowA = [
+  {
+    quote:
+      "“I just made a $288,000 assignment fee from your dialer. Biggest deal I've ever done. Couldn't believe it. The lead came straight from MateDial.”",
+    author: "Rawnie T.",
+  },
+  {
+    quote:
+      "“Angel, the new campaign change… holy crap. This must be what cavemen felt when they discovered fire. MateDial is crazy. We dramatically improved our call-to-connect ratio, significantly increased lead volume, and saw a major drop in missed answers from day one.”",
+    author: "Daniel K.",
+  },
+  {
+    quote:
+      "“High pickup rates and every session ends with leads or appointments. In one hour I had six inbound calls and I'm canceling my other dialers. Two listings closed, one under contract. If I stay consistent I'll take 10 listings a month!”",
+    author: "Noemie L. — Texas",
+  },
+  {
+    quote:
+      "“The dialer blew my expectations out of the water. We're locking contracts like never before, night and day difference!”",
+    author: "Nicholas N.",
+  },
+  {
+    quote:
+      "“Bro what the hell. This thing is flying. I talked to 40 people in just an hour and a half.”",
+    author: "Calvin R.",
+  },
+];
+
+const rowB = [
+  {
+    quote:
+      "“First day calling: 35 contacts in an hour and 15 minutes. One solid lead and great conversations!”",
+    author: "Eliseo C.",
+  },
+  {
+    quote:
+      "“The dialer is super fast. Eight leads in two hours. This is exactly what I needed for my business.”",
+    author: "Misael R.",
+  },
+  { quote: "“You weren't lying bro. This thing is fast, no time to breathe!”", author: "Diego J." },
+  { quote: "“My team is having an incredible experience with MateDial.”", author: "Tez A." },
+  {
+    quote:
+      "“MateDial is a superior dialer. We tried it today and it went so freaking good!”",
+    author: "Anonymous User",
+  },
+  {
+    quote:
+      "“Yes sir, all good. MateDial just won't quit. The call speed is incredibly fast.”",
+    author: "Cold Call Chat Group",
+  },
+];
+---
+
+<section
+  id="testimonials"
+  aria-labelledby="quotes-heading"
+  class="overflow-hidden border-y border-[#E2E8F0] bg-[#FFFFFF] py-16 lg:py-20"
+>
+  <header class="mx-auto mb-9 max-w-[90rem] px-5 lg:px-8">
+    <p class="mb-4 text-base font-bold tracking-[0.2em] text-[#E65C2E] uppercase">
+      In their words
+    </p>
+    <h2
+      id="quotes-heading"
+      class="text-4xl leading-none font-extrabold tracking-tight text-[#1E293B] uppercase sm:text-5xl"
+    >
+      Straight from the floor.
+    </h2>
+  </header>
+
+  <div class="overflow-hidden">
+    <div class="animate-marquee flex w-max" style="--marquee-duration: 90s;">
+      {[0, 1].map((copy) => (
+        <div
+          aria-hidden={copy === 1 ? "true" : undefined}
+          class="flex shrink-0 items-stretch gap-4 pr-4"
+        >
+          {rowA.map((item) => (
+            <figure class="flex w-[min(78vw,26.25rem)] shrink-0 flex-col justify-between gap-3.5 rounded-[20px] border border-[#E2E8F0] bg-[#FDF7F2] px-6 py-6">
+              <blockquote class="text-base leading-relaxed text-[#1E293B]">
+                {item.quote}
+              </blockquote>
+              <figcaption class="flex items-center gap-2.5 text-base font-bold tracking-wide text-[#0052B4]">
+                <span class="h-2 w-2 shrink-0 rounded-full bg-[#0052B4]" />
+                {item.author}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="mt-4 overflow-hidden">
+    <div class="animate-marquee flex w-max" style="--marquee-duration: 110s;">
+      {[0, 1].map((copy) => (
+        <div
+          aria-hidden={copy === 1 ? "true" : undefined}
+          class="flex shrink-0 items-stretch gap-4 pr-4"
+        >
+          {rowB.map((item) => (
+            <figure class="flex w-[min(78vw,26.25rem)] shrink-0 flex-col justify-between gap-3.5 rounded-[20px] border border-[#E2E8F0] bg-[#FDF7F2] px-6 py-6">
+              <blockquote class="text-base leading-relaxed text-[#1E293B]">
+                {item.quote}
+              </blockquote>
+              <figcaption class="flex items-center gap-2.5 text-base font-bold tracking-wide text-[#E65C2E]">
+                <span class="h-2 w-2 shrink-0 rounded-full bg-[#E65C2E]" />
+                {item.author}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

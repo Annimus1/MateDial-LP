@@ -1,0 +1,129 @@
+---
+interface VideoItem {
+  id: string;
+  title: string;
+  tag: string;
+  thumbnail: string;
+  featured?: boolean;
+}
+
+interface Props {
+  videos?: VideoItem[];
+}
+
+const defaultVideos: VideoItem[] = [
+  {
+    id: "YRoO_Ja36CQ",
+    title: "Customer Success Story",
+    tag: "Video testimonial",
+    thumbnail: "/assets/hqdefault.jpg",
+    featured: true,
+  },
+  {
+    id: "tbrPd7jr_gI",
+    title: "Real Results with MateDial",
+    tag: "Video testimonial",
+    thumbnail: "/assets/hqdefault-1.jpg",
+    featured: false,
+  },
+  {
+    id: "F-euhMqjs1E",
+    title: "Sales Team Transformation",
+    tag: "Video testimonial",
+    thumbnail: "/assets/hqdefault-2.jpg",
+    featured: false,
+  },
+];
+
+const { videos = defaultVideos } = Astro.props;
+---
+
+<section id="videos" aria-labelledby="videos-heading" class="pb-20 lg:pb-28">
+  <div class="mx-auto max-w-360
+   px-5 lg:px-8">
+    <header class="mb-9 flex flex-wrap items-baseline justify-between gap-4">
+      <h2
+        id="videos-heading"
+        class="text-3xl font-extrabold tracking-tight text-[#1E293B] uppercase sm:text-[2.5rem]"
+      >
+        Watch the proof.
+      </h2>
+      <a
+        href="#testimonials"
+        class="text-base font-semibold text-[#0052B4] no-underline hover:text-[#E65C2E]"
+      >
+        All testimonials <span aria-hidden="true">→</span>
+      </a>
+    </header>
+
+    <ul class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
+      {videos.map((video) => (
+        <li class={!video.featured ? "lg:mt-10" : ""}>
+          <figure class="m-0 grid gap-3.5 transition-transform duration-300 hover:-translate-y-1">
+            <div
+              data-yt-lite
+              data-video-id={video.id}
+              data-video-title={video.title}
+              class="relative aspect-video overflow-hidden rounded-[22px] border border-[#E2E8F0] bg-[#1E293B] shadow-md"
+            >
+              <button
+                type="button"
+                aria-label={`Play: ${video.title}`}
+                class="yt-play group relative block h-full w-full cursor-pointer border-0 bg-transparent p-0"
+              >
+                <img
+                  src={video.thumbnail}
+                  alt={video.title}
+                  width={480}
+                  height={360}
+                  loading="lazy"
+                  class="h-full w-full object-cover"
+                />
+                <span
+                  aria-hidden="true"
+                  class="absolute top-1/2 left-1/2 -mt-7 -ml-7 flex h-14 w-14 items-center justify-center rounded-full border border-white/80 bg-[#1E293B]/60 backdrop-blur-xs transition group-hover:scale-110 group-hover:bg-[#0052B4]"
+                >
+                  <span class="ml-1 border-y-[9px] border-l-15 border-y-transparent border-l-white" />
+                </span>
+              </button>
+            </div>
+            <figcaption class="grid gap-1">
+              <span class="text-base font-bold tracking-[0.14em] text-[#E65C2E] uppercase">
+                {video.tag}
+              </span>
+              <span
+                class={`font-bold text-[#1E293B] ${
+                  video.featured ? "text-xl" : "text-[1.0625rem]"
+                }`}
+              >
+                {video.title}
+              </span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll("[data-yt-lite]").forEach((container) => {
+    const el = container as HTMLElement;
+    el.querySelector(".yt-play")?.addEventListener(
+      "click",
+      () => {
+        const videoId = el.dataset.videoId;
+        const title = el.dataset.videoTitle || "Video testimonial";
+        if (!videoId) return;
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`;
+        iframe.allow = "autoplay; encrypted-media";
+        iframe.allowFullscreen = true;
+        iframe.title = title;
+        iframe.className = "absolute inset-0 h-full w-full border-0";
+        el.replaceChildren(iframe);
+      },
+      { once: true }
+    );
+  });
+</script>
