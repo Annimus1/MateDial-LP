@@ -1,1 +1,55 @@
 @import "tailwindcss";
+
+html {
+  font-size: 100%;
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-left var(--marquee-duration, 60s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-pause:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+    transform: none;
+  }
+}
+
+:root {
+  /* Marca */
+  --color-primary: #0052B4;
+  --color-secondary: #E65C2E;
+
+  /* Fondos */
+  --bg-canvas: #FDF7F2;
+  --bg-surface: #FFFFFF;
+
+  /* Acentos suaves */
+  --accent-blue-soft: #D3E3FD;
+  --accent-orange-soft: #FCE4D8;
+
+  /* Textos y bordes */
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  --border-subtle: #E2E8F0;
+}
