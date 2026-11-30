@@ -1,0 +1,109 @@
+---
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+const faqs: FaqItem[] = [
+  {
+    question: "How many lines can MateDial call at once?",
+    answer:
+      "Standard plans support up to 14 simultaneous lines per agent, with line pooling across agents in shared sessions. Enterprise plans remove the line cap so high-volume teams can dial 30+ lines per agent when list depth and staffing support it.",
+  },
+  {
+    question: "How many caller IDs does MateDial include?",
+    answer:
+      "Each seat gets its own number pool: 35 caller IDs per seat on Starter and 100 caller IDs per seat on Standard and above, paired with automatic rotation and reputation monitoring.",
+  },
+  {
+    question: "Does MateDial integrate with Follow Up Boss?",
+    answer:
+      "Yes. Follow Up Boss is supported with two-way sync so call outcomes push into Follow Up Boss while contact and stage updates pull back automatically.",
+  },
+  {
+    question: "What CRMs does MateDial integrate with?",
+    answer:
+      "In addition to two-way Follow Up Boss sync, teams connect GoHighLevel, Salesforce, HubSpot, and thousands of other apps via one-way Zapier flows or custom webhooks, plus MyPlusLeads lead ingestion.",
+  },
+  {
+    question: "Does MateDial protect against spam-flagged numbers?",
+    answer:
+      "MateDial includes caller ID rotation, reputation monitoring, spam-likely risk detection, and optional CNAM and carrier registration to help keep numbers healthy.",
+  },
+  {
+    question: "Who is MateDial for?",
+    answer:
+      "It is built for real estate agents, investors and wholesalers, home-services teams, and outbound sales floors looking for fast multi-line calling in the browser.",
+  },
+];
+---
+
+<section
+  id="faq"
+  aria-labelledby="faq-heading"
+  class="border-t border-[#E2E8F0] bg-[#FDF7F2] py-20 lg:py-28"
+>
+  <div class="mx-auto max-w-360 px-5 lg:px-8">
+    <p class="mb-4 text-base font-bold tracking-[0.2em] text-[#E65C2E] uppercase">
+      FAQ
+    </p>
+    <h2
+      id="faq-heading"
+      class="mb-10 text-4xl leading-[0.95] font-black tracking-tight text-[#1E293B] uppercase sm:text-5xl"
+    >
+      Common questions.
+    </h2>
+
+    <div class="grid gap-3">
+      {faqs.map((faq, idx) => (
+        <div
+          data-faq-item
+          class="overflow-hidden rounded-[18px] border border-[#E2E8F0] bg-[#FFFFFF]"
+        >
+          <button
+            type="button"
+            data-faq-trigger
+            aria-expanded="false"
+            aria-controls={`faq-panel-${idx}`}
+            class="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left text-base font-bold text-[#1E293B] transition hover:bg-[#FCE4D8]/25"
+          >
+            <span>{faq.question}</span>
+            <span
+              data-faq-icon
+              aria-hidden="true"
+              class="shrink-0 text-lg font-bold text-[#0052B4] transition-transform duration-200"
+            >
+              +
+            </span>
+          </button>
+          <div
+            id={`faq-panel-${idx}`}
+            data-faq-panel
+            hidden
+            class="border-t border-[#E2E8F0] bg-[#FDF7F2]/60 px-6 py-4 text-base leading-relaxed text-[#64748B]"
+          >
+            {faq.answer}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll("[data-faq-item]").forEach((item) => {
+    const trigger = item.querySelector("[data-faq-trigger]");
+    const panel = item.querySelector("[data-faq-panel]") as HTMLElement | null;
+    const icon = item.querySelector("[data-faq-icon]");
+
+    trigger?.addEventListener("click", () => {
+      const isOpen = trigger.getAttribute("aria-expanded") === "true";
+      trigger.setAttribute("aria-expanded", String(!isOpen));
+      if (panel) panel.hidden = isOpen;
+      if (icon) {
+        icon.textContent = isOpen ? "+" : "−";
+        icon.classList.toggle("text-[#E65C2E]", !isOpen);
+      }
+    });
+  });
+</script>

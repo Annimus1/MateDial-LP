@@ -1,0 +1,173 @@
+---
+interface CapabilityItem {
+  number: string;
+  title: string;
+  description: string;
+  pills?: string[];
+  highlighted?: boolean;
+  span?: string;
+}
+
+const capabilities: CapabilityItem[] = [
+  {
+    number: "01",
+    span: "lg:col-span-3",
+    title: "Dialing modes for every list",
+    description:
+      "Single-line power dialing gives an agent manual control over one call at a time — built for warm lists and follow-ups. Multi-line predictive dialing runs up to 14 simultaneous lines per agent on Standard plans, auto-advancing agents to live answers only; Enterprise plans have no line cap, and high-volume teams run 30+ lines per agent when their lists and staffing support it. Preview dialing lets an agent review contact details before every call, and lines can be pooled across agents — two agents on 14 lines each dial as one pooled 28-line session. More lines isn't always better: pacing controls keep abandon rate, and caller ID reputation, healthy at any speed.",
+    pills: [
+      "Power dialing",
+      "Preview dialing",
+      "Predictive dialing",
+      "Up to 14 lines/agent — Standard",
+      "No line cap — Enterprise",
+      "Line pooling",
+    ],
+  },
+  {
+    number: "02",
+    span: "lg:col-span-3",
+    title: "Caller IDs that stay healthy",
+    description:
+      "Every plan includes a caller ID pool sized to the seat — 35 per seat on Starter, 100 per seat on Standard and above — so each agent works from their own number pool. Rotation prevents overuse of any single number, and caller ID reputation monitoring helps identify when a number needs replacing before it costs you answers. Local and regional presence is supported through campaign setup: build a region-specific campaign and load its caller ID pool with numbers from that region. Optional CNAM registration and carrier registration are available for teams that want the extra layer of trust.",
+    pills: [
+      "35 IDs/seat — Starter",
+      "100 IDs/seat — Standard+",
+      "Rotation",
+      "Reputation monitoring",
+      "Local & regional presence",
+      "Optional CNAM",
+    ],
+  },
+  {
+    number: "03",
+    span: "lg:col-span-2",
+    title: "Two-way Follow Up Boss, one-way everything else",
+    description:
+      "Follow Up Boss is the only native two-way integration MateDial ships — call outcomes push into FUB, and contact and stage changes pull back into MateDial automatically. GoHighLevel, Salesforce, HubSpot, and thousands of other tools connect one-way through Zapier, pushing call outcomes into your stack. Webhook support covers custom one-way pipelines, and a MyPlusLeads integration pulls lead data straight into your campaigns. None of this replaces your CRM — MateDial hands outcomes to the systems you already run.",
+    pills: [
+      "Follow Up Boss — two-way",
+      "Zapier — one-way",
+      "Webhooks",
+      "MyPlusLeads",
+    ],
+    highlighted: true,
+  },
+  {
+    number: "04",
+    span: "lg:col-span-2",
+    title: "Campaigns, lists, and DNC control",
+    description:
+      "CSV list import runs with automatic deduplication, and a campaign can hold multiple lists under one set of rules. DNC management works at the campaign level: a contact marked DNC stays excluded from every list loaded into that campaign, though DNC status doesn't carry across separate campaigns — each campaign is its own system. Campaign scheduling controls calling windows, daily limits, and time-zone-aware dialing. National or state DNC registry scrubbing isn't built in; teams that need it run their lists through a third-party scrubbing service before upload.",
+    pills: [
+      "CSV import + dedupe",
+      "Campaign-level DNC",
+      "Time-zone-aware scheduling",
+      "Daily call limits",
+    ],
+  },
+  {
+    number: "05",
+    span: "lg:col-span-2",
+    title: "Team and monitoring tools",
+    description:
+      "Managers watch the floor in real time with whisper and barge-in — coach an agent mid-call without the prospect hearing it, or step onto the line. Inbound routing keeps blended teams, outbound and inbound, on one system. Call recording is available with storage, and an optional internal team chat keeps coordination inside the platform. Manager dashboards surface live team performance.",
+    pills: [
+      "Whisper & barge-in",
+      "Inbound routing",
+      "Call recording + storage",
+      "Manager dashboards",
+      "Optional team chat",
+    ],
+  },
+  {
+    number: "06",
+    span: "lg:col-span-6",
+    title: "Built for your vertical",
+    description:
+      "MateDial isn't a generic call-center platform — workflows are tuned for how each kind of team actually prospects. Real estate agents run circle prospecting, FSBO, and expired-listing outreach. Investors and wholesalers run motivated-seller list campaigns. Home-services companies run service-area campaigns and repeat-customer outreach. Outbound sales teams run pipelines at any scale, from a solo agent to a large call center.",
+  },
+];
+---
+
+<section
+  id="capabilities"
+  aria-labelledby="core-capabilities-heading"
+  class="bg-[#FDF7F2] py-20 lg:py-28"
+>
+  <div class="mx-auto max-w-360 px-5 lg:px-8">
+    <header class="mb-12 max-w-[48rem]">
+      <p class="mb-4 text-base font-bold tracking-[0.2em] text-[#E65C2E] uppercase">
+        Six core capabilities
+      </p>
+      <h2
+        id="core-capabilities-heading"
+        class="text-4xl leading-[0.95] font-black tracking-tight text-[#1E293B] uppercase sm:text-5xl"
+      >
+        What decides how many conversations a shift produces.
+      </h2>
+    </header>
+
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
+      {capabilities.map((item) => (
+        <article
+          class={`group flex flex-col gap-5 rounded-[26px] border p-7 transition-all duration-300 ease-out hover:-translate-y-1 sm:p-8 ${item.span} ${
+            item.highlighted
+              ? "border-[#0052B4] bg-[#0052B4] text-[#FFFFFF] shadow-xl hover:shadow-2xl hover:shadow-[#0052B4]/30"
+              : "border-[#E2E8F0] bg-[#FFFFFF] text-[#1E293B] shadow-sm hover:border-[#0052B4]/40 hover:shadow-2xl hover:shadow-[#0052B4]/15"
+          }`}
+        >
+          <div class="flex items-center gap-4">
+            <span
+              class={`inline-flex h-12 min-w-12 items-center justify-center rounded-2xl px-3 text-base font-black tracking-tight tabular-nums ${
+                item.highlighted
+                  ? "bg-[#FFFFFF]/15 text-[#D3E3FD]"
+                  : "bg-[#D3E3FD]/60 text-[#0052B4]"
+              }`}
+            >
+              {item.number}
+            </span>
+            <span
+              aria-hidden="true"
+              class={`h-px flex-1 ${
+                item.highlighted ? "bg-[#FFFFFF]/20" : "bg-[#E2E8F0]"
+              }`}
+            />
+          </div>
+
+          <h3
+            class={`text-2xl leading-snug font-extrabold tracking-tight ${
+              item.highlighted ? "text-[#FFFFFF]" : "text-[#1E293B]"
+            }`}
+          >
+            {item.title}
+          </h3>
+
+          <p
+            class={`text-base leading-relaxed ${
+              item.span?.includes("col-span-6") ? "" : "max-w-[80ch] "
+            }${item.highlighted ? "text-[#FFFFFF]/85" : "text-[#64748B]"}`}
+          >
+            {item.description}
+          </p>
+
+          {item.pills && (
+            <div class="mt-auto flex flex-wrap gap-2 pt-1">
+              {item.pills.map((pill) => (
+                <span
+                  class={`rounded-full px-3.5 py-1.5 text-base font-medium ${
+                    item.highlighted
+                      ? "bg-[#FFFFFF]/12 text-[#FFFFFF]/90"
+                      : "bg-[#D3E3FD]/45 text-[#0052B4]"
+                  }`}
+                >
+                  {pill}
+                </span>
+              ))}
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,60 @@
+---
+const details = [
+  {
+    title: "MateDial-provided carrier",
+    body: "Calls run over MateDial's own carrier — no bring-your-own-carrier setup to manage.",
+  },
+  {
+    title: "No hardware to install",
+    body: "Runs in the browser. No desk phones, no proprietary hardware, no desktop app.",
+  },
+  {
+    title: "Spam-likely detection",
+    body: "Flags numbers at risk of a spam label before it spreads — detection only, with no promise of removal.",
+  },
+  {
+    title: "Optional carrier registration",
+    body: "Add CNAM and carrier registration to a number that needs an extra layer of trust.",
+  },
+  {
+    title: "Optional team chat",
+    body: "Keep floor coordination inside the platform with built-in internal chat.",
+  },
+  {
+    title: "Custom webhook pipelines",
+    body: "Build a one-way pipeline into any system Zapier doesn't already cover.",
+  },
+];
+
+---
+
+<section
+  aria-labelledby="details-heading"
+  class="border-t border-[#E2E8F0] bg-[#FFFFFF] py-20 lg:py-28"
+>
+  <div class="mx-auto max-w-360 px-5 lg:px-8">
+    <p class="mb-4 text-base font-bold tracking-[0.2em] text-[#E65C2E] uppercase">
+      Also included
+    </p>
+    <h2
+      id="details-heading"
+      class="mb-10 max-w-[26ch] text-4xl leading-[0.95] font-black tracking-tight text-[#1E293B] uppercase sm:text-5xl"
+    >
+      Smaller details, still load-bearing.
+    </h2>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      {details.map((card) => (
+        <article class="flex flex-col gap-2 rounded-[20px] border border-[#E2E8F0] bg-[#FDF7F2] p-5">
+          <h3 class="text-lg leading-snug font-extrabold text-[#1E293B]">
+            {card.title}
+          </h3>
+          <p class="text-base leading-relaxed text-[#64748B]">
+            {card.body}
+          </p>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
