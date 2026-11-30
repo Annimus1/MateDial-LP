@@ -1,10 +1,11 @@
 ---
 import FooterComponent from "../components/FooterComponent.astro";
 import NavBar from "../components/NavBar.astro";
+import '../styles/global.css';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="m-0 h-full w-full">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
@@ -13,18 +14,9 @@ import NavBar from "../components/NavBar.astro";
 		<meta name="generator" content={Astro.generator} />
 		<title>MateDial</title>
 	</head>
-	<body class="pt-[73px]">
+	<body class="m-0 h-full w-full pt-18.25">
 		<NavBar />
 		<slot />
 		<FooterComponent />
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
