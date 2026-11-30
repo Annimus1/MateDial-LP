@@ -1,10 +1,47 @@
 ---
 import '../styles/global.css';
 import Layout from '../layouts/Layout.astro';
-
-
+import Hero from '../components/index/Hero.astro';
+import TrustMarquee from '../components/index/TrustMarquee.astro';
+import SeatLedger from '../components/index/SeatLedger.astro';
+import PlatformBento from '../components/index/PlatformBento.astro';
+import FloorQuotesMarquee from '../components/index/FloorQuotesMarquee.astro';
+import SuccessStoryBanner from '../components/index/SuccessStoryBanner.astro';
+import VideoProofGrid from '../components/index/VideoProofGrid.astro';
+import DiscoveryCloser from '../components/index/DiscoveryCloser.astro';
+import StickyMobileCta from '../components/index/StickyMobileCta.astro';
 ---
 
 <Layout>
+	<Hero
+		title="Welcome to MateDial"
+		subtitle="Your ultimate communication platform."
+		ctaLabel="Get Started"
+		ctaHref="#book"
+	/>
+	<TrustMarquee />
+	
+	<div class="relative isolate overflow-hidden bg-[#FDF7F2]">
+		<div
+			aria-hidden="true"
+			class="pointer-events-none absolute -right-36 -bottom-40 -z-10 h-192 w-4xl rounded-full bg-[#D3E3FD]/60 blur-3xl"
+		/>
+		<div
+			aria-hidden="true"
+			class="pointer-events-none absolute -top-24 -left-32 -z-10 h-128 w-2xl rounded-full bg-[#FCE4D8]/65 blur-3xl"
+		/>
+		<SeatLedger />
+		<PlatformBento />
+	</div>
+	
+	<FloorQuotesMarquee />
+	
+	<div id="bg" class="bg-linear-to-b from-[#FFFFFF] via-[#D3E3FD]/55 to-[#FFFFFF]">
+		<SuccessStoryBanner />
+		<VideoProofGrid />
+	</div>
+
+	<DiscoveryCloser />
+	<StickyMobileCta />
 	
 </Layout>
