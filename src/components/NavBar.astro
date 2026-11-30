@@ -1,0 +1,107 @@
+---
+interface NavLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  brandName?: string;
+  links?: NavLink[];
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  brandName = "MateDial",
+  links = [
+    { label: "Platform", href: "#features" },
+    { label: "Results", href: "#story" },
+    { label: "Videos", href: "#videos" },
+    { label: "Testimonials", href: "#testimonials" },
+  ],
+  ctaLabel = "Schedule Discovery Call",
+  ctaHref = "#book",
+} = Astro.props;
+---
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-[#E2E8F0] bg-[#FFFFFF]/90 backdrop-blur-md">
+  <div class="mx-auto flex max-w-360 items-center justify-between gap-6 px-5 py-3.5 lg:px-8">
+    <a
+      href="#top"
+      aria-label={`${brandName} — home`}
+      class="inline-flex items-center gap-2.5 text-[#1E293B] no-underline"
+    >
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#D3E3FD] font-black text-[#0052B4]">
+        {brandName.slice(0, 2).toUpperCase()}
+      </span>
+      <span class="text-2xl font-extrabold tracking-tight text-[#1E293B]">
+        {brandName}
+      </span>
+    </a>
+
+    <nav
+      id="primary-nav"
+      aria-label="Main navigation"
+      class="invisible absolute top-full right-0 left-0 max-h-0 overflow-hidden border-b border-[#E2E8F0] bg-[#FFFFFF] opacity-0 transition-all duration-300 md:visible md:static md:max-h-none md:border-none md:bg-transparent md:opacity-100"
+    >
+      <ul class="flex flex-col px-5 pt-2 pb-4 md:flex-row md:items-center md:gap-8 md:p-0">
+        {links.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="flex min-h-11 items-center border-b border-[#E2E8F0] text-lg font-bold text-[#1E293B]/80 transition-colors hover:text-[#0052B4] md:min-h-0 md:border-none md:py-1"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={ctaHref}
+        class="hidden min-h-11 items-center justify-center rounded-full bg-[#0052B4] px-6 text-lg font-bold text-[#FFFFFF] shadow-md transition hover:-translate-y-0.5 hover:bg-[#003f8c] md:inline-flex"
+      >
+        {ctaLabel}
+      </a>
+
+      <button
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+        class="inline-flex h-11 w-11 flex-col items-center justify-center gap-1.25 rounded-[14px] border border-[#E2E8F0] bg-[#FFFFFF] md:hidden"
+      >
+        <span class="h-0.5 w-5 rounded bg-[#1E293B] transition-transform" />
+        <span class="h-0.5 w-5 rounded bg-[#1E293B] transition-opacity" />
+        <span class="h-0.5 w-5 rounded bg-[#1E293B] transition-transform" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector("[data-nav-toggle]");
+  const nav = document.getElementById("primary-nav");
+
+  toggle?.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    nav?.classList.toggle("invisible", expanded);
+    nav?.classList.toggle("max-h-0", expanded);
+    nav?.classList.toggle("opacity-0", expanded);
+    nav?.classList.toggle("visible", !expanded);
+    nav?.classList.toggle("max-h-96", !expanded);
+    nav?.classList.toggle("opacity-100", !expanded);
+  });
+
+  nav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      toggle?.setAttribute("aria-expanded", "false");
+      nav?.classList.add("invisible", "max-h-0", "opacity-0");
+      nav?.classList.remove("visible", "max-h-96", "opacity-100");
+    });
+  });
+</script>

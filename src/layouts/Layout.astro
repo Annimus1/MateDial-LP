@@ -1,3 +1,8 @@
+---
+import FooterComponent from "../components/FooterComponent.astro";
+import NavBar from "../components/NavBar.astro";
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -6,10 +11,12 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>MateDial</title>
 	</head>
-	<body>
+	<body class="pt-[73px]">
+		<NavBar />
 		<slot />
+		<FooterComponent />
 	</body>
 </html>
 

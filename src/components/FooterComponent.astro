@@ -1,0 +1,94 @@
+---
+interface Props {
+  brandName?: string;
+  email?: string;
+  copyright?: string;
+}
+
+const {
+  brandName = "MateDial",
+  email = "support@matedial.com",
+  copyright = "© 2026 MateDial. All rights reserved.",
+} = Astro.props;
+
+const resourceLinks = [
+  { label: "Platform", href: "#features" },
+  { label: "Success story", href: "#story" },
+  { label: "Videos", href: "#videos" },
+  { label: "Testimonials", href: "#testimonials" },
+];
+
+const companyLinks = [
+  { label: "Book a call", href: "#book" },
+  { label: "Email us", href: "mailto:support@matedial.com" },
+  { label: "Back to top", href: "#top" },
+];
+---
+
+<footer class="border-t-[3px] border-[#0052B4] bg-[#1E293B] text-[#FFFFFF]/80">
+  <div class="mx-auto grid max-w-[90rem] grid-cols-1 gap-12 px-5 pt-20 pb-12 md:grid-cols-[1.3fr_1fr_1fr] lg:px-8">
+    <div>
+      <a
+        href="#top"
+        aria-label={`${brandName} — home`}
+        class="inline-flex items-center gap-2.5 text-lg font-extrabold text-[#FFFFFF] no-underline"
+      >
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0052B4] font-black text-[#FFFFFF]">
+          {brandName.slice(0, 2).toUpperCase()}
+        </span>
+        <span>{brandName}</span>
+      </a>
+      <p class="mt-4 max-w-[28ch] text-base leading-relaxed text-[#FFFFFF]/60">
+        Cloud outbound dialing built for real estate teams.
+      </p>
+      <a
+        href={`mailto:${email}`}
+        class="mt-4 inline-block break-all text-base text-[#D3E3FD] underline decoration-[#D3E3FD]/40 underline-offset-4 hover:text-[#FFFFFF]"
+      >
+        {email}
+      </a>
+    </div>
+
+    <div>
+      <h2 class="mb-4 text-base font-bold tracking-[0.16em] text-[#FFFFFF]/60 uppercase">
+        Resources
+      </h2>
+      <ul class="flex flex-col gap-2.5">
+        {resourceLinks.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="inline-flex py-0.5 text-base text-[#FFFFFF]/80 no-underline transition hover:text-[#FCE4D8]"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="mb-4 text-base font-bold tracking-[0.16em] text-[#FFFFFF]/60 uppercase">
+        Company
+      </h2>
+      <ul class="flex flex-col gap-2.5">
+        {companyLinks.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="inline-flex py-0.5 text-base text-[#FFFFFF]/80 no-underline transition hover:text-[#FCE4D8]"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-[#FFFFFF]/15">
+    <p class="mx-auto max-w-[90rem] px-5 pt-5 pb-24 text-base text-[#FFFFFF]/60 md:pb-5 lg:px-8">
+      {copyright}
+    </p>
+  </div>
+</footer>
