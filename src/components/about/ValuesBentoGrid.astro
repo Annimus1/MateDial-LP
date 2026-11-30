@@ -1,0 +1,90 @@
+---
+interface ValueItem {
+  number: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  kicker?: string;
+  values?: ValueItem[];
+}
+
+const defaultValues: ValueItem[] = [
+  {
+    number: "01",
+    title: "Customer Success",
+    description:
+      "We're dedicated to helping our customers achieve their goals and exceed their targets.",
+  },
+  {
+    number: "02",
+    title: "Innovation",
+    description:
+      "We continuously evolve our platform with cutting-edge technology and features.",
+  },
+  {
+    number: "03",
+    title: "Compliance First",
+    description:
+      "We prioritize regulatory compliance and data security in everything we build.",
+  },
+  {
+    number: "04",
+    title: "Team Empowerment",
+    description:
+      "We build tools that empower sales teams to work smarter, not harder.",
+  },
+  {
+    number: "05",
+    title: "Quality & Reliability",
+    description:
+      "We maintain 99%+ uptime and deliver enterprise-grade performance.",
+  },
+  {
+    number: "06",
+    title: "Continuous Growth",
+    description:
+      "We invest in our platform and team to deliver ongoing value to customers.",
+  },
+];
+
+const { kicker = "Our values", values = defaultValues } = Astro.props;
+---
+
+<section
+  aria-labelledby="values-heading"
+  class="border-t border-[#E2E8F0] bg-[#FDF7F2] py-14 lg:py-24"
+>
+  <div class="mx-auto max-w-360 px-5 lg:px-8">
+    <p class="mb-4 text-base font-bold tracking-[0.2em] text-[#0052B4] uppercase">
+      {kicker}
+    </p>
+    <h2
+      id="values-heading"
+      class="mb-11 text-4xl leading-[0.98] font-black tracking-tight text-[#1E293B] uppercase sm:text-5xl"
+    >
+      <span class="block">The principles that</span>
+      <span class="block">guide how we build</span>
+      <span class="block">and how we serve.</span>
+    </h2>
+
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {values.map((item) => (
+        <article
+          class="rounded-[20px] border border-[#E2E8F0] bg-[#FFFFFF] p-7 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#0052B4]/40 hover:shadow-2xl hover:shadow-[#0052B4]/10"
+        >
+          <span class="block text-base font-extrabold tracking-[0.14em] text-[#0052B4] tabular-nums">
+            {item.number}
+          </span>
+          <h3 class="mt-3 text-xl leading-tight font-extrabold text-[#1E293B]">
+            {item.title}
+          </h3>
+          <p class="mt-2.5 text-base leading-relaxed text-[#64748B]">
+            {item.description}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

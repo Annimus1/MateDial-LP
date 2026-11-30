@@ -1,0 +1,40 @@
+---
+interface Props {
+  kicker?: string;
+}
+
+const { kicker = "About MateDial" } = Astro.props;
+---
+
+<section
+  aria-labelledby="about-hero-heading"
+  class="relative overflow-clip border-b border-[#E2E8F0] bg-[#FDF7F2]"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-48 left-1/2 h-144 w-[240 -translate-x-1/2 rounded-full bg-[#D3E3FD]/70 blur-3xl"
+  />
+
+  <div class="relative mx-auto max-w-360 px-5 py-14 text-center lg:px-8 lg:py-24">
+    <p class="mb-5 text-base font-bold tracking-[0.2em] text-[#0052B4] uppercase">
+      {kicker}
+    </p>
+    <h1
+      id="about-hero-heading"
+      class="mx-auto mb-7 wrap-break-words text-[2.5rem] leading-[0.94] font-black tracking-tight text-[#1E293B] uppercase min-[400px]:text-[3rem] sm:text-6xl lg:text-7xl"
+    >
+    <div class="flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-4">
+      <span >Empowering</span>
+      <span >sales teams</span>
+    </div>
+
+      <span class="block text-[#0052B4]">to succeed.</span>
+    </h1>
+    <p class="mx-auto max-w-[58ch] text-base leading-relaxed text-[#64748B] sm:text-lg">
+      MateDial is built by sales professionals, for sales professionals. We understand
+      the challenges of outbound calling and built a platform that makes your team more
+      productive — real estate agents, investors, home-services teams, and sales floors
+      alike.
+    </p>
+  </div>
+</section>

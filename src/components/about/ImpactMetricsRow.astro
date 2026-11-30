@@ -1,0 +1,74 @@
+---
+interface StatCard {
+  value: string;
+  label: string;
+  description: string;
+  highlighted?: boolean;
+}
+
+interface Props {
+  stats?: StatCard[];
+}
+
+const defaultStats: StatCard[] = [
+  {
+    value: "4x",
+    label: "More conversations",
+    description:
+      "Teams typically report having more live conversations per shift after switching to multi-line dialing.",
+    highlighted: false,
+  },
+  {
+    value: "40%",
+    label: "Higher answer rates",
+    description:
+      "Regional caller ID strategy, rotation, and reputation monitoring help teams that adopt them lift answer rates.",
+    highlighted: false,
+  },
+  {
+    value: "58%",
+    label: "Time saved",
+    description:
+      "Time no longer spent manually dialing or waiting on rings, redirected into conversations.",
+    highlighted: false,
+  },
+  {
+    value: "99%",
+    label: "Uptime",
+    description: "Platform uptime a calling operation can be built around.",
+    highlighted: true,
+  },
+];
+
+const { stats = defaultStats } = Astro.props;
+---
+
+<section aria-label="Performance metrics" class="bg-[#FDF7F2] pt-4 pb-14 lg:pb-19">
+  <div class="mx-auto max-w-360 px-5 lg:px-8">
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {stats.map((stat) => (
+        <article
+          class={`flex flex-col rounded-[22px] border p-7 ${
+            stat.highlighted
+              ? "border-[#0052B4]/35 bg-[#D3E3FD]/35 shadow-lg shadow-[#0052B4]/10"
+              : "border-[#E2E8F0] bg-[#FFFFFF] shadow-sm"
+          }`}
+        >
+          <span
+            class={`text-5xl leading-none font-black tracking-tight tabular-nums ${
+              stat.highlighted ? "text-[#0052B4]" : "text-[#1E293B]"
+            }`}
+          >
+            {stat.value}
+          </span>
+          <span class="mt-4 text-base font-extrabold tracking-[0.14em] text-[#0052B4] uppercase">
+            {stat.label}
+          </span>
+          <p class="mt-2.5 text-base leading-relaxed text-[#64748B]">
+            {stat.description}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

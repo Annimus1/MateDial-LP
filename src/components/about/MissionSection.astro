@@ -1,0 +1,29 @@
+---
+interface Props {
+  kicker?: string;
+}
+
+const { kicker = "Our mission" } = Astro.props;
+---
+
+<section aria-labelledby="mission-heading" class="bg-[#FDF7F2] pt-14 pb-7 lg:pt-26">
+  <div class="mx-auto max-w-360 px-5 text-center lg:px-8">
+    <p class="mb-5 text-base font-bold tracking-[0.2em] text-[#0052B4] uppercase">
+      {kicker}
+    </p>
+    <h2
+      id="mission-heading"
+      class="mx-auto mb-7 text-4xl leading-[0.98] font-black tracking-tight text-[#1E293B] uppercase sm:text-5xl lg:text-6xl"
+    >
+      <span class="block">A calling platform</span>
+      <span class="block">teams can build an</span>
+      <span class="block">operation around.</span>
+    </h2>
+    <p class="mx-auto max-w-[56ch] text-base leading-relaxed text-[#64748B]">
+      Our mission is to change how sales teams connect with prospects by building a
+      powerful, intuitive, and compliant outbound calling platform. We believe that
+      with the right tools, every sales professional can work toward their goals and
+      drive meaningful business growth.
+    </p>
+  </div>
+</section>
