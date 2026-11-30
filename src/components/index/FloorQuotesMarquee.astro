@@ -58,7 +58,7 @@ const rowB = [
   aria-labelledby="quotes-heading"
   class="overflow-hidden border-y border-[#E2E8F0] bg-[#FFFFFF] py-16 lg:py-20"
 >
-  <header class="mx-auto mb-9 max-w-[90rem] px-5 lg:px-8">
+  <header class="mx-auto mb-9 max-w-360 px-5 lg:px-8">
     <p class="mb-4 text-base font-bold tracking-[0.2em] text-[#E65C2E] uppercase">
       In their words
     </p>
@@ -71,7 +71,7 @@ const rowB = [
   </header>
 
   <div class="overflow-hidden">
-    <div class="animate-marquee flex w-max" style="--marquee-duration: 90s;">
+    <div class="animate-marquee flex w-max [--marquee-duration:90s]">
       {[0, 1].map((copy) => (
         <div
           aria-hidden={copy === 1 ? "true" : undefined}
@@ -94,7 +94,7 @@ const rowB = [
   </div>
 
   <div class="mt-4 overflow-hidden">
-    <div class="animate-marquee flex w-max" style="--marquee-duration: 110s;">
+    <div class="animate-marquee flex w-max [--marquee-duration:110s]">
       {[0, 1].map((copy) => (
         <div
           aria-hidden={copy === 1 ? "true" : undefined}

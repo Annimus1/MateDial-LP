@@ -6,6 +6,23 @@ const initialFeed = [
   { tone: "idle", line: "Line 04", status: "Voicemail detected — skipped", time: "0:25" },
 ];
 
+const barWidths = [
+  "w-[30%]",
+  "w-[47%]",
+  "w-[64%]",
+  "w-[81%]",
+  "w-[32%]",
+  "w-[49%]",
+  "w-[66%]",
+  "w-[83%]",
+  "w-[34%]",
+  "w-[51%]",
+  "w-[68%]",
+  "w-[85%]",
+  "w-[36%]",
+  "w-[53%]",
+];
+
 const toneMap: Record<string, string> = {
   live: "bg-[#0052B4]",
   ring: "bg-[#E65C2E]",
@@ -111,8 +128,7 @@ const toneMap: Record<string, string> = {
           {Array.from({ length: 14 }).map((_, idx) => (
             <span class="relative block h-8 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#FDF7F2]">
               <i
-                style={`width: ${30 + ((idx * 17) % 66)}%`}
-                class="block h-full rounded-md bg-[#0052B4]"
+                class={`block h-full rounded-md bg-[#0052B4] ${barWidths[idx] ?? "w-[30%]"}`}
               />
             </span>
           ))}
