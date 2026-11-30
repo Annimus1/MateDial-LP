@@ -1,0 +1,74 @@
+---
+interface MetricItem {
+  value: string;
+  label: string;
+  description: string;
+  accent?: boolean;
+}
+
+interface Props {
+  items?: MetricItem[];
+}
+
+const defaultMetrics: MetricItem[] = [
+  {
+    value: "14",
+    label: "Lines per agent",
+    description: "On Standard plans. Enterprise has no line cap.",
+    accent: false,
+  },
+  {
+    value: "100",
+    label: "Caller IDs per seat",
+    description: "On Standard and above — 35 per seat on Starter.",
+    accent: false,
+  },
+  {
+    value: "<3%",
+    label: "Drop rate",
+    description: "At up to about 30 contacts per hour on Tier-1 carriers.",
+    accent: false,
+  },
+  {
+    value: "$0",
+    label: "Per-minute charges",
+    description: "All inbound and outbound minutes are included on Starter and Standard.",
+    accent: false,
+  },
+];
+
+const { items = defaultMetrics } = Astro.props;
+---
+
+<section
+  aria-label="What every seat includes"
+  class="mx-auto max-w-360 px-5 pt-14 pb-8 lg:px-8"
+>
+  <dl class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    {items.map((item) => (
+      <div
+        class={`rounded-[22px] border p-7 shadow-sm ${
+          item.accent
+            ? "border-[#0052B4]/35 bg-[#D3E3FD]/45"
+            : "border-[#E2E8F0] bg-[#FFFFFF]"
+        }`}
+      >
+        <dt class="grid gap-2.5">
+          <span
+            class={`text-5xl leading-[0.9] font-black tracking-tight tabular-nums sm:text-6xl ${
+              item.accent ? "text-[#0052B4]" : "text-[#1E293B]"
+            }`}
+          >
+            {item.value}
+          </span>
+          <span class="text-base font-bold tracking-[0.14em] text-[#E65C2E] uppercase">
+            {item.label}
+          </span>
+        </dt>
+        <dd class="mt-2 text-base leading-relaxed text-[#64748B]">
+          {item.description}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>
