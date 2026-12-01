@@ -118,7 +118,7 @@ const calculatorConfig = {
 
 <section
   id="dialer-calculator"
-  class="relative scroll-mt-24 overflow-hidden rounded-[2rem] border border-gray-200/80 bg-[#FDF7F2] p-4 font-sans sm:p-8 lg:p-10 xl:p-12"
+  class="relative scroll-mt-24 overflow-hidden rounded-4xl border border-gray-200/80 bg-brand-canvas p-4 font-sans sm:p-8 lg:p-10 xl:p-12"
 >
   <div
     class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-accent/20 blur-3xl"
@@ -286,7 +286,7 @@ const calculatorConfig = {
                     type="button"
                     data-plan={plan.id}
                     data-active={plan.id === "starter" ? "true" : "false"}
-                    class="plan-btn relative rounded-2xl border border-gray-200 bg-white p-3.5 text-left transition-all duration-200 hover:border-brand-primary/40"
+                    class="plan-btn relative rounded-2xl border border-gray-200 bg-white p-3.5 text-left transition-all duration-200 hover:border-brand-accent/40"
                   >
                     {plan.badge && (
                       <span class="absolute right-2 top-2 rounded-full bg-brand-accent px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-white sm:-top-2">
@@ -330,7 +330,7 @@ const calculatorConfig = {
           </div>
 
           <div
-            class="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-[#FDF7F2] p-4 sm:p-5"
+            class="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-brand-canvas p-4 sm:p-5"
           >
             <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
               <div>
@@ -350,7 +350,7 @@ const calculatorConfig = {
                   type="button"
                   data-agent-step="-1"
                   aria-label="Remove one agent credential"
-                  class="flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 bg-white text-lg font-bold text-brand-ink transition hover:border-brand-primary hover:text-brand-primary active:scale-95"
+                  class="flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 bg-white text-lg font-bold text-brand-ink transition hover:border-brand-accent hover:text-brand-accent active:scale-95"
                 >
                   −
                 </button>
@@ -361,13 +361,13 @@ const calculatorConfig = {
                   max="50"
                   value="1"
                   aria-label="Number of agent credentials"
-                  class="no-spinner w-14 rounded-xl border border-gray-200 bg-white px-2 py-2 text-center text-lg font-black text-brand-ink outline-none transition focus:border-brand-primary"
+                  class="no-spinner w-14 rounded-xl border border-gray-200 bg-white px-2 py-2 text-center text-lg font-black text-brand-ink outline-none transition focus:border-brand-accent"
                 />
                 <button
                   type="button"
                   data-agent-step="1"
                   aria-label="Add one agent credential"
-                  class="flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 bg-white text-lg font-bold text-brand-ink transition hover:border-brand-primary hover:text-brand-primary active:scale-95"
+                  class="flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 bg-white text-lg font-bold text-brand-ink transition hover:border-brand-accent hover:text-brand-accent active:scale-95"
                 >
                   +
                 </button>
@@ -380,7 +380,7 @@ const calculatorConfig = {
               min="1"
               max="50"
               value="1"
-              class="w-full cursor-pointer accent-brand-primary"
+              class="w-full cursor-pointer accent-brand-accent"
             />
 
             <div
@@ -416,7 +416,7 @@ const calculatorConfig = {
                   class="peer sr-only"
                 />
                 <span
-                  class="block h-6 w-11 rounded-full bg-gray-200 transition-colors duration-200 peer-checked:bg-brand-primary peer-focus-visible:ring-2 peer-focus-visible:ring-brand-primary peer-focus-visible:ring-offset-2"
+                  class="block h-6 w-11 rounded-full bg-gray-200 transition-colors duration-200 peer-checked:bg-brand-accent peer-focus-visible:ring-2 peer-focus-visible:ring-brand-accent peer-focus-visible:ring-offset-2"
                 ></span>
                 <span
                   class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200 peer-checked:translate-x-5"
@@ -437,7 +437,7 @@ const calculatorConfig = {
                     type="button"
                     data-extra-step="-1"
                     aria-label="Remove one extra phone number"
-                    class="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white text-base font-bold text-brand-ink transition hover:border-brand-primary hover:text-brand-primary active:scale-95"
+                    class="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white text-base font-bold text-brand-ink transition hover:border-brand-accent hover:text-brand-accent active:scale-95"
                   >
                     −
                   </button>
@@ -448,13 +448,13 @@ const calculatorConfig = {
                     max="100"
                     value="1"
                     aria-label="Number of extra phone numbers"
-                    class="no-spinner w-14 rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-center text-sm font-black text-brand-ink outline-none transition focus:border-brand-primary"
+                    class="no-spinner w-14 rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-center text-sm font-black text-brand-ink outline-none transition focus:border-brand-accent"
                   />
                   <button
                     type="button"
                     data-extra-step="1"
                     aria-label="Add one extra phone number"
-                    class="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white text-base font-bold text-brand-ink transition hover:border-brand-primary hover:text-brand-primary active:scale-95"
+                    class="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white text-base font-bold text-brand-ink transition hover:border-brand-accent hover:text-brand-accent active:scale-95"
                   >
                     +
                   </button>
@@ -496,7 +496,7 @@ const calculatorConfig = {
                     aria-label="Add data list"
                     class="peer sr-only"
                   />
-                  <span class="block h-6 w-11 rounded-full bg-gray-200 transition-colors duration-200 peer-checked:bg-brand-primary peer-focus-visible:ring-2 peer-focus-visible:ring-brand-primary peer-focus-visible:ring-offset-2"></span>
+                  <span class="block h-6 w-11 rounded-full bg-gray-200 transition-colors duration-200 peer-checked:bg-brand-accent peer-focus-visible:ring-2 peer-focus-visible:ring-brand-accent peer-focus-visible:ring-offset-2"></span>
                   <span class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200 peer-checked:translate-x-5"></span>
                 </label>
               </div>
@@ -524,7 +524,7 @@ const calculatorConfig = {
                           checked={size.id === String(defaultListSize)}
                           class="peer sr-only"
                         />
-                        <span class="flex items-center justify-center rounded-xl border border-gray-200 bg-white px-2.5 py-2.5 text-center text-xs font-bold text-gray-500 transition peer-checked:border-brand-primary peer-checked:bg-brand-primary/5 peer-checked:text-brand-primary">
+                        <span class="flex items-center justify-center rounded-xl border border-gray-200 bg-white px-2.5 py-2.5 text-center text-xs font-bold text-gray-500 transition peer-checked:border-brand-accent peer-checked:bg-brand-accent/5 peer-checked:text-brand-accent">
                           {size.label}
                         </span>
                       </label>
@@ -547,7 +547,7 @@ const calculatorConfig = {
                     step="100"
                     value="15000"
                     aria-label="Number of records"
-                    class="no-spinner mt-1.5 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-brand-ink outline-none transition focus:border-brand-primary"
+                    class="no-spinner mt-1.5 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-brand-ink outline-none transition focus:border-brand-accent"
                   />
                 </div>
 
@@ -574,7 +574,7 @@ const calculatorConfig = {
           <div class="flex items-start justify-between gap-4">
             <div>
               <p
-                class="text-[10px] font-bold uppercase tracking-widest text-brand-accent"
+                class="text-sm font-bold uppercase tracking-widest text-brand-accent"
               >
                 Your estimate
               </p>
@@ -593,13 +593,13 @@ const calculatorConfig = {
             </span>
           </div>
 
-          <div class="mt-6 flex flex-col gap-2.5 text-sm">
+          <div class="mt-6 flex flex-col gap-2.5 text-lg">
             <div class="flex items-center justify-between gap-4 text-gray-300">
               <span>
                 Agent credentials
                 <span id="summary-agents-note" class="text-brand-accent">×1</span>
               </span>
-              <span id="summary-plan-cost" class="font-bold text-white">
+              <span id="summary-plan-cost" class="font-bold text-white text-2xl">
                 {`$${pricing.starterDialer.monthlyPrice}/mo`}
               </span>
             </div>
@@ -611,7 +611,7 @@ const calculatorConfig = {
                   included
                 </span>
               </span>
-              <span id="summary-numbers-cost" class="font-bold text-white">
+              <span id="summary-numbers-cost" class="font-bold text-white text-2xl">
                 $0/mo
               </span>
             </div>
@@ -639,7 +639,7 @@ const calculatorConfig = {
                   {`$${pricing.starterDialer.monthlyPrice}`}
                 </span><span
                   id="summary-monthly-suffix"
-                  class="text-[11px] font-bold text-gray-500">/mo</span
+                  class="text-2xl font-bold text-gray-500">/mo</span
                 >
               </span>
             </div>
@@ -649,14 +649,14 @@ const calculatorConfig = {
                 class="flex items-center justify-between gap-4 text-[11px] font-medium text-gray-400"
               >
                 <span>Total billed annually</span>
-                <span id="summary-annual-cost" class="font-bold text-gray-300">
+                <span id="summary-annual-cost" class="font-bold text-gray-300 ">
                   {`$${pricing.starterDialer.annualPrice * 12}`}
                 </span>
               </div>
             </div>
 
             <div class="mt-2 flex items-end justify-between gap-4">
-              <span class="text-xs font-bold uppercase tracking-wider text-gray-400">
+              <span class="text-xl font-bold uppercase tracking-wider text-gray-400">
                 First payment
               </span>
               <span class="text-right text-2xl font-black leading-tight text-brand-accent sm:text-3xl md:text-4xl">
@@ -694,12 +694,12 @@ const calculatorConfig = {
             source="calculator"
             buttonLabel="Get started"
             showArrow={true}
-            buttonClass="mt-6 rounded-xl bg-brand-primary px-4 py-3.5 text-sm font-black text-white shadow-md shadow-brand-primary/20 hover:bg-brand-primary/90"
+            buttonClass="mt-6 rounded-xl bg-brand-accent px-4 py-3.5 text-sm md:text-lg font-black text-white shadow-md shadow-brand-accent/20 hover:bg-brand-accent/90"
             modalTitle="Complete your dialer request"
             modalDescription="We'll use your selected configuration to prepare the next steps."
           />
 
-          <p class="mt-3 text-center text-[10px] font-medium text-gray-400">
+          <p class="mt-3 text-center text-xs md:text-md font-medium text-gray-400">
             No setup fees · Cancel anytime · Final pricing confirmed by our team.
           </p>
         </div>
@@ -1206,23 +1206,23 @@ const calculatorConfig = {
 <style>
   .billing-btn[data-active="true"] {
     background-color: #ffffff;
-    color: var(--color-brand-ink);
+    color: var(--color-brand-accent);
     box-shadow: 0 10px 25px -15px rgba(10, 37, 64, 0.45);
   }
 
   .plan-btn[data-active="true"] {
-    border-color: var(--color-brand-primary);
-    background-color: #EAF2FF;
-    box-shadow: 0 0 0 3px rgba(0, 82, 180, 0.12);
+    border-color: var(--color-brand-accent);
+    background-color: #FFF;
+    box-shadow: 0 0 0 3px accent-color(var(--color-brand-accent) / 0.15);
   }
 
   .plan-btn[data-active="true"] [data-plan-price] {
-    color: var(--color-brand-primary);
+    color: var(--color-brand-accent);
   }
 
   .list-card.is-active {
-    border-color: var(--color-brand-primary);
-    background-color: #EAF2FF;
+    border-color: var(--color-brand-accent);
+    background-color: #FFF;
   }
 
   .no-spinner::-webkit-outer-spin-button,

@@ -61,7 +61,7 @@ const countryCodes = [
 ];
 
 const inputClass =
-  "w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm font-medium text-brand-ink placeholder-gray-400 outline-none transition focus:border-brand-primary";
+  "w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm font-medium text-brand-ink placeholder-gray-400 outline-none transition focus:border-brand-accent";
 const labelClass =
   "text-[11px] font-bold uppercase tracking-wide text-brand-ink";
 ---
@@ -147,7 +147,7 @@ const labelClass =
           </p>
         </div>
 
-        <div class="mt-5 rounded-2xl border border-gray-100 bg-[#FDF7F2] p-4">
+        <div class="mt-5 rounded-2xl border border-gray-100 bg-brand-canvas p-4">
           <div class="flex items-center justify-between gap-3 py-1 text-sm">
             <span class="font-medium text-gray-500">Plan</span>
             <span
@@ -236,7 +236,7 @@ const labelClass =
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div class="flex flex-col gap-1.5">
               <label for={`${uid}-first-name`} class={labelClass}>
-                First Name <span class="text-[#E65C2E]">*</span>
+                First Name <span class="text-brand-accent">*</span>
               </label>
               <input
                 id={`${uid}-first-name`}
@@ -249,7 +249,7 @@ const labelClass =
             </div>
             <div class="flex flex-col gap-1.5">
               <label for={`${uid}-last-name`} class={labelClass}>
-                Last Name <span class="text-[#E65C2E]">*</span>
+                Last Name <span class="text-brand-accent">*</span>
               </label>
               <input
                 id={`${uid}-last-name`}
@@ -265,7 +265,7 @@ const labelClass =
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div class="flex flex-col gap-1.5">
               <label for={`${uid}-email`} class={labelClass}>
-                Business Email <span class="text-[#E65C2E]">*</span>
+                Business Email <span class="text-brand-accent">*</span>
               </label>
               <input
                 id={`${uid}-email`}
@@ -278,7 +278,7 @@ const labelClass =
             </div>
             <div class="flex flex-col gap-1.5">
               <label for={`${uid}-phone`} class={labelClass}>
-                Phone Number <span class="text-[#E65C2E]">*</span>
+                Phone Number <span class="text-brand-accent">*</span>
               </label>
               <div
                 class="flex overflow-hidden rounded-xl border border-gray-200 bg-white transition focus-within:border-brand-primary"
@@ -286,7 +286,7 @@ const labelClass =
                 <select
                   name="country_code"
                   aria-label="Country Code"
-                  class="cursor-pointer border-r border-gray-200 bg-[#FDF7F2] px-2 text-sm font-bold text-brand-ink outline-none"
+                  class="cursor-pointer border-r border-gray-200 bg-brand-canvas px-2 text-sm font-bold text-brand-ink outline-none"
                 >
                   {
                     countryCodes.map((country) => (
@@ -310,7 +310,7 @@ const labelClass =
 
           <div class="flex flex-col gap-1.5">
             <label for={`${uid}-company`} class={labelClass}>
-              Company Name <span class="text-[#E65C2E]">*</span>
+              Company Name <span class="text-brand-accent">*</span>
             </label>
             <input
               id={`${uid}-company`}
@@ -326,7 +326,7 @@ const labelClass =
             agents === undefined ? (
               <div class="flex flex-col gap-1.5">
                 <label for={`${uid}-agents`} class={labelClass}>
-                  Number of Agents <span class="text-[#E65C2E]">*</span>
+                  Number of Agents <span class="text-brand-accent">*</span>
                 </label>
                 <input
                   id={`${uid}-agents`}
@@ -389,7 +389,7 @@ const labelClass =
 
           <button
             type="submit"
-            class="mt-1 w-full rounded-xl bg-brand-primary px-4 py-3.5 text-sm font-black uppercase tracking-wider text-white transition hover:bg-brand-primary/90 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70"
+            class="mt-1 w-full rounded-xl bg-brand-accent px-4 py-3.5 text-sm font-black uppercase tracking-wider text-white transition hover:bg-brand-accent/90 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70"
           >
             Send Request
           </button>
@@ -417,7 +417,7 @@ const labelClass =
           <button
             type="button"
             data-dialer-close
-            class="mt-2 w-full rounded-xl bg-brand-primary px-4 py-3.5 text-sm font-black uppercase tracking-wider text-white transition hover:bg-brand-accent"
+            class="mt-2 w-full rounded-xl bg-brand-accent px-4 py-3.5 text-sm font-black uppercase tracking-wider text-white transition hover:bg-brand-accent"
           >
             Close
           </button>
