@@ -6,14 +6,19 @@ const initialFeed = [
   { tone: "idle", line: "Line 03", status: "Voicemail — skipped", time: "0:25" },
 ];
 
-const barWidths = ["w-[62%]", "w-[84%]", "w-[48%]"];
-
 const toneMap: Record<string, string> = {
   live: "bg-[#0052B4]",
   ring: "bg-[#E65C2E]",
   next: "bg-[#E65C2E]/70",
   idle: "bg-[#64748B]/60",
 };
+
+const lineStates: Array<"idle" | "ring" | "live"> = ["idle", "live", "ring"];
+const barStyles = {
+  idle: { width: "0%", color: "bg-[#E65C2E]" },
+  ring: { width: "50%", color: "bg-[#E65C2E]" },
+  live: { width: "100%", color: "bg-[#22C55E]" },
+} as const;
 ---
 
 <section
@@ -111,13 +116,22 @@ const toneMap: Record<string, string> = {
         </div>
 
         <div class="grid grid-cols-3 gap-2 py-3">
-          {Array.from({ length: 3 }).map((_, idx) => (
-            <span class="relative block h-8 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#FDF7F2]">
-              <i
-                class={`block h-full rounded-md bg-[#E65C2E] ${barWidths[idx] ?? "w-[30%]"}`}
-              />
-            </span>
-          ))}
+          {Array.from({ length: 3 }).map((_, idx) => {
+            const state = lineStates[idx] ?? "idle";
+            const style = barStyles[state];
+            return (
+              <span
+                data-line-bar={idx + 1}
+                class="relative block h-8 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#FDF7F2]"
+              >
+                <i
+                  data-line-fill
+                  class={`block h-full rounded-md transition-all duration-700 ease-out ${style.color}`}
+                  style={`width: ${style.width}`}
+                />
+              </span>
+            );
+          })}
         </div>
 
         <div data-console-feed class="grid grid-cols-1 gap-2 border-t border-[#E2E8F0] pt-3.5">
@@ -149,14 +163,16 @@ const toneMap: Record<string, string> = {
 </section>
 
 <script>
+  type BarState = "idle" | "ring" | "live";
+
   const events = [
-    ["Connected — agent on call", "live"],
-    ["Ringing…", "ring"],
-    ["Voicemail detected — skipped", "idle"],
-    ["No answer — rotating caller ID", "idle"],
-    ["Spam guard — rotating caller ID", "idle"],
-    ["Dialing next contact", "next"],
-    ["Pushed outcome to CRM", "ring"],
+    { text: "Call answered — prospect live", tone: "live", bar: "live" },
+    { text: "Ringing prospect", tone: "ring", bar: "ring" },
+    { text: "Voicemail — skipped", tone: "idle", bar: "idle" },
+    { text: "No answer — number rotated", tone: "idle", bar: "idle" },
+    { text: "Spam guard — rotating ID", tone: "idle", bar: "idle" },
+    { text: "Next contact queued", tone: "next", bar: "ring" },
+    { text: "Outcome pushed to CRM", tone: "ring", bar: null },
   ] as const;
 
   const toneClassMap: Record<string, string> = {
@@ -166,13 +182,45 @@ const toneMap: Record<string, string> = {
     idle: "bg-[#64748B]/60",
   };
 
+  const barStyles: Record<BarState, { width: string; color: string }> = {
+    idle: { width: "0%", color: "#E65C2E" },
+    ring: { width: "50%", color: "#E65C2E" },
+    live: { width: "100%", color: "#22C55E" },
+  };
+
   const feedEl = document.querySelector("[data-console-feed]");
   const dialsEl = document.querySelector("[data-console-dials]");
   const connectsEl = document.querySelector("[data-console-connects]");
 
+  function applyBarState(line: number, state: BarState) {
+    const bar = document.querySelector<HTMLElement>(
+      `[data-line-bar="${line}"] [data-line-fill]`,
+    );
+    if (!bar) return;
+    const { width, color } = barStyles[state];
+    bar.style.width = width;
+    bar.style.backgroundColor = color;
+  }
+
   if (feedEl && dialsEl && connectsEl) {
     let dials = Number((dialsEl.textContent || "").replace(/\D/g, "")) || 1440;
     let connects = Number((connectsEl.textContent || "").replace(/\D/g, "")) || 153;
+    let liveLine: number | null = 2;
+
+    const pulseState: Record<number, boolean> = { 1: false, 2: false, 3: false };
+
+    const pulse = (line: number) => {
+      if (line === liveLine) return;
+      pulseState[line] = !pulseState[line];
+      applyBarState(line, pulseState[line] ? "ring" : "idle");
+    };
+
+    for (const line of [1, 2, 3]) {
+      window.setTimeout(() => {
+        pulse(line);
+        window.setInterval(() => pulse(line), 1500 + line * 350);
+      }, 700 + line * 450);
+    }
 
     setInterval(() => {
       if (document.hidden) return;
@@ -182,17 +230,29 @@ const toneMap: Record<string, string> = {
       dialsEl.textContent = dials.toLocaleString("en-US");
       connectsEl.textContent = connects.toLocaleString("en-US");
 
-      const [statusText, tone] = events[Math.floor(Math.random() * events.length)];
-      const lineNum = `Line ${String(1 + Math.floor(Math.random() * 3)).padStart(2, "0")}`;
+      const event = events[Math.floor(Math.random() * events.length)];
+      const lineNumber = 1 + Math.floor(Math.random() * 3);
+      const lineNum = `Line ${String(lineNumber).padStart(2, "0")}`;
       const timeVal = `0:${String(2 + Math.floor(Math.random() * 50)).padStart(2, "0")}`;
+
+      if (event.bar === "live") {
+        if (liveLine !== null && liveLine !== lineNumber) {
+          applyBarState(liveLine, "idle");
+        }
+        applyBarState(lineNumber, "live");
+        liveLine = lineNumber;
+      } else if (event.bar !== null && liveLine === lineNumber) {
+        applyBarState(lineNumber, "idle");
+        liveLine = null;
+      }
 
       const row = document.createElement("div");
       row.className =
         "feed-row flex h-10 items-center gap-3 rounded-[10px] border border-[#E2E8F0] bg-[#FDF7F2] px-3 text-base";
       row.innerHTML = `
-        <span class="feed-dot h-2 w-2 shrink-0 rounded-full ${toneClassMap[tone] || toneClassMap.idle}"></span>
+        <span class="feed-dot h-2 w-2 shrink-0 rounded-full ${toneClassMap[event.tone] || toneClassMap.idle}"></span>
         <span class="feed-line w-16 shrink-0 font-semibold text-[#1E293B]">${lineNum}</span>
-        <span class="feed-status min-w-0 flex-1 truncate text-[#64748B]">${statusText}</span>
+        <span class="feed-status min-w-0 flex-1 truncate text-[#64748B]">${event.text}</span>
         <span class="feed-time text-base text-[#64748B] tabular-nums">${timeVal}</span>
       `;
 
