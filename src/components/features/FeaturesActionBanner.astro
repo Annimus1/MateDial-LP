@@ -5,35 +5,35 @@ interface Props {
 }
 
 const {
-  ctaLabel = "Schedule Discovery Call",
+  ctaLabel = "Schedule a discovery call",
   ctaHref = "/#book",
 } = Astro.props;
 ---
 
-<section aria-labelledby="features-cta-heading" class="bg-[#FDF7F2] pt-4 pb-24 lg:pb-28">
+<section aria-labelledby="features-cta-heading" class="bg-brand-canvas pt-4 pb-24 lg:pb-28">
   <div class="mx-auto max-w-360 px-5 lg:px-8">
-    <div class="relative overflow-hidden rounded-[30px] border border-[#1E293B] bg-[#1E293B] px-6 py-16 text-center text-[#FFFFFF] shadow-xl sm:px-12 lg:py-20">
+    <div class="relative overflow-hidden rounded-[30px] border border-brand-ink bg-brand-ink px-6 py-16 text-center text-[#FFFFFF] shadow-xl sm:px-12 lg:py-20">
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute -top-24 left-1/2 h-[22rem] w-[44rem] -translate-x-1/2 rounded-full bg-[#0052B4]/45 blur-3xl"
+        class="pointer-events-none absolute -top-24 left-1/2 h-88 w-176 -translate-x-1/2 rounded-full bg-brand-accent/45 blur-3xl"
       />
 
-      <div class="relative mx-auto max-w-[44rem]">
+      <div class="relative mx-auto max-w-176">
         <h2
           id="features-cta-heading"
           class="mb-4 text-4xl leading-[0.98] font-black tracking-tight text-[#FFFFFF] uppercase sm:text-5xl"
         >
-          Ready to see it in action?
+          Put it on your own list.
         </h2>
 
-        <p class="mb-8 text-base leading-relaxed text-[#FFFFFF]/75">
-          A 30-minute discovery call — live walkthrough of the platform, mapped to your
-          lists and headcount.
+        <p class="mb-8 text-base md:text-xl leading-relaxed text-[#FFFFFF]/75">
+          Thirty minutes with an operator — we&apos;ll spin up a campaign, walk the
+          number pool, and show pacing on real records. No slide deck, no pressure.
         </p>
 
         <a
           href={ctaHref}
-          class="inline-flex min-h-14 items-center justify-center rounded-full bg-[#0052B4] px-8 text-base font-bold text-[#FFFFFF] shadow-md transition hover:-translate-y-0.5 hover:bg-[#003f8c]"
+          class="inline-flex min-h-14 items-center justify-center rounded-full bg-brand-accent px-8 text-base md:text-xl font-bold text-[#FFFFFF] shadow-md transition hover:-translate-y-0.5 hover:bg-[#CF4E22]"
         >
           {ctaLabel}
         </a>

@@ -4,18 +4,18 @@ const modes = ["Power", "Preview", "Predictive"];
 const secondaryTiles = [
   {
     number: "04",
-    title: "Listen, whisper, barge",
-    body: "Watch the floor live, coach an agent mid-call without the prospect hearing it, or step onto the line yourself. Inbound routing keeps blended teams on one system.",
+    title: "Coaching while the call is live",
+    body: "Real-time monitoring on Premium and above: listen in, whisper to the agent, or take over the call. Blended teams keep inbound and outbound on the same floor.",
   },
   {
     number: "05",
-    title: "Dashboards managers act on",
-    body: "Live agent dashboards, call recording with storage, scripts and dispositions, plus agent-ranked call distribution so your strongest closers get first shot at live answers.",
+    title: "Dashboards a manager can act on",
+    body: "Live agent views, dispositions, scripts, and recordings held 90–360 days. Calls route to your strongest closers so the best leads get the best shot.",
   },
   {
     number: "06",
-    title: "Campaigns, lists, and DNC control",
-    body: "CSV import with deduplication, time-zone-aware calling windows and daily limits, and campaign-level DNC that keeps a flagged contact out of every list in that campaign. National registry scrubbing stays with your list provider.",
+    title: "Campaign control that holds up",
+    body: "Campaign monitoring on Premium and above, CSV import with dedupe, time-zone windows, daily caps, and campaign-level DNC. Need records? We also provide targeted property lists from $0.04 per record.",
   },
 ];
 ---
@@ -28,50 +28,49 @@ const secondaryTiles = [
   <div class="mx-auto max-w-360 px-5 lg:px-8">
     <header class="mb-12 max-w-208">
       <p class="mb-4 text-base font-bold tracking-[0.2em] text-[#E65C2E] uppercase">
-        The platform
+        What you dial on
       </p>
       <h2
         id="features-heading"
         class="mb-4 text-4xl leading-none font-extrabold tracking-tight text-[#1E293B] uppercase sm:text-5xl"
       >
-        Built for the hours
+        What decides
         <br />
-        your team is <span class="text-[#0052B4]">on the phone.</span>
+        whether a shift <span class="text-[#E65C2E]">pays off.</span>
       </h2>
-      <p class="max-w-[50ch] text-lg leading-relaxed text-[#64748B]">
-        Six capabilities that decide how many conversations a shift actually produces
-        — and how long your numbers keep working.
+      <p class="max-w-[50ch] text-lg md:text-2xl leading-relaxed text-[#64748B]">
+        Six pieces of the stack that control how many live conversations you get — and
+        how long your numbers stay in rotation.
       </p>
     </header>
 
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-6">
-      <article class="flex flex-col gap-3 rounded-[22px] border border-[#E2E8F0] bg-[#FFFFFF] p-7 transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#0052B4]/50 hover:shadow-2xl hover:shadow-[#0052B4]/25 sm:col-span-2 lg:col-span-3 lg:row-span-2">
-        <span class="text-2xl font-extrabold tracking-[0.16em] text-[#0052B4]">
+      <article class="flex flex-col gap-3 rounded-[22px] border border-[#E2E8F0] bg-[#FFFFFF] p-7 transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#E65C2E]/50 hover:shadow-2xl hover:shadow-[#E65C2E]/25 sm:col-span-2 lg:col-span-3 lg:row-span-2">
+        <span class="text-2xl font-extrabold tracking-[0.16em] text-[#E65C2E]">
           01
         </span>
         <h3 class="max-w-[15ch] text-3xl leading-tight font-extrabold tracking-tight text-[#1E293B] sm:text-[1.75rem]">
-          Multi-line predictive dialing
+          Dialing modes that fit the list
         </h3>
-        <p class="max-w-[46ch] text-lg leading-relaxed text-[#64748B]">
-          Power, preview, and predictive campaigns on one platform. Run up to 14 lines
-          per agent on Standard plans and pool lines across a shared session, so agents
-          pick up only when a person actually answers. Enterprise has no line cap.
+        <p class="max-w-[46ch] text-lg md:text-xl leading-relaxed text-[#64748B]">
+          Power, preview, and predictive campaigns on one carrier. Start single-line or
+          move up to triple-line dialing — agents only pick up when a person answers.
         </p>
 
         <div aria-hidden="true" class="mt-auto grid gap-3 pt-6">
           <div class="flex flex-wrap gap-2">
             {modes.map((mode) => (
-              <span class="rounded-full border border-[#0052B4]/30 bg-[#D3E3FD]/55 px-4 py-1.5 text-base font-semibold text-[#0052B4]">
+              <span class="rounded-full border border-[#E65C2E]/30 bg-[#FCE4D8]/70 px-4 py-1.5 text-base font-semibold text-[#E65C2E]">
                 {mode}
               </span>
             ))}
           </div>
           <div class="h-3 overflow-hidden rounded-full bg-[#FDF7F2] ring-1 ring-[#E2E8F0]">
-            <span class="block h-full w-4/5 rounded-full bg-linear-to-r from-[#0052B4] to-[#E65C2E]" />
+            <span class="block h-full w-4/5 rounded-full bg-linear-to-r from-[#E65C2E] to-[#F59E6B]" />
           </div>
           <div class="flex justify-between text-base tracking-widest text-[#64748B] uppercase">
             <span>1 line</span>
-            <span>14 lines</span>
+            <span>3 lines</span>
           </div>
         </div>
       </article>
@@ -81,39 +80,38 @@ const secondaryTiles = [
           02
         </span>
         <h3 class="text-3xl font-extrabold tracking-tight sm:text-[1.4375rem]">
-          Caller IDs that stay healthy
+          Numbers that stay in rotation
         </h3>
-        <p class="text-lg leading-relaxed text-[#FFFFFF]/85">
-          35 caller IDs per seat on Starter, 100 on Standard and above. Rotation keeps
-          any one number from being overused, and reputation monitoring helps identify
-          when a number needs replacing. Local and regional presence supported, with
-          optional CNAM.
+        <p class="text-lg md:text-xl leading-relaxed text-[#FFFFFF]/85">
+          5, 20, or 100 registered numbers by plan. Each one is registered with Verizon
+          and T-Mobile, rotated to dodge spam flags, and monitored so a weak number
+          gets replaced before it costs you answers.
         </p>
       </article>
 
-      <article class="flex flex-col gap-3 rounded-[22px] border border-[#E2E8F0] bg-[#FFFFFF] p-7 transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#0052B4]/50 hover:shadow-2xl hover:shadow-[#0052B4]/25 lg:col-span-3">
+      <article class="flex flex-col gap-3 rounded-[22px] border border-[#E2E8F0] bg-[#FFFFFF] p-7 transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#E65C2E]/50 hover:shadow-2xl hover:shadow-[#E65C2E]/25 lg:col-span-3">
         <span class="text-2xl font-extrabold tracking-[0.16em] text-[#E65C2E]">
           03
         </span>
         <h3 class="text-3xl font-extrabold tracking-tight text-[#1E293B] sm:text-[1.4375rem]">
-          Two-way Follow Up Boss sync
+          CRM handoff without re-entry
         </h3>
-        <p class="text-lg leading-relaxed text-[#64748B]">
-          Call outcomes push into Follow Up Boss, and contact and stage changes pull
-          back automatically. GoHighLevel, Salesforce, HubSpot and thousands of other
-          tools connect one-way through Zapier or webhooks — no CRM migration.
+        <p class="text-lg md:text-xl leading-relaxed text-[#64748B]">
+          External CRM integration on Premium and above. Call outcomes sync out and
+          contact or stage changes come back, so reps aren't copying notes between
+          systems. Zapier and webhooks cover the rest of your stack.
         </p>
       </article>
 
       {secondaryTiles.map((tile) => (
-        <article class="flex flex-col gap-3 rounded-[22px] border border-[#E2E8F0] bg-[#FFFFFF] p-7 transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#0052B4]/50 hover:shadow-2xl hover:shadow-[#0052B4]/25 lg:col-span-2">
-          <span class="text-2xl font-extrabold tracking-[0.16em] text-[#0052B4]">
+        <article class="flex flex-col gap-3 rounded-[22px] border border-[#E2E8F0] bg-[#FFFFFF] p-7 transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#E65C2E]/50 hover:shadow-2xl hover:shadow-[#E65C2E]/25 lg:col-span-2">
+          <span class="text-2xl font-extrabold tracking-[0.16em] text-[#E65C2E]">
             {tile.number}
           </span>
           <h3 class="text-3xl font-extrabold tracking-tight text-[#1E293B] sm:text-[1.4375rem]">
             {tile.title}
           </h3>
-          <p class="text-lg leading-relaxed text-[#64748B]">{tile.body}</p>
+          <p class="text-lg md:text-xl leading-relaxed text-[#64748B]">{tile.body}</p>
         </article>
       ))}
     </div>

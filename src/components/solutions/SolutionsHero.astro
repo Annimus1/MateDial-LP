@@ -4,38 +4,107 @@ interface Props {
 }
 
 const { kicker = "Who it's built for" } = Astro.props;
+
+const verticals = [
+  {
+    title: "Real estate agents",
+    detail: "Circle prospecting, FSBO, and expired-listing campaigns.",
+  },
+  {
+    title: "Investors & wholesalers",
+    detail: "Motivated-seller lists and high-volume outreach.",
+  },
+  {
+    title: "Home services",
+    detail: "Service-area campaigns and repeat-customer callbacks.",
+  },
+  {
+    title: "Outbound sales floors",
+    detail: "Blended inbound and outbound at any headcount.",
+  },
+];
 ---
 
 <section
   aria-labelledby="solutions-hero-heading"
-  class="relative overflow-clip border-b border-[#E2E8F0] bg-[#FDF7F2]"
+  class="relative overflow-clip border-b border-[#E2E8F0] bg-brand-canvas"
 >
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute -top-40 -right-32 h-128 w-[44rem] rounded-full bg-[#D3E3FD]/70 blur-3xl"
+    class="pointer-events-none absolute -top-40 -right-32 h-128 w-176 rounded-full bg-[#D3E3FD]/70 blur-3xl"
   />
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute -bottom-32 -left-32 h-96 w-[34rem] rounded-full bg-[#FCE4D8]/65 blur-3xl"
+    class="pointer-events-none absolute -bottom-32 -left-32 h-96 w-136 rounded-full bg-[#FCE4D8]/65 blur-3xl"
   />
 
-  <div class="relative mx-auto max-w-360 px-5 py-14 lg:px-8 lg:py-24">
-    <p class="mb-5 text-base font-bold tracking-[0.2em] text-[#0052B4] uppercase">
-      {kicker}
-    </p>
-    <h1
-      id="solutions-hero-heading"
-      class="mb-6 break-words text-[2rem] leading-[0.95] font-black tracking-tight text-[#1E293B] uppercase min-[400px]:text-[2.5rem] sm:text-6xl lg:text-7xl"
-    >
-      <span class="block">Solutions for real estate</span>
-      <span class="block">teams</span>
-      <span class="block text-[#0052B4]">and outbound sales floors.</span>
-    </h1>
-    <p class="max-w-[60ch] text-base leading-relaxed text-[#64748B] sm:text-lg">
-      MateDial is built real estate–first, with dedicated workflows for investors
-      and wholesalers, and for call centers and home-services teams running outbound at
-      scale. Every plan runs multi-line dialing, caller ID protection, and campaign
-      management — pick the path that matches how your team prospects.
-    </p>
+  <div class="relative mx-auto grid max-w-360 grid-cols-1 items-center gap-12 px-5 py-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16 lg:px-8 lg:py-24">
+    <div class="lg:order-2">
+      <p class="mb-5 text-base font-bold tracking-[0.2em] text-brand-accent uppercase">
+        {kicker}
+      </p>
+      <h1
+        id="solutions-hero-heading"
+        class="mb-6 wrap-break-words text-[2rem] leading-[0.95] font-black tracking-tight text-brand-ink uppercase min-[400px]:text-[2.5rem] sm:text-6xl lg:text-7xl"
+      >
+        <span class="block">Built around</span>
+        <span class="block text-brand-accent">how your team</span>
+        <span class="block">works a list.</span>
+      </h1>
+      <p class="max-w-[56ch] text-base md:text-2xl leading-relaxed text-[#64748B] sm:text-lg">
+        Real estate agents, investors and wholesalers, home-services crews, and
+        outbound sales floors all run on the same dialer — the setup changes, the
+        engine doesn't. Pick your vertical and the campaigns, number pool, and pacing
+        come configured for how you prospect.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a
+          href="/#book"
+          class="inline-flex min-h-14 items-center justify-center rounded-full bg-brand-accent px-7 text-base md:text-xl font-bold text-[#FFFFFF] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#CF4E22]"
+        >
+          Schedule a discovery call
+        </a>
+        <a
+          href="#verticals"
+          class="inline-flex min-h-14 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#FFFFFF] px-7 text-base md:text-xl font-semibold text-brand-ink transition hover:-translate-y-0.5 hover:border-brand-ink/50 hover:bg-brand-ink hover:text-brand-canvas duration-300"
+        >
+          See the verticals
+        </a>
+      </div>
+    </div>
+
+    <div class="relative lg:order-1">
+      <div class="rounded-[26px] border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-xl sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-4">
+          <span class="inline-flex items-center gap-2.5 text-base md:text-2xl font-bold tracking-wider text-brand-ink uppercase">
+            <span class="h-2.5 w-2.5 rounded-full bg-brand-accent" />
+            Built for
+          </span>
+          <span class="rounded-full border border-brand-accent/30 bg-[#FCE4D8]/70 px-3 py-1 text-xs md:text-sm font-bold tracking-wider text-brand-accent uppercase">
+            Real-estate first
+          </span>
+        </div>
+
+        <ul class="mt-5 grid gap-4">
+          {verticals.map((v) => (
+            <li class="flex items-start gap-3.5">
+              <span aria-hidden="true" class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-accent" />
+              <span class="grid gap-0.5">
+                <span class="font-bold md:text-2xl text-brand-ink/80">{v.title}</span>
+                <span class="text-base md:text-xl leading-relaxed text-[#64748B]">{v.detail}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-6 rounded-2xl border border-[#E2E8F0] bg-brand-canvas p-4">
+          <p class="text-base md:text-lg leading-relaxed text-[#64748B]">
+            Every plan runs power, preview, and predictive dialing on our own carrier —
+            numbers registered with Verizon and T-Mobile and rotated to stay clear.
+          </p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>

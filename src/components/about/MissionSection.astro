@@ -6,24 +6,26 @@ interface Props {
 const { kicker = "Our mission" } = Astro.props;
 ---
 
-<section aria-labelledby="mission-heading" class="bg-[#FDF7F2] pt-14 pb-7 lg:pt-26">
+<section aria-labelledby="mission-heading" class="bg-brand-canvas pt-14 pb-7 lg:pt-26">
   <div class="mx-auto max-w-360 px-5 text-center lg:px-8">
-    <p class="mb-5 text-base font-bold tracking-[0.2em] text-[#0052B4] uppercase">
+    <p class="mb-5 text-base font-bold tracking-[0.2em] text-brand-accent uppercase">
       {kicker}
     </p>
     <h2
       id="mission-heading"
-      class="mx-auto mb-7 text-4xl leading-[0.98] font-black tracking-tight text-[#1E293B] uppercase sm:text-5xl lg:text-6xl"
+      class="mx-auto mb-7 text-4xl leading-[0.98] font-black tracking-tight text-brand-ink uppercase sm:text-5xl lg:text-6xl"
     >
-      <span class="block">A calling platform</span>
-      <span class="block">teams can build an</span>
-      <span class="block">operation around.</span>
+      <span class="block">More live conversations</span>
+      <div class="flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-4">
+        <span class="">per seat,</span>
+        <span class="block text-brand-accent ">every shift.</span>
+      </div>
     </h2>
-    <p class="mx-auto max-w-[56ch] text-base leading-relaxed text-[#64748B]">
-      Our mission is to change how sales teams connect with prospects by building a
-      powerful, intuitive, and compliant outbound calling platform. We believe that
-      with the right tools, every sales professional can work toward their goals and
-      drive meaningful business growth.
+    <p class="mx-auto max-w-180 text-base md:text-2xl leading-relaxed text-[#64748B]">
+      Our mission is simple: remove the friction between an agent and the person who
+      answers. That means fast dialing, numbers that stay clear, campaigns that respect
+      the rules, and a platform a team can run without a specialist. When the tool gets
+      out of the way, good reps close more.
     </p>
   </div>
 </section>

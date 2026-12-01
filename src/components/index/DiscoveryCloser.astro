@@ -3,10 +3,10 @@ const bookingHref =
   "mailto:support@matedial.com?subject=Schedule%20a%20discovery%20call";
 
 const points = [
-  "30 minutes with someone who runs dialers every day",
-  "A live walkthrough of the platform, not a slide deck",
-  "A dialing plan mapped to your lists and headcount",
-  "No commitment — just a straight read on the fit",
+  "30 minutes with an operator who runs dialers daily",
+  "A live walkthrough on your own list, not a slide deck",
+  "Number pool, pacing, and CRM handoff mapped to your setup",
+  "No commitment — just a straight read on fit",
 ];
 ---
 
@@ -23,27 +23,27 @@ const points = [
   <div class="relative mx-auto grid max-w-360 grid-cols-1 items-center gap-12 px-5 py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:px-8 lg:py-28">
     <div>
       <p class="mb-4 text-base font-bold tracking-[0.2em] text-[#E65C2E] uppercase">
-        Discovery call
+        Walk it yourself
       </p>
       <h2
         id="closer-heading"
         class="mb-5 text-4xl leading-[0.95] font-black tracking-tight text-[#1E293B] uppercase sm:text-6xl"
       >
-        See it run on
+        Bring your list.
         <br />
-        <span class="text-[#0052B4]">your own list.</span>
+        <span class="text-[#E65C2E]">We&apos;ll dial it live.</span>
       </h2>
-      <p class="mb-7 max-w-[44ch] text-base leading-relaxed text-[#64748B]">
-        We will walk your campaign setup, caller ID strategy, and CRM handoff, then
-        tell you plainly whether MateDial fits how your team dials.
+      <p class="mb-7 max-w-[44ch] text-base md:text-2xl leading-relaxed text-[#64748B]">
+        We&apos;ll walk your campaigns, number pool, and pacing on a real list — then
+        give you a straight read on whether MateDial fits how your floor works.
       </p>
 
       <ul class="grid max-w-[44ch] gap-3">
         {points.map((point) => (
-          <li class="relative pl-6 text-base leading-normal text-[#1E293B]/85">
+          <li class="relative pl-6 text-base md:text-xl leading-normal text-[#1E293B]/85">
             <span
               aria-hidden="true"
-              class="absolute top-[0.7em] left-0 h-[2px] w-3.5 bg-[#0052B4]"
+              class="absolute top-[0.7em] left-0 h-[2px] w-3.5 bg-[#E65C2E]"
             />
             {point}
           </li>
@@ -56,7 +56,7 @@ const points = [
         <div class="flex items-center gap-3">
           <span
             aria-hidden="true"
-            class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#D3E3FD] text-[#0052B4]"
+            class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FCE4D8] text-[#E65C2E]"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect width="18" height="18" x="3" y="4" rx="2" />
@@ -65,14 +65,14 @@ const points = [
           </span>
           <div>
             <p class="text-base font-bold tracking-[0.2em] text-[#64748B] uppercase">
-              Pick a time
+              Grab a slot
             </p>
             <p class="text-xl leading-tight font-extrabold tracking-tight text-[#1E293B]">
               30-minute discovery call
             </p>
           </div>
         </div>
-        <span class="inline-flex shrink-0 items-center rounded-full bg-[#0052B4] px-3 py-1.5 text-base font-bold text-[#FFFFFF]">
+        <span class="inline-flex shrink-0 items-center rounded-full bg-[#E65C2E] px-3 py-1.5 text-base font-bold text-[#FFFFFF]">
           30 min
         </span>
       </div>
@@ -94,7 +94,7 @@ const points = [
 
       <a
         href={bookingHref}
-        class="inline-flex min-h-15 items-center justify-center rounded-full bg-[#0052B4] px-7 text-center text-[1.03rem] font-bold text-[#FFFFFF] shadow-md transition hover:-translate-y-0.5 hover:bg-[#003f8c]"
+        class="inline-flex min-h-15 items-center justify-center rounded-full bg-[#E65C2E] px-7 text-center text-[1.03rem] font-bold text-[#FFFFFF] shadow-md transition hover:-translate-y-0.5 hover:bg-[#CF4E22]"
       >
         Schedule your discovery call
       </a>
@@ -103,7 +103,7 @@ const points = [
         Prefer email? 
         <a
           href="mailto:support@matedial.com"
-          class="font-semibold text-[#0052B4] underline ml-2 decoration-[#0052B4]/35 underline-offset-4 hover:decoration-[#0052B4]"
+          class="font-semibold text-[#E65C2E] underline ml-2 decoration-[#E65C2E]/35 underline-offset-4 hover:decoration-[#E65C2E]"
         >
           support@matedial.com
         </a>

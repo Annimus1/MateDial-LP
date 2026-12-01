@@ -12,59 +12,58 @@ interface Props {
 
 const defaultStats: StatCard[] = [
   {
-    value: "4x",
-    label: "More conversations",
-    description:
-      "Teams typically report having more live conversations per shift after switching to multi-line dialing.",
+    value: "1–3",
+    label: "Dialing lines",
+    description: "Single-line on Starter, triple-line on Premium and Enterprise.",
     highlighted: false,
   },
   {
-    value: "40%",
-    label: "Higher answer rates",
-    description:
-      "Regional caller ID strategy, rotation, and reputation monitoring help teams that adopt them lift answer rates.",
-    highlighted: false,
+    value: "100",
+    label: "Registered numbers",
+    description: "5 on Starter, 20 on Premium, 100 on Enterprise — extras at $1 each.",
+    highlighted: true,
   },
   {
-    value: "58%",
-    label: "Time saved",
-    description:
-      "Time no longer spent manually dialing or waiting on rings, redirected into conversations.",
+    value: "90–360",
+    label: "Recording vault",
+    description: "Days of call recordings by plan — 90, 180, or 360.",
     highlighted: false,
   },
   {
     value: "99%",
     label: "Uptime",
-    description: "Platform uptime a calling operation can be built around.",
-    highlighted: true,
+    description: "A floor can be built around.",
+    highlighted: false,
   },
 ];
 
 const { stats = defaultStats } = Astro.props;
 ---
 
-<section aria-label="Performance metrics" class="bg-[#FDF7F2] pt-4 pb-14 lg:pb-19">
+  <section aria-label="Platform facts at a glance" class="bg-brand-canvas pt-4 pb-14 lg:pb-19">
   <div class="mx-auto max-w-360 px-5 lg:px-8">
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {stats.map((stat) => (
         <article
           class={`flex flex-col rounded-[22px] border p-7 ${
             stat.highlighted
-              ? "border-[#0052B4]/35 bg-[#D3E3FD]/35 shadow-lg shadow-[#0052B4]/10"
+              ? "border-brand-primary/35 bg-brand-primary/2 shadow-lg shadow-brand-primary/10"
               : "border-[#E2E8F0] bg-[#FFFFFF] shadow-sm"
           }`}
         >
           <span
-            class={`text-5xl leading-none font-black tracking-tight tabular-nums ${
-              stat.highlighted ? "text-[#0052B4]" : "text-[#1E293B]"
+            class={`text-4xl leading-none font-black tracking-tight tabular-nums ${
+              stat.highlighted ? "text-brand-primary" : "text-brand-ink"
             }`}
           >
             {stat.value}
           </span>
-          <span class="mt-4 text-base font-extrabold tracking-[0.14em] text-[#0052B4] uppercase">
+          <span class={`mt-4 text-base md:text-2xl font-extrabold tracking-[0.14em] uppercase ${
+              stat.highlighted ? "text-brand-primary" : "text-brand-accent"
+            }`}>
             {stat.label}
           </span>
-          <p class="mt-2.5 text-base leading-relaxed text-[#64748B]">
+          <p class="mt-2.5 text-base md:text-lg leading-relaxed text-[#64748B]">
             {stat.description}
           </p>
         </article>

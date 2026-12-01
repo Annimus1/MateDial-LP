@@ -1,31 +1,26 @@
 ---
 const details = [
   {
-    title: "MateDial-provided carrier",
-    body: "Calls run over MateDial's own carrier — no bring-your-own-carrier setup to manage.",
-  },
-  {
-    title: "No hardware to install",
-    body: "Runs in the browser. No desk phones, no proprietary hardware, no desktop app.",
+    title: "Browser only",
+    body: "Runs in the browser. No desk phones, no proprietary boxes, no desktop app.",
+    icon: `<rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8" /><path d="M12 17v4" />`,
   },
   {
     title: "Spam-likely detection",
-    body: "Flags numbers at risk of a spam label before it spreads — detection only, with no promise of removal.",
+    body: "Flags a number that's drifting toward a spam label before it spreads, so you can replace it early.",
+    icon: `<path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3z" /><path d="M12 8v4" /><path d="M12 16h.01" />`,
   },
   {
-    title: "Optional carrier registration",
-    body: "Add CNAM and carrier registration to a number that needs an extra layer of trust.",
+    title: "Verizon & T-Mobile registration",
+    body: "Numbers are registered with Verizon and T-Mobile to keep them clear, then rotated so no single one gets overused.",
+    icon: `<path d="M2 20h.01" /><path d="M7 20v-4" /><path d="M12 20V10" /><path d="M17 20V4" />`,
   },
   {
-    title: "Optional team chat",
-    body: "Keep floor coordination inside the platform with built-in internal chat.",
-  },
-  {
-    title: "Custom webhook pipelines",
-    body: "Build a one-way pipeline into any system Zapier doesn't already cover.",
+    title: "Custom webhooks",
+    body: "Push call outcomes into any system that accepts a webhook — no native integration required.",
+    icon: `<path d="M9 17H7A5 5 0 0 1 7 7h1" /><path d="M15 7h2a5 5 0 0 1 0 10h-1" /><path d="M8 12h8" />`,
   },
 ];
-
 ---
 
 <section
@@ -33,28 +28,51 @@ const details = [
   class="border-t border-[#E2E8F0] bg-[#FFFFFF] py-20 lg:py-28"
 >
   <div class="mx-auto max-w-360 px-5 lg:px-8">
-    <p class="mb-4 text-base font-bold tracking-[0.2em] text-[#E65C2E] uppercase">
-      Also included
-    </p>
-    <h2
-      id="details-heading"
-      class="mb-10 max-w-[26ch] text-4xl leading-[0.95] font-black tracking-tight text-[#1E293B] uppercase sm:text-5xl"
-    >
-      Smaller details, still load-bearing.
-    </h2>
+    <div class="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-136">
+        <p class="mb-4 text-base font-bold tracking-[0.2em] text-brand-accent uppercase">
+          Also included
+        </p>
+        <h2
+          id="details-heading"
+          class="text-4xl leading-[0.95] font-black tracking-tight text-brand-ink uppercase sm:text-5xl"
+        >
+          Smaller details, still load-bearing.
+        </h2>
+      </div>
+      <p class="max-w-88 text-base leading-relaxed text-[#64748B]">
+        The pieces that keep a shift running quietly in the background.
+      </p>
+    </div>
 
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
       {details.map((card) => (
-        <article class="flex flex-col gap-2 rounded-[20px] border border-[#E2E8F0] bg-[#FDF7F2] p-5">
-          <h3 class="text-lg leading-snug font-extrabold text-[#1E293B]">
+        <article class="group flex flex-col gap-3 rounded-[22px] border border-[#E2E8F0] bg-brand-canvas p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-brand-accent/40 hover:shadow-xl hover:shadow-brand-accent/10">
+          <span
+            aria-hidden="true"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FCE4D8] text-brand-accent transition-colors group-hover:bg-brand-accent group-hover:text-[#FFFFFF]"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              set:html={card.icon}
+            />
+          </span>
+          <h3 class="text-lg md:text-2xl leading-snug font-extrabold text-brand-ink">
             {card.title}
           </h3>
-          <p class="text-base leading-relaxed text-[#64748B]">
+          <p class="text-base md:text-lg leading-relaxed text-[#64748B]">
             {card.body}
           </p>
         </article>
       ))}
     </div>
-
   </div>
 </section>

@@ -14,92 +14,93 @@ const solutions: VerticalSolution[] = [
   {
     number: "01",
     audience: "For real estate agents",
-    title: "Circle prospect, work FSBOs, and chase expireds without losing the morning.",
+    title: "Circle, FSBO, and expireds, faster.",
     description:
-      "Agents run circle-prospecting, FSBO outreach, and expired-listing campaigns on lists that need to move fast. Multi-line power and predictive dialing get an agent through a list in a fraction of the time a single line takes, and local and regional caller ID presence — set up through a region-specific campaign — keeps calls looking like they belong to the area being worked. Two-way Follow Up Boss sync means call outcomes land in FUB automatically, and contact and stage changes pull back into MateDial without re-entering anything.",
-    linkLabel: "See the real estate agent dialer",
+      "Agents run circle prospecting, FSBO, and expired-listing campaigns on lists that need to move fast. Triple-line dialing on Premium gets an agent through more of the list per hour, and every number is registered with Verizon and T-Mobile and rotated so calls keep connecting. A region-specific number pool keeps your caller ID local to the area being worked, and CRM integration on Premium and above drops outcomes straight into the system you already use.",
+    linkLabel: "See the real-estate dialer",
     linkHref: "/features#capabilities",
     highlights: [
       "Circle prospecting, FSBO, and expired-listing campaigns",
-      "Multi-line power and predictive dialing",
-      "Local and regional caller ID presence via campaign setup",
-      "Two-way Follow Up Boss sync",
+      "Triple-line dialing on Premium",
+      "Local caller ID with Verizon & T-Mobile numbers",
+      "CRM integration on Premium and above",
     ],
     featured: false,
   },
   {
     number: "02",
     audience: "For investors & wholesalers",
-    title: "Work a motivated-seller list at the volume wholesaling actually requires.",
+    title: "Motivated-seller lists, at volume.",
     description:
-      "Investors and wholesalers run motivated-seller campaigns — absentee owners, pre-foreclosures, and other lists where most calls won't convert but the ones that do make the quarter. Multi-line predictive dialing gets more of a large list dialed in a session, campaign-level DNC keeps a flagged contact out of every list loaded into that campaign, and CSV import with automatic deduplication keeps a purchased or scraped list clean before the first call goes out.",
-    linkLabel: "See the real estate investing dialer",
+      "Investors and wholesalers run motivated-seller campaigns — absentee owners, pre-foreclosures, and other lists where most calls won't convert but the ones that do make the quarter. Triple-line dialing on Premium works a large list faster, campaign-level DNC keeps a flagged contact out of every list in that campaign, and CSV import with automatic dedupe keeps a purchased or scraped list clean before the first call goes out. Prefer to skip list-building? Targeted property data is available from $0.04 per record.",
+    linkLabel: "See the investing dialer",
     linkHref: "/features#capabilities",
     highlights: [
       "Motivated-seller list campaigns",
-      "Multi-line predictive dialing for high-volume lists",
+      "Triple-line dialing on Premium",
       "Campaign-level DNC management",
-      "CSV import with automatic deduplication",
+      "CSV import with automatic dedupe",
+      "Property data from $0.04/record",
     ],
     featured: true,
   },
   {
     number: "03",
     audience: "For call centers & home-services teams",
-    title: "Scale a floor — or a service area — without outgrowing the system.",
+    title: "Scale the floor or the service area.",
     description:
-      "Home-services companies run service-area campaigns and repeat-customer outreach; call centers run blended outbound and inbound floors at whatever headcount the season demands. Real-time agent monitoring with whisper and barge-in lets a manager coach mid-call, inbound routing keeps a blended team on one system, and Enterprise plans carry no line cap — high-volume teams run 30+ lines per agent when their lists and staffing support it.",
-    linkLabel: "See the home services dialer",
+      "Home-services companies run service-area and repeat-customer outreach; call centers run blended outbound and inbound floors at whatever headcount the season demands. Live monitoring with whisper and barge-in on Premium and above lets a manager coach mid-call, inbound routing keeps a blended team on one system, and recordings stay in the vault for 90–360 days by plan. Enterprise adds custom agent and admin licenses, 100 numbers, and priority support.",
+    linkLabel: "See the call-center dialer",
     linkHref: "/features#capabilities",
     highlights: [
       "Service-area and repeat-customer campaigns",
-      "Real-time monitoring with whisper and barge-in",
-      "Inbound routing for blended teams",
-      "No line cap on Enterprise plans",
+      "Live monitoring with whisper & barge-in",
+      "Blended inbound and outbound on one system",
+      "90–360 day recording vault",
     ],
     featured: false,
   },
 ];
 ---
 
-<section aria-label="Vertical solutions" class="bg-[#FDF7F2] py-14 lg:py-20">
+<section id="verticals" aria-label="Vertical solutions" class="scroll-mt-24 bg-brand-canvas py-14 lg:py-20">
   <div class="mx-auto grid max-w-360 gap-7 px-5 lg:px-8">
     {solutions.map((item) => (
       <article
         class={`rounded-[26px] border p-7 shadow-sm sm:p-10 lg:p-12 ${
           item.featured
-            ? "border-[#0052B4]/45 bg-linear-to-br from-[#0052B4] via-[#0d265c] to-[#1E293B] text-[#FFFFFF] shadow-xl"
-            : "border-[#E2E8F0] bg-[#FFFFFF] text-[#1E293B]"
+            ? "border-brand-primary/45 bg-linear-to-br from-brand-primary via-[#0d265c] to-brand-ink text-[#FFFFFF] shadow-xl"
+            : "border-[#E2E8F0] bg-[#FFFFFF] text-brand-ink"
         }`}
       >
         <div class="grid grid-cols-1 items-center gap-9 lg:grid-cols-2 lg:gap-14">
           <div class={item.featured ? "lg:order-2" : ""}>
             <span
-              class={`block text-4xl leading-none font-black tracking-tight tabular-nums ${
-                item.featured ? "text-[#D3E3FD]" : "text-[#0052B4]"
+              class={`block text-4xl md:text-5xl leading-none font-black tracking-tight tabular-nums ${
+                item.featured ? "text-[#D3E3FD]" : "text-brand-accent"
               }`}
             >
               {item.number}
             </span>
 
             <p
-              class={`mt-3 text-base font-bold tracking-[0.18em] uppercase ${
-                item.featured ? "text-[#FCE4D8]" : "text-[#E65C2E]"
+              class={`mt-3 text-base md:text-lg font-bold tracking-[0.18em] uppercase ${
+                item.featured ? "text-[#FCE4D8]" : "text-brand-accent"
               }`}
             >
               {item.audience}
             </p>
 
             <h2
-              class={`mt-2.5 max-w-[22ch] text-2xl leading-tight font-extrabold tracking-tight sm:text-3xl ${
-                item.featured ? "text-[#FFFFFF]" : "text-[#1E293B]"
+              class={`mt-2.5 max-w-160 text-2xl leading-tight font-extrabold tracking-tight sm:text-3xl ${
+                item.featured ? "text-[#FFFFFF]" : "text-brand-ink"
               }`}
             >
               {item.title}
             </h2>
 
             <p
-              class={`mt-4 max-w-[54ch] text-base leading-relaxed ${
+              class={`mt-4 max-w-[54ch] text-base md:text-xl leading-relaxed ${
                 item.featured ? "text-[#FFFFFF]/85" : "text-[#64748B]"
               }`}
             >
@@ -108,10 +109,10 @@ const solutions: VerticalSolution[] = [
 
             <a
               href={item.linkHref}
-              class={`mt-6 inline-flex items-center gap-2 text-base font-bold underline underline-offset-4 transition ${
+              class={`mt-6 inline-flex items-center gap-2 text-base md:text-lg font-bold underline underline-offset-4 transition ${
                 item.featured
                   ? "text-[#FFFFFF] decoration-[#FFFFFF]/45 hover:text-[#FCE4D8] hover:decoration-[#FCE4D8]"
-                  : "text-[#0052B4] decoration-[#0052B4]/40 hover:text-[#E65C2E] hover:decoration-[#E65C2E]"
+                  : "text-brand-accent decoration-brand-accent/40 hover:text-[#CF4E22] hover:decoration-[#CF4E22]"
               }`}
             >
               <span>{item.linkLabel}</span>
@@ -122,16 +123,16 @@ const solutions: VerticalSolution[] = [
           <ul class={`grid gap-3 ${item.featured ? "lg:order-1" : ""}`}>
             {item.highlights.map((point) => (
               <li
-                class={`flex items-center gap-3.5 rounded-xl border px-5 py-3.5 text-base font-semibold ${
+                class={`flex items-center md:text-xl gap-3.5 rounded-xl border px-5 py-3.5 text-base font-semibold ${
                   item.featured
                     ? "border-[#FFFFFF]/20 bg-[#FFFFFF]/10 text-[#FFFFFF]"
-                    : "border-[#E2E8F0] bg-[#FDF7F2] text-[#1E293B]"
+                    : "border-[#E2E8F0] bg-brand-canvas text-brand-ink"
                 }`}
               >
                 <span
                   aria-hidden="true"
                   class={`h-2 w-2 shrink-0 rounded-full ${
-                    item.featured ? "bg-[#FCE4D8]" : "bg-[#0052B4]"
+                    item.featured ? "bg-[#FCE4D8]" : "bg-brand-accent"
                   }`}
                 />
                 <span>{point}</span>

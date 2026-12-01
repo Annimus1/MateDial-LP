@@ -1,27 +1,12 @@
 ---
 const initialFeed = [
-  { tone: "idle", line: "Line 13", status: "No answer — rotating caller ID", time: "0:36" },
-  { tone: "live", line: "Line 08", status: "Connected — agent on call", time: "0:18" },
-  { tone: "idle", line: "Line 06", status: "No answer — rotating caller ID", time: "0:36" },
-  { tone: "idle", line: "Line 04", status: "Voicemail detected — skipped", time: "0:25" },
+  { tone: "live", line: "Line 02", status: "Agent connected — live call", time: "0:18" },
+  { tone: "ring", line: "Line 03", status: "Ringing prospect", time: "0:06" },
+  { tone: "idle", line: "Line 01", status: "No answer — number rotated", time: "0:36" },
+  { tone: "idle", line: "Line 03", status: "Voicemail — skipped", time: "0:25" },
 ];
 
-const barWidths = [
-  "w-[30%]",
-  "w-[47%]",
-  "w-[64%]",
-  "w-[81%]",
-  "w-[32%]",
-  "w-[49%]",
-  "w-[66%]",
-  "w-[83%]",
-  "w-[34%]",
-  "w-[51%]",
-  "w-[68%]",
-  "w-[85%]",
-  "w-[36%]",
-  "w-[53%]",
-];
+const barWidths = ["w-[62%]", "w-[84%]", "w-[48%]"];
 
 const toneMap: Record<string, string> = {
   live: "bg-[#0052B4]",
@@ -47,43 +32,44 @@ const toneMap: Record<string, string> = {
 
   <div class="relative mx-auto grid max-w-360 grid-cols-1 items-center gap-12 px-5 py-12 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-16 lg:px-8 lg:py-24">
     <div>
-      <p class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#0052B4]/25 bg-[#FFFFFF] px-4 py-2 text-base font-semibold tracking-[0.14em] text-[#0052B4] uppercase">
+        <p class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#E65C2E]/50 bg-[#FFFFFF] px-4 py-2 text-base font-semibold tracking-[0.14em] text-[#E65C2E] uppercase">
         <span aria-hidden="true" class="h-2 w-2 rounded-full bg-[#E65C2E]" />
-        Cloud outbound dialer — real-estate first
+        Cloud outbound dialer for real-estate teams
       </p>
 
       <h1
         id="hero-heading"
         class="mb-6 break-words text-[2rem] leading-[0.95] font-black tracking-tight text-[#1E293B] uppercase min-[400px]:text-[2.5rem] sm:text-6xl lg:text-7xl"
       >
-        <span class="block font-extrabold">More</span>
-        <span class="block font-extrabold text-[#0052B4]">conversations.</span>
-        <span class="block font-extrabold">Same list.</span>
+        <span class="block font-extrabold">Live answers.</span>
+        <span class="block font-extrabold text-[#E65C2E]">Clean numbers.</span>
+        <span class="block font-extrabold">No wasted dials.</span>
       </h1>
 
-      <p class="mb-8 max-w-[47ch] text-base leading-relaxed text-[#64748B] sm:text-lg">
-        Power, preview, and predictive dialing on our own carrier, with caller ID
-        rotation on every seat and two-way Follow Up Boss sync. Teams typically see
-        more conversations per hour from the same list.
+      <p class="mb-8 max-w-[47ch] md:text-2xl leading-relaxed text-[#64748B] text-lg">
+        Run power, preview, and predictive campaigns on our own carrier. Every number
+        is registered with Verizon and T-Mobile, then rotated before it can get
+        flagged — so agents spend the shift on live conversations instead of fighting
+        carrier filters. Recordings, monitoring, and CRM handoff stay in one place.
       </p>
 
       <div class="mb-5 flex flex-wrap items-center gap-4">
         <a
           href="#book"
-          class="inline-flex min-h-14 items-center justify-center rounded-full bg-[#0052B4] px-8 text-xl py-6 font-bold text-[#FFFFFF] shadow-md transition hover:-translate-y-0.5 hover:bg-[#003f8c]"
+          class="inline-flex min-h-14 items-center justify-center rounded-full bg-[#E65C2E] px-8 text-xl py-6 font-bold text-[#FFFFFF] shadow-md transition hover:-translate-y-0.5 hover:bg-[#CF4E22]"
         >
           Schedule a discovery call
         </a>
         <a
           href="#features"
-          class="inline-flex min-h-14 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#FFFFFF] px-7 text-xl py-6 font-semibold text-[#1E293B] transition hover:-translate-y-0.5 hover:border-[#0052B4]"
+          class="inline-flex min-h-14 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#FFFFFF] px-7 text-xl py-6 font-semibold text-[#1E293B] transition hover:-translate-y-0.5 hover:border-[#E65C2E]"
         >
-          See how it works
+          See the platform
         </a>
       </div>
 
-      <p class="text-base tracking-wide text-[#64748B]">
-        30 minutes · live walkthrough of the platform · no commitment
+      <p class="text-lg tracking-wide text-[#64748B]">
+        30 minutes · live walkthrough on your own list · no commitment
       </p>
     </div>
 
@@ -91,18 +77,18 @@ const toneMap: Record<string, string> = {
       <div class="relative rounded-[26px] border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-4">
           <span class="inline-flex items-center gap-2.5 text-base font-bold tracking-wider text-[#1E293B] uppercase">
-            <span class="h-2.5 w-2.5 rounded-full bg-[#0052B4]" />
-            Live session
+            <span class="h-2.5 w-2.5 rounded-full bg-[#E65C2E]" />
+            Live floor
           </span>
-          <span class="rounded-full border border-[#0052B4]/30 bg-[#D3E3FD]/60 px-3.5 py-1 text-base font-bold tracking-wider text-[#0052B4] uppercase">
-            14 lines · 1 agent
+          <span class="rounded-full border border-[#E65C2E]/30 bg-[#FCE4D8]/70 px-3.5 py-1 text-base font-bold tracking-wider text-[#E65C2E] uppercase">
+            3 lines · 1 agent
           </span>
         </div>
 
         <div class="grid grid-cols-2 gap-4 py-4">
           <div class="border-r border-[#E2E8F0] pr-4">
             <span class="mb-1 block text-base font-semibold tracking-[0.16em] text-[#64748B] uppercase">
-              Dials this session
+              Dials today
             </span>
             <span
               data-console-dials
@@ -113,22 +99,22 @@ const toneMap: Record<string, string> = {
           </div>
           <div>
             <span class="mb-1 block text-base font-semibold tracking-[0.16em] text-[#64748B] uppercase">
-              Live connects
+              Live answers
             </span>
             <span
               data-console-connects
-              class="block text-4xl font-extrabold tracking-tight text-[#0052B4] tabular-nums sm:text-[2.75rem]"
+              class="block text-4xl font-extrabold tracking-tight text-[#E65C2E] tabular-nums sm:text-[2.75rem]"
             >
               153
             </span>
           </div>
         </div>
 
-        <div class="grid grid-cols-7 gap-2 py-3">
-          {Array.from({ length: 14 }).map((_, idx) => (
+        <div class="grid grid-cols-3 gap-2 py-3">
+          {Array.from({ length: 3 }).map((_, idx) => (
             <span class="relative block h-8 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#FDF7F2]">
               <i
-                class={`block h-full rounded-md bg-[#0052B4] ${barWidths[idx] ?? "w-[30%]"}`}
+                class={`block h-full rounded-md bg-[#E65C2E] ${barWidths[idx] ?? "w-[30%]"}`}
               />
             </span>
           ))}
@@ -155,17 +141,8 @@ const toneMap: Record<string, string> = {
         </div>
 
         <p class="mt-3.5 text-base font-semibold tracking-[0.16em] text-[#64748B] uppercase">
-          Illustrative session view
+          Illustrative floor view
         </p>
-      </div>
-
-      <div class="mt-3 flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] px-5 py-3.5 shadow-lg lg:absolute lg:-right-4 lg:-bottom-6 lg:mt-0">
-        <span class="text-xl leading-none font-bold text-[#E65C2E]">⇄</span>
-        <span class="text-base leading-snug font-semibold text-[#1E293B]">
-          Follow Up Boss
-          <br />
-          <em class="font-medium text-[#64748B] not-italic">two-way sync</em>
-        </span>
       </div>
     </div>
   </div>
@@ -177,8 +154,9 @@ const toneMap: Record<string, string> = {
     ["Ringing…", "ring"],
     ["Voicemail detected — skipped", "idle"],
     ["No answer — rotating caller ID", "idle"],
+    ["Spam guard — rotating caller ID", "idle"],
     ["Dialing next contact", "next"],
-    ["Pushed outcome to Follow Up Boss", "ring"],
+    ["Pushed outcome to CRM", "ring"],
   ] as const;
 
   const toneClassMap: Record<string, string> = {
@@ -205,7 +183,7 @@ const toneMap: Record<string, string> = {
       connectsEl.textContent = connects.toLocaleString("en-US");
 
       const [statusText, tone] = events[Math.floor(Math.random() * events.length)];
-      const lineNum = `Line ${String(1 + Math.floor(Math.random() * 14)).padStart(2, "0")}`;
+      const lineNum = `Line ${String(1 + Math.floor(Math.random() * 3)).padStart(2, "0")}`;
       const timeVal = `0:${String(2 + Math.floor(Math.random() * 50)).padStart(2, "0")}`;
 
       const row = document.createElement("div");

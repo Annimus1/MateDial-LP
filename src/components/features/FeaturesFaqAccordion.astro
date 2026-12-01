@@ -6,34 +6,44 @@ interface FaqItem {
 
 const faqs: FaqItem[] = [
   {
-    question: "How many lines can MateDial call at once?",
+    question: "How many lines can MateDial dial at once?",
     answer:
-      "Standard plans support up to 14 simultaneous lines per agent, with line pooling across agents in shared sessions. Enterprise plans remove the line cap so high-volume teams can dial 30+ lines per agent when list depth and staffing support it.",
+      "Starter dials a single line; Premium and Enterprise run triple-line dialing. Pacing controls hold abandon rate under 3%, and agents only get handed a call when a person answers.",
   },
   {
-    question: "How many caller IDs does MateDial include?",
+    question: "How many phone numbers come with each plan?",
     answer:
-      "Each seat gets its own number pool: 35 caller IDs per seat on Starter and 100 caller IDs per seat on Standard and above, paired with automatic rotation and reputation monitoring.",
+      "5 registered numbers on Starter, 20 on Premium, and 100 on Enterprise, with extra numbers at $1 each. Numbers are registered with Verizon and T-Mobile, rotated to avoid spam flags, and backed by reputation monitoring.",
   },
   {
-    question: "Does MateDial integrate with Follow Up Boss?",
+    question: "What's included in each plan?",
     answer:
-      "Yes. Follow Up Boss is supported with two-way sync so call outcomes push into Follow Up Boss while contact and stage updates pull back automatically.",
+      "Starter ($60/mo) gives one agent a single line, 5 numbers, and a 90-day recording vault. Premium ($80/mo) adds triple-line dialing, uncapped inbound and outbound, live monitoring, campaign monitoring, 20 numbers, a 180-day vault, and CRM integration. Enterprise ($500/mo) adds custom agent and admin licenses, 100 numbers, a 360-day vault, and dedicated support.",
   },
   {
-    question: "What CRMs does MateDial integrate with?",
+    question: "Does MateDial integrate with my CRM?",
     answer:
-      "In addition to two-way Follow Up Boss sync, teams connect GoHighLevel, Salesforce, HubSpot, and thousands of other apps via one-way Zapier flows or custom webhooks, plus MyPlusLeads lead ingestion.",
+      "Yes — external CRM integration on Premium and above keeps call outcomes and contact or stage changes in sync with the systems you already run.",
   },
   {
-    question: "Does MateDial protect against spam-flagged numbers?",
+    question: "What CRMs does MateDial connect with?",
     answer:
-      "MateDial includes caller ID rotation, reputation monitoring, spam-likely risk detection, and optional CNAM and carrier registration to help keep numbers healthy.",
+      "GoHighLevel, Salesforce, HubSpot, and thousands of other apps via Zapier or custom webhooks, plus MyPlusLeads lead ingestion.",
+  },
+  {
+    question: "How do you keep numbers from getting flagged?",
+    answer:
+      "Every number is registered with Verizon and T-Mobile, rotated so none gets overused, and monitored for spam risk. Spam-likely detection flags a number before a label spreads, and CNAM adds another layer of trust.",
+  },
+  {
+    question: "Do you provide lead lists?",
+    answer:
+      "Yes. Targeted property data lists start at $0.04 per record, billed monthly. Load them into a campaign like any other list, or upload your own alongside them.",
   },
   {
     question: "Who is MateDial for?",
     answer:
-      "It is built for real estate agents, investors and wholesalers, home-services teams, and outbound sales floors looking for fast multi-line calling in the browser.",
+      "Real estate agents, investors and wholesalers, home-services teams, and outbound sales floors that want fast multi-line calling in the browser — from a solo rep to a full room.",
   },
 ];
 ---
@@ -41,15 +51,15 @@ const faqs: FaqItem[] = [
 <section
   id="faq"
   aria-labelledby="faq-heading"
-  class="border-t border-[#E2E8F0] bg-[#FDF7F2] py-20 lg:py-28"
+  class="border-t border-[#E2E8F0] bg-brand-canvas py-20 lg:py-28"
 >
-  <div class="mx-auto max-w-360 px-5 lg:px-8">
-    <p class="mb-4 text-base font-bold tracking-[0.2em] text-[#E65C2E] uppercase">
+  <div class="mx-auto max-w-260 px-5 lg:px-8">
+    <p class="mb-4 text-base font-bold tracking-[0.2em] text-brand-accent uppercase">
       FAQ
     </p>
     <h2
       id="faq-heading"
-      class="mb-10 text-4xl leading-[0.95] font-black tracking-tight text-[#1E293B] uppercase sm:text-5xl"
+      class="mb-10 text-4xl leading-[0.95] font-black tracking-tight text-brand-ink uppercase sm:text-5xl"
     >
       Common questions.
     </h2>
@@ -65,13 +75,13 @@ const faqs: FaqItem[] = [
             data-faq-trigger
             aria-expanded="false"
             aria-controls={`faq-panel-${idx}`}
-            class="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left text-base font-bold text-[#1E293B] transition hover:bg-[#FCE4D8]/25"
+            class="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left text-base md:text-2xl font-bold text-brand-ink/70 transition hover:bg-[#FCE4D8]/25"
           >
             <span>{faq.question}</span>
             <span
               data-faq-icon
               aria-hidden="true"
-              class="shrink-0 text-lg font-bold text-[#0052B4] transition-transform duration-200"
+              class="shrink-0 text-lg font-bold text-brand-accent transition-transform duration-200"
             >
               +
             </span>
@@ -80,7 +90,7 @@ const faqs: FaqItem[] = [
             id={`faq-panel-${idx}`}
             data-faq-panel
             hidden
-            class="border-t border-[#E2E8F0] bg-[#FDF7F2]/60 px-6 py-4 text-base leading-relaxed text-[#64748B]"
+            class="border-t border-[#E2E8F0] bg-brand-canvas/60 px-6 py-4 text-base md:text-xl leading-relaxed text-[#64748B]"
           >
             {faq.answer}
           </div>
@@ -102,7 +112,7 @@ const faqs: FaqItem[] = [
       if (panel) panel.hidden = isOpen;
       if (icon) {
         icon.textContent = isOpen ? "+" : "−";
-        icon.classList.toggle("text-[#E65C2E]", !isOpen);
+        icon.classList.toggle("text-brand-accent", !isOpen);
       }
     });
   });

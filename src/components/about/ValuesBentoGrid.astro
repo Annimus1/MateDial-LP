@@ -13,39 +13,38 @@ interface Props {
 const defaultValues: ValueItem[] = [
   {
     number: "01",
-    title: "Customer Success",
+    title: "Operator first",
     description:
-      "We're dedicated to helping our customers achieve their goals and exceed their targets.",
+      "The people on the phones shape the roadmap. If a change doesn't help a shift, it doesn't ship.",
   },
   {
     number: "02",
-    title: "Innovation",
+    title: "Keep improving",
     description:
-      "We continuously evolve our platform with cutting-edge technology and features.",
+      "Ship useful changes — better pacing, cleaner numbers, faster handoffs — not features built for a demo.",
   },
   {
     number: "03",
-    title: "Compliance First",
+    title: "Call it clean",
     description:
-      "We prioritize regulatory compliance and data security in everything we build.",
+      "Permitted calling hours, campaign-level DNC, and numbers registered with Verizon and T-Mobile keep you on the right side of the rules.",
   },
   {
     number: "04",
-    title: "Team Empowerment",
+    title: "Built for coaches",
     description:
-      "We build tools that empower sales teams to work smarter, not harder.",
+      "Live monitoring, whisper, and barge-in let a manager coach on the call instead of reviewing it a day later.",
   },
   {
     number: "05",
-    title: "Quality & Reliability",
-    description:
-      "We maintain 99%+ uptime and deliver enterprise-grade performance.",
+    title: "Built to stay up",
+    description: "A cloud platform your floor can depend on, shift after shift.",
   },
   {
     number: "06",
-    title: "Continuous Growth",
+    title: "Grow without a rebuild",
     description:
-      "We invest in our platform and team to deliver ongoing value to customers.",
+      "Start single-line, move to triple, and add seats and numbers as the team grows — the setup scales with you.",
   },
 ];
 
@@ -54,33 +53,33 @@ const { kicker = "Our values", values = defaultValues } = Astro.props;
 
 <section
   aria-labelledby="values-heading"
-  class="border-t border-[#E2E8F0] bg-[#FDF7F2] py-14 lg:py-24"
+  class="border-t border-[#E2E8F0] bg-brand-canvas py-14 lg:py-24"
 >
   <div class="mx-auto max-w-360 px-5 lg:px-8">
-    <p class="mb-4 text-base font-bold tracking-[0.2em] text-[#0052B4] uppercase">
+    <p class="mb-4 text-base font-bold tracking-[0.2em] text-brand-accent uppercase">
       {kicker}
     </p>
     <h2
       id="values-heading"
-      class="mb-11 text-4xl leading-[0.98] font-black tracking-tight text-[#1E293B] uppercase sm:text-5xl"
+      class="mb-11 text-4xl leading-[0.98] font-black tracking-tight text-brand-ink uppercase sm:text-5xl"
     >
-      <span class="block">The principles that</span>
-      <span class="block">guide how we build</span>
-      <span class="block">and how we serve.</span>
+      <span class="block"><span class="text-brand-accent">How</span> we build,</span>
+      <span class="block">how <span class="text-brand-accent">we</span> ship,</span>
+      <span class="block">how we <span class="text-brand-accent">support</span></span>
     </h2>
 
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {values.map((item) => (
         <article
-          class="rounded-[20px] border border-[#E2E8F0] bg-[#FFFFFF] p-7 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#0052B4]/40 hover:shadow-2xl hover:shadow-[#0052B4]/10"
+          class="rounded-[20px] border border-[#E2E8F0] bg-[#FFFFFF] p-7 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-brand-accent/40 hover:shadow-xl hover:shadow-brand-accent/15"
         >
-          <span class="block text-base font-extrabold tracking-[0.14em] text-[#0052B4] tabular-nums">
+          <span class="block text-base md:text-5xl font-extrabold tracking-[0.14em] text-brand-accent tabular-nums">
             {item.number}
           </span>
-          <h3 class="mt-3 text-xl leading-tight font-extrabold text-[#1E293B]">
+          <h3 class="mt-3 text-xl md:text-3xl leading-tight font-extrabold text-brand-ink">
             {item.title}
           </h3>
-          <p class="mt-2.5 text-base leading-relaxed text-[#64748B]">
+          <p class="mt-2.5 text-base md:text-xl leading-relaxed text-[#64748B]">
             {item.description}
           </p>
         </article>
