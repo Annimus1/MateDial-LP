@@ -1,8 +1,480 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import PlanCalculator from "../components/Dialer/PlanCalculator.astro";
+import DialerPlanCta from "../components/Dialer/DialerPlanCta.astro";
+
+const extraNumberPrice = 1;
+
+const listTiers = [
+  { maxRecords: 5000, rate: 0.03 },
+  { maxRecords: 15000, rate: 0.025 },
+  { maxRecords: null, rate: 0.02 },
+];
+
+const pricing = {
+  extraNumberPrice,
+  listTiers,
+  starterDialer: {
+    id: "starter",
+    title: "Starter Dialer",
+    shortName: "Starter",
+    monthlyPrice: 60,
+    annualPrice: 48,
+    includedNumbers: 5,
+  },
+  premiumDialer: {
+    id: "premium",
+    title: "Premium Dialer",
+    shortName: "Premium",
+    monthlyPrice: 80,
+    annualPrice: 64,
+    includedNumbers: 20,
+  },
+};
+
+interface Plan {
+  id: string;
+  title: string;
+  badge: string;
+  tag?: string;
+  description: string;
+  monthly: number;
+  annual: number;
+  savings: number;
+  includedNumbers: number;
+  featured: boolean;
+  featureLabel: string;
+  features: string[];
+}
+
+const plans: Plan[] = [
+  {
+    id: "starter",
+    title: "Starter Dialer",
+    badge: "Basic",
+    description:
+      "The ideal setup for single agents or small telemarketing operations looking for maximum call efficiency.",
+    monthly: 60,
+    annual: 48,
+    savings: 144,
+    includedNumbers: 5,
+    featured: false,
+    featureLabel: "Core Features",
+    features: [
+      "<strong>1 Agent Credential</strong> included",
+      "<strong>Single Line Automatic Dialer</strong> & Outbound calls",
+      "Phone Reputation Monitoring & Smart local presence",
+      "5 Phone Numbers (Anti-Spam)",
+      "90 Days Recording Vault Store",
+      "Standard General Support",
+    ],
+  },
+  {
+    id: "premium",
+    title: "Premium Dialer",
+    badge: "Most Popular",
+    tag: "Cloud Architecture",
+    description:
+      "Perfect for growing teams requiring multi-line power, inbound routing, and CRM integrations.",
+    monthly: 80,
+    annual: 64,
+    savings: 192,
+    includedNumbers: 20,
+    featured: true,
+    featureLabel: "What's Included",
+    features: [
+      "<strong>Everything included in Starter +</strong>",
+      "<strong>Triple Line Dialer</strong>",
+      "<strong>Inbound & Outbound</strong> Uncapped Calling",
+      "<strong>Real-time Agent Monitoring</strong>",
+      "<strong>Campaign Monitoring</strong>",
+      `<strong>20 Registered Phone Numbers</strong> (+$${extraNumberPrice} per extra Number)`,
+      "<strong>180 Days Recording Vault Store</strong>",
+      "<strong>Quality Control & External CRM Integration</strong>",
+    ],
+  },
+  {
+    id: "enterprise",
+    title: "Enterprise Scale",
+    badge: "Company Custom",
+    description:
+      "For full-scale outbound fleets and operations needing high-volume infrastructure deployment.",
+    monthly: 500,
+    annual: 400,
+    savings: 1200,
+    includedNumbers: 100,
+    featured: false,
+    featureLabel: "Enterprise Features",
+    features: [
+      "<strong>Everything included in Premium +</strong>",
+      "<strong>Custom Agent & Admin licenses</strong> volume discounts",
+      "Multiline Dialer <strong>20 concurrent lines</strong>",
+      `<strong>100 Registered Phone Numbers</strong> (+$${extraNumberPrice} per extra Number)`,
+      "<strong>Extended 360 Days Recording Vault Store</strong>",
+      "<strong>Dedicated Priority Support</strong>",
+    ],
+  },
+];
+
+const platformFeatures = [
+  {
+    title: "Live Agent Auditing",
+    description:
+      "Listen in on active agent calls, whisper key directions dynamically, or barge into critical closings via your dashboard.",
+    path: "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z",
+  },
+  {
+    title: "Anti-Spam Caller IDs",
+    description:
+      "Clean Caller IDs architecture to ensure maximum call connection rates and protect your system from carrier spam filters.",
+    path: "M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z",
+  },
+  {
+    title: "SIP & VoIP Elasticity",
+    description:
+      "High-concurrency infrastructure engineered to route calls without packet loss or structural degradation.",
+    path: "M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a3 3 0 003 3m13.5-3a3 3 0 003 3m-3-3a3 3 0 00-3-3m-7.5 3l-3-3m0 0l-3 3m3-3v11.25",
+  },
+  {
+    title: "Predictive Pacing",
+    description:
+      "Fine-tune drop rates and dialing algorithms dynamically to maximize agent talk time and reduce idle periods.",
+    path: "M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75",
+  },
+];
+
 ---
 
 <Layout>
-    <h1>Pricing</h1>
-    <p>Coming soon...</p>
+  <section
+    aria-labelledby="pricing-heading"
+    class="relative overflow-hidden border-t border-[#E2E8F0] bg-[#FFFFFF]"
+  >
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute top-1/4 -right-60 h-125 w-125 rounded-full bg-[#D3E3FD]/50 blur-[120px]"
+    >
+    </div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute bottom-1/4 -left-60 h-125 w-125 rounded-full bg-[#FCE4D8]/60 blur-[120px]"
+    >
+    </div>
+
+    <div class="relative mx-auto max-w-360 px-5 py-16 lg:px-8 lg:py-24">
+      <div class="mx-auto flex max-w-2xl flex-col gap-3 text-center">
+        <div class="flex items-center justify-center gap-2">
+          <span aria-hidden="true" class="inline-block h-2 w-2 rounded-full bg-[#E65C2E]"></span>
+          <span class="text-base font-bold tracking-[0.2em] text-[#E65C2E] uppercase">
+            Predictive Dialer Solution
+          </span>
+        </div>
+        <h1
+          id="pricing-heading"
+          class="text-4xl leading-[0.95] font-black tracking-tight text-[#1E293B] uppercase sm:text-5xl lg:text-6xl"
+        >
+          Transparent pricing,
+          <span class="block text-[#0052B4]">uncapped volume</span>
+        </h1>
+        <p class="mx-auto max-w-lg text-base leading-relaxed text-[#64748B] sm:text-lg">
+          Scale your outbound call center operations with an enterprise-grade
+          cloud dialer. No hidden fees.
+        </p>
+      </div>
+
+      <div class="mt-8 flex flex-col items-center justify-center gap-3">
+        <div class="flex items-center justify-center gap-4">
+          <span class="text-base font-bold text-[#64748B] sm:text-lg">Monthly</span>
+          <button
+            id="billing-toggle"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Toggle annual billing"
+            class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[#0052B4] transition-colors duration-200 ease-in-out focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0052B4] focus-visible:ring-offset-2"
+          >
+            <span
+              id="billing-toggle-dot"
+              class="pointer-events-none inline-block h-5 w-5 translate-x-0 transform rounded-full bg-[#FFFFFF] shadow-sm ring-0 transition duration-200 ease-in-out"
+            ></span>
+          </button>
+          <div class="flex items-center gap-2">
+            <span class="text-base font-bold text-[#1E293B] sm:text-lg">Yearly</span>
+            <span class="rounded-full bg-[#FCE4D8] px-2.5 py-0.5 text-[10px] font-black tracking-wider text-[#E65C2E] uppercase sm:text-xs">
+              Save 20%
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 mb-8 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3 lg:gap-8">
+        {
+          plans.map((plan) => (
+            <div
+              class={`relative flex flex-col justify-between overflow-hidden rounded-[26px] p-6 transition-all duration-300 sm:p-8 ${
+                plan.featured
+                  ? "z-10 border border-[#1E293B] bg-[#1E293B] shadow-2xl lg:scale-[1.04]"
+                  : "border border-[#E2E8F0] bg-[#FFFFFF] shadow-sm hover:shadow-xl"
+              }`}
+            >
+              {plan.featured && (
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute -top-24 right-0 h-52 w-52 rounded-full bg-[#0052B4]/50 blur-3xl"
+                />
+              )}
+
+              <div class="relative flex flex-col gap-6">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span
+                      class={`rounded-full px-2.5 py-1 text-[10px] font-bold tracking-widest uppercase sm:text-xs ${
+                        plan.featured
+                          ? "bg-[#E65C2E] text-[#FFFFFF]"
+                          : "bg-[#D3E3FD] text-[#0052B4]"
+                      }`}
+                    >
+                      {plan.badge}
+                    </span>
+                    {plan.tag && (
+                      <span class="rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-bold tracking-widest text-[#FFFFFF] uppercase sm:text-xs">
+                        {plan.tag}
+                      </span>
+                    )}
+                  </div>
+                  <h2
+                    class={`mt-4 text-2xl font-black tracking-tight sm:text-3xl ${
+                      plan.featured ? "text-[#FFFFFF]" : "text-[#1E293B]"
+                    }`}
+                  >
+                    {plan.title}
+                  </h2>
+                  <p
+                    class={`mt-2 text-sm leading-relaxed sm:text-base ${
+                      plan.featured ? "text-[#FFFFFF]/70" : "text-[#64748B]"
+                    }`}
+                  >
+                    {plan.description}
+                  </p>
+                </div>
+
+                <div class="flex min-h-22.5 flex-col justify-center">
+                  <div
+                    class={`flex items-baseline font-black tracking-tight ${
+                      plan.featured ? "text-[#FFFFFF]" : "text-[#1E293B]"
+                    }`}
+                  >
+                    <span class="mt-2 self-start text-2xl font-semibold text-[#E65C2E] sm:text-3xl">
+                      $
+                    </span>
+                    <span
+                      id={`${plan.id}-price`}
+                      data-monthly={plan.monthly}
+                      data-annual={plan.annual}
+                      class="flex items-baseline text-6xl transition-all duration-200"
+                    >
+                      {plan.monthly}
+                    </span>
+                    <span
+                      id={`${plan.id}-period`}
+                      class="mb-2 ms-1 self-end text-xs font-bold text-[#64748B] sm:text-base"
+                    >
+                      /month
+                    </span>
+                  </div>
+                  <p
+                    id={`${plan.id}-savings`}
+                    class="mt-1 hidden text-[11px] font-black tracking-wide text-[#E65C2E] uppercase sm:text-sm"
+                  >
+                    ✓ Saves ${plan.savings}/year per license
+                  </p>
+                </div>
+
+                <div
+                  class={`border-t pt-6 ${
+                    plan.featured ? "border-white/10" : "border-[#E2E8F0]"
+                  }`}
+                >
+                  <p
+                    class={`mb-4 text-xs font-bold tracking-wider uppercase sm:text-sm ${
+                      plan.featured ? "text-[#FCE4D8]" : "text-[#1E293B]"
+                    }`}
+                  >
+                    {plan.featureLabel}
+                  </p>
+                  <ul
+                    class={`flex flex-col gap-3.5 text-sm font-medium sm:text-base ${
+                      plan.featured ? "text-[#FFFFFF]/80" : "text-[#64748B]"
+                    }`}
+                  >
+                    {plan.features.map((item) => (
+                      <li class="flex items-start gap-3">
+                        <span
+                          class={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold sm:text-xs ${
+                            plan.featured
+                              ? "bg-[#FCE4D8] text-[#E65C2E]"
+                              : "bg-[#D3E3FD] text-[#0052B4]"
+                          }`}
+                        >
+                          ✓
+                        </span>
+                        <span set:html={item} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="relative mt-8">
+                <DialerPlanCta
+                  id={`${plan.id}-btn`}
+                  plan={plan.id}
+                  planName={plan.title}
+                  billing="monthly"
+                  source={`pricing-card-${plan.id}`}
+                  buttonLabel={plan.id === "enterprise" ? "Contact Sales" : `Deploy ${plan.title.replace(" Dialer", "")}`}
+                  buttonClass={`min-h-12 rounded-full px-4 py-3.5 text-sm font-bold hover:-translate-y-0.5 ${
+                    plan.featured
+                      ? "bg-[#0052B4] text-[#FFFFFF] shadow-md hover:bg-[#003f8c]"
+                      : "border border-[#0052B4]/30 bg-[#FFFFFF] text-[#0052B4] hover:border-transparent hover:bg-[#0052B4] hover:text-[#FFFFFF]"
+                  }`}
+                  modalTitle={`Request ${plan.title}`}
+                  modalDescription={plan.id === "enterprise"
+                    ? "Tell us about your operation and we'll build a custom Enterprise quote."
+                    : `Share your contact details and we'll prepare your ${plan.title} setup.`}
+                />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <p
+        id="cancellation-note"
+        class="mx-auto hidden max-w-md text-center text-xs font-medium text-[#64748B] transition-all duration-200 sm:text-base"
+      >
+        <span class="font-bold text-[#E65C2E]">* Note</span>: In case of
+        cancellation, subscription months used will be calculated and billed at
+        the standard monthly pricing.
+      </p>
+    </div>
+  </section>
+
+  <section aria-label="Plan calculator" class="bg-[#FFFFFF]">
+    <div class="mx-auto max-w-360 px-5 py-16 lg:px-8 lg:py-24">
+      <PlanCalculator pricing={pricing} />
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="platform-heading"
+    class="relative overflow-hidden bg-[#FDF7F2]"
+  >
+    <div class="relative mx-auto max-w-360 px-5 py-16 lg:px-8 lg:py-24">
+      <div class="mx-auto mb-14 flex max-w-2xl flex-col gap-3 text-center">
+        <div class="flex items-center justify-center gap-2">
+          <span aria-hidden="true" class="inline-block h-2 w-2 rounded-full bg-[#E65C2E]"></span>
+          <span class="text-base font-bold tracking-[0.2em] text-[#E65C2E] uppercase">
+            Platform Core Architecture
+          </span>
+        </div>
+        <h2
+          id="platform-heading"
+          class="text-4xl leading-[0.98] font-black tracking-tight text-[#1E293B] uppercase sm:text-5xl"
+        >
+          Engineered for
+          <span class="text-[#0052B4]">zero downtime</span>
+        </h2>
+        <p class="mx-auto max-w-lg text-base leading-relaxed text-[#64748B] sm:text-lg">
+          Robust, cloud-native technology designed to support intensive
+          telemarketing workflows seamlessly.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          platformFeatures.map((feature) => (
+            <div class="flex flex-col items-center gap-5 rounded-[22px] border border-[#E2E8F0] bg-[#FFFFFF] p-8 shadow-sm transition-all duration-300 hover:shadow-md">
+              <div class="text-[#E65C2E]">
+                <svg
+                  class="h-10 w-10"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d={feature.path}
+                  />
+                </svg>
+              </div>
+              <div class="flex flex-col gap-2">
+                <h3 class="text-center text-lg font-bold leading-snug tracking-tight text-[#1E293B] sm:text-xl">
+                  {feature.title}
+                </h3>
+                <p class="text-center text-sm leading-relaxed font-medium text-[#64748B] sm:text-base">
+                  {feature.description}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 </Layout>
+
+<script>
+  function initBillingToggle() {
+    const toggle = document.getElementById("billing-toggle");
+    const dot = document.getElementById("billing-toggle-dot");
+    const note = document.getElementById("cancellation-note");
+
+    if (!toggle || !dot || toggle.dataset.ready === "true") return;
+    toggle.dataset.ready = "true";
+
+    const planIds = ["starter", "premium", "enterprise"];
+    let isAnnual = false;
+
+    const apply = () => {
+      toggle.setAttribute("aria-checked", String(isAnnual));
+      dot.classList.toggle("translate-x-0", !isAnnual);
+      dot.classList.toggle("translate-x-5", isAnnual);
+      note?.classList.toggle("hidden", !isAnnual);
+
+      for (const id of planIds) {
+        const price = document.getElementById(`${id}-price`);
+        const period = document.getElementById(`${id}-period`);
+        const savings = document.getElementById(`${id}-savings`);
+
+        if (price) {
+          price.textContent =
+            price.getAttribute(isAnnual ? "data-annual" : "data-monthly") ?? "";
+        }
+        if (period) {
+          period.textContent = isAnnual ? "/month, billed annually" : "/month";
+        }
+        savings?.classList.toggle("hidden", !isAnnual);
+
+        const cta = document.getElementById(`${id}-btn`);
+        if (cta) cta.dataset.billing = isAnnual ? "annual" : "monthly";
+      }
+    };
+
+    toggle.addEventListener("click", () => {
+      isAnnual = !isAnnual;
+      apply();
+    });
+
+    apply();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initBillingToggle);
+  } else {
+    initBillingToggle();
+  }
+</script>

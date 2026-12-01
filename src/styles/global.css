@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-accent: #E65C2E;
+  --color-brand-primary: #0052B4;
+  --color-brand-ink: #1E293B;
+  --color-brand-canvas: #FDF7F2;
+}
+
 html {
   font-size: 100%;
 }
