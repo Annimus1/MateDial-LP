@@ -76,6 +76,7 @@ const companyLinks = [
           <li>
             <a
               href={item.href}
+              data-scroll-top={item.href === "#top" ? "true" : undefined}
               class="inline-flex py-0.5 text-base text-[#FFFFFF]/80 no-underline transition hover:text-[#FCE4D8]"
             >
               {item.label}
@@ -92,3 +93,29 @@ const companyLinks = [
     </p>
   </div>
 </footer>
+
+<script>
+  function initBackToTop() {
+    document
+      .querySelectorAll<HTMLAnchorElement>("[data-scroll-top]")
+      .forEach((link) => {
+        if (link.dataset.scrollReady === "true") return;
+        link.dataset.scrollReady = "true";
+
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "auto"
+            : "smooth";
+          window.scrollTo({ top: 0, behavior });
+        });
+      });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initBackToTop);
+  } else {
+    initBackToTop();
+  }
+</script>
