@@ -61,13 +61,14 @@ const verticals = [
 
       <div class="mt-8 flex flex-wrap items-center gap-4">
         <a
-          href="/#book"
+          href="/pricing"
           class="inline-flex min-h-14 items-center justify-center rounded-full bg-brand-accent px-7 text-base md:text-xl font-bold text-[#FFFFFF] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#CF4E22]"
         >
           Schedule a discovery call
         </a>
         <a
           href="#verticals"
+          data-scroll-smooth
           class="inline-flex min-h-14 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#FFFFFF] px-7 text-base md:text-xl font-semibold text-brand-ink transition hover:-translate-y-0.5 hover:border-brand-ink/50 hover:bg-brand-ink hover:text-brand-canvas duration-300"
         >
           See the verticals
@@ -109,3 +110,27 @@ const verticals = [
     </div>
   </div>
 </section>
+
+<script>
+  document
+    .querySelectorAll<HTMLAnchorElement>("[data-scroll-smooth]")
+    .forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const href = link.getAttribute("href");
+        if (!href || !href.startsWith("#")) return;
+
+        const target = document.querySelector<HTMLElement>(href);
+        if (!target) return;
+
+        event.preventDefault();
+
+        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
+          .matches
+          ? "auto"
+          : "smooth";
+
+        target.scrollIntoView({ behavior, block: "start" });
+        history.pushState(null, "", href);
+      });
+    });
+</script>

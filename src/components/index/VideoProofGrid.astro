@@ -38,7 +38,11 @@ const defaultVideos: VideoItem[] = [
 const { videos = defaultVideos } = Astro.props;
 ---
 
-<section id="videos" aria-labelledby="videos-heading" class="pb-20 lg:pb-28">
+<section
+  id="videos"
+  aria-labelledby="videos-heading"
+  class="scroll-mt-24 pb-20 lg:pb-28"
+>
   <div class="mx-auto max-w-360 px-5 lg:px-8">
     <header class="mb-9 flex flex-wrap items-baseline justify-between gap-4">
       <h2

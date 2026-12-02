@@ -10,7 +10,7 @@ interface Props {
 const {
   kicker = "What the platform does",
   primaryCtaLabel = "Schedule a discovery call",
-  primaryCtaHref = "/#book",
+  primaryCtaHref = "/pricing",
   secondaryCtaLabel = "See capabilities",
   secondaryCtaHref = "#capabilities",
 } = Astro.props;
@@ -61,6 +61,7 @@ const {
         </a>
         <a
           href={secondaryCtaHref}
+          data-scroll-smooth
           class="inline-flex min-h-14 items-center justify-center rounded-full border border-brand-border px-7 text-base  md:text-xl font-semibold text-brand-ink transition hover:-translate-y-0.5 duration-300 hover:text-brand-canvas hover:bg-brand-ink"
         >
           {secondaryCtaLabel}
@@ -96,3 +97,27 @@ const {
     </div>
   </div>
 </section>
+
+<script>
+  document
+    .querySelectorAll<HTMLAnchorElement>("[data-scroll-smooth]")
+    .forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const href = link.getAttribute("href");
+        if (!href || !href.startsWith("#")) return;
+
+        const target = document.querySelector<HTMLElement>(href);
+        if (!target) return;
+
+        event.preventDefault();
+
+        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
+          .matches
+          ? "auto"
+          : "smooth";
+
+        target.scrollIntoView({ behavior, block: "start" });
+        history.pushState(null, "", href);
+      });
+    });
+</script>

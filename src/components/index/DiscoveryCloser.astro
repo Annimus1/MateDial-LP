@@ -17,21 +17,21 @@ const points = [
 >
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute -top-48 left-1/2 h-[37.5rem] w-[62.5rem] -translate-x-1/2 rounded-full bg-[#D3E3FD]/55 blur-3xl"
+    class="pointer-events-none absolute -top-48 left-1/2 h-150 w-250 -translate-x-1/2 rounded-full bg-[#D3E3FD]/55 blur-3xl"
   />
 
   <div class="relative mx-auto grid max-w-360 grid-cols-1 items-center gap-12 px-5 py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:px-8 lg:py-28">
     <div>
-      <p class="mb-4 text-base font-bold tracking-[0.2em] text-[#E65C2E] uppercase">
+      <p class="mb-4 text-base font-bold tracking-[0.2em] text-brand-accent uppercase">
         Walk it yourself
       </p>
       <h2
         id="closer-heading"
-        class="mb-5 text-4xl leading-[0.95] font-black tracking-tight text-[#1E293B] uppercase sm:text-6xl"
+        class="mb-5 text-4xl leading-[0.95] font-black tracking-tight text-brand-ink uppercase sm:text-6xl"
       >
         Bring your list.
         <br />
-        <span class="text-[#E65C2E]">We&apos;ll dial it live.</span>
+        <span class="text-brand-accent">We&apos;ll dial it live.</span>
       </h2>
       <p class="mb-7 max-w-[44ch] text-base md:text-2xl leading-relaxed text-[#64748B]">
         We&apos;ll walk your campaigns, number pool, and pacing on a real list — then
@@ -40,10 +40,10 @@ const points = [
 
       <ul class="grid max-w-[44ch] gap-3">
         {points.map((point) => (
-          <li class="relative pl-6 text-base md:text-xl leading-normal text-[#1E293B]/85">
+          <li class="relative pl-6 text-base md:text-xl leading-normal text-brand-ink/85">
             <span
               aria-hidden="true"
-              class="absolute top-[0.7em] left-0 h-[2px] w-3.5 bg-[#E65C2E]"
+              class="absolute top-[0.7em] left-0 h-0.5 w-3.5 bg-brand-accent"
             />
             {point}
           </li>
@@ -56,7 +56,7 @@ const points = [
         <div class="flex items-center gap-3">
           <span
             aria-hidden="true"
-            class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FCE4D8] text-[#E65C2E]"
+            class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FCE4D8] text-brand-accent"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect width="18" height="18" x="3" y="4" rx="2" />
@@ -67,12 +67,12 @@ const points = [
             <p class="text-base font-bold tracking-[0.2em] text-[#64748B] uppercase">
               Grab a slot
             </p>
-            <p class="text-xl leading-tight font-extrabold tracking-tight text-[#1E293B]">
+            <p class="text-xl leading-tight font-extrabold tracking-tight text-brand-ink">
               30-minute discovery call
             </p>
           </div>
         </div>
-        <span class="inline-flex shrink-0 items-center rounded-full bg-[#E65C2E] px-3 py-1.5 text-base font-bold text-[#FFFFFF]">
+        <span class="inline-flex shrink-0 items-center rounded-full bg-brand-accent px-3 py-1.5 text-base font-bold text-[#FFFFFF]">
           30 min
         </span>
       </div>
@@ -80,21 +80,21 @@ const points = [
       <dl class="grid gap-3 rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:grid-cols-3">
         <div>
           <dt class="text-base text-[#64748B]">Duration</dt>
-          <dd class="font-bold text-[#1E293B]">30 minutes</dd>
+          <dd class="font-bold text-brand-ink">30 minutes</dd>
         </div>
         <div>
           <dt class="text-base text-[#64748B]">Format</dt>
-          <dd class="font-bold text-[#1E293B]">Live walkthrough</dd>
+          <dd class="font-bold text-brand-ink">Live walkthrough</dd>
         </div>
         <div>
           <dt class="text-base text-[#64748B]">Availability</dt>
-          <dd class="font-bold text-[#1E293B]">Mon–Fri</dd>
+          <dd class="font-bold text-brand-ink">Mon–Fri</dd>
         </div>
       </dl>
 
       <a
-        href={bookingHref}
-        class="inline-flex min-h-15 items-center justify-center rounded-full bg-[#E65C2E] px-7 text-center text-[1.03rem] font-bold text-[#FFFFFF] shadow-md transition hover:-translate-y-0.5 hover:bg-[#CF4E22]"
+        href="/pricing"
+        class="inline-flex min-h-15 items-center justify-center rounded-full bg-brand-accent px-7 text-center text-[1.03rem] font-bold text-[#FFFFFF] shadow-md transition hover:-translate-y-0.5 hover:bg-[#CF4E22]"
       >
         Schedule your discovery call
       </a>
@@ -102,8 +102,8 @@ const points = [
       <p class="m-0 text-center text-base text-[#64748B]">
         Prefer email? 
         <a
-          href="mailto:support@matedial.com"
-          class="font-semibold text-[#E65C2E] underline ml-2 decoration-[#E65C2E]/35 underline-offset-4 hover:decoration-[#E65C2E]"
+          href={bookingHref}
+          class="font-semibold text-brand-accent underline ml-2 decoration-brand-accent/35 underline-offset-4 hover:decoration-brand-accent"
         >
           support@matedial.com
         </a>
