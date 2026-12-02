@@ -99,8 +99,9 @@ Other conventions:
 - Audience: real-estate agents, teams, and call floors.
 - Tone: direct, operator-to-operator, concrete numbers (lines per agent, caller
   IDs per seat, drop rate, contacts/hour). Avoid generic SaaS filler.
-- Primary CTA everywhere: **Schedule a discovery call** → `#book`
-  (the `DiscoveryCloser` section).
+- Primary CTA everywhere: **Schedule a discovery call** → `/pricing`
+  (the `DiscoveryCloser` section lives on the home page, but all CTAs route to
+  the pricing page).
 - Metrics and pricing claims are specific (e.g. "14 lines per agent on Standard",
   "100 caller IDs per seat", "<3% drop rate", "$0 per-minute"). When changing a
   claim, keep it consistent across `Hero`, `SeatLedger`, and `PlatformBento`.
