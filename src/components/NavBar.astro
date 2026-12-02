@@ -30,12 +30,12 @@ const {
     <a
       href="/"
       aria-label={`${brandName} — home`}
-      class="inline-flex items-center gap-2.5 text-[#1E293B] no-underline"
+      class="inline-flex items-center gap-2.5 text-brand-ink no-underline"
     >
-      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#D3E3FD] font-black text-[#E65C2E]">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#D3E3FD] font-black text-brand-accent">
         {brandName.slice(0, 2).toUpperCase()}
       </span>
-      <span class="text-2xl font-extrabold tracking-tight text-[#1E293B]">
+      <span class="text-2xl font-extrabold tracking-tight text-brand-ink">
         {brandName}
       </span>
     </a>
@@ -50,9 +50,13 @@ const {
           <li>
             <a
               href={item.href}
-              class="flex min-h-11 items-center border-b border-[#E2E8F0] text-lg font-bold text-[#1E293B]/80 transition-colors hover:text-[#E65C2E] md:min-h-0 md:border-none md:py-1"
+              class="group relative flex min-h-11 items-center border-b border-[#E2E8F0] text-lg font-bold text-brand-ink/80 transition-colors hover:text-brand-accent md:min-h-0 md:border-none md:py-1"
             >
               {item.label}
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute bottom-0 left-0 hidden h-0.5 w-full origin-left scale-x-0 rounded-full bg-brand-accent transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 md:block"
+              />
             </a>
           </li>
         ))}
@@ -62,7 +66,7 @@ const {
     <div class="flex items-center gap-3">
       <a
         href={ctaHref}
-        class="hidden min-h-11 items-center justify-center rounded-full bg-[#E65C2E] px-6 text-lg font-bold text-[#FFFFFF] shadow-md transition hover:-translate-y-0.5 hover:bg-[#CF4E22] md:inline-flex"
+        class="hidden min-h-11 items-center justify-center rounded-full bg-brand-accent px-6 text-lg font-bold text-[#FFFFFF] shadow-md transition hover:-translate-y-0.5 hover:bg-[#CF4E22] md:inline-flex"
       >
         {ctaLabel}
       </a>
@@ -75,9 +79,9 @@ const {
         aria-label="Toggle navigation menu"
         class="inline-flex h-11 w-11 flex-col items-center justify-center gap-1.25 rounded-[14px] border border-[#E2E8F0] bg-[#FFFFFF] md:hidden"
       >
-        <span class="h-0.5 w-5 rounded bg-[#1E293B] transition-transform" />
-        <span class="h-0.5 w-5 rounded bg-[#1E293B] transition-opacity" />
-        <span class="h-0.5 w-5 rounded bg-[#1E293B] transition-transform" />
+        <span class="h-0.5 w-5 rounded bg-brand-ink transition-transform" />
+        <span class="h-0.5 w-5 rounded bg-brand-ink transition-opacity" />
+        <span class="h-0.5 w-5 rounded bg-brand-ink transition-transform" />
       </button>
     </div>
   </div>

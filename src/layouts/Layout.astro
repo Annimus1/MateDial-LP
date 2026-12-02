@@ -13,10 +13,33 @@ import '../styles/global.css';
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 		<title>MateDial</title>
+		<script is:inline>
+			document.documentElement.classList.add("js");
+		</script>
 	</head>
 	<body class="m-0 h-full w-full pt-18.25">
 		<NavBar />
 		<slot />
 		<FooterComponent />
+		<script>
+			const revealTargets = document.querySelectorAll<HTMLElement>("section, footer");
+
+			if ("IntersectionObserver" in window) {
+				const observer = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (!entry.isIntersecting) return;
+							entry.target.classList.add("is-revealed");
+							observer.unobserve(entry.target);
+						});
+					},
+					{ threshold: 0.12, rootMargin: "0px 0px -18% 0px" }
+				);
+
+				revealTargets.forEach((target) => observer.observe(target));
+			} else {
+				revealTargets.forEach((target) => target.classList.add("is-revealed"));
+			}
+		</script>
 	</body>
 </html>

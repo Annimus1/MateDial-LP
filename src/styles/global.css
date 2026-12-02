@@ -42,6 +42,31 @@ body {
   }
 }
 
+/* Scroll reveal */
+html.js section,
+html.js footer {
+  opacity: 0;
+  transform: translateY(3rem);
+  transition:
+    opacity 850ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.js section.is-revealed,
+html.js footer.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js section,
+  html.js footer {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 :root {
   /* Marca */
   --color-primary: #0052B4;
