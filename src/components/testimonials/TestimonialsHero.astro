@@ -1,0 +1,117 @@
+---
+interface StatItem {
+  value: string;
+  label: string;
+  source: string;
+}
+
+interface Props {
+  kicker?: string;
+  primaryCtaLabel?: string;
+  primaryCtaHref?: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaHref?: string;
+  stats?: StatItem[];
+}
+
+const defaultStats: StatItem[] = [
+  {
+    value: "40",
+    label: "Contacts in 90 minutes",
+    source: "Calvin R., investor",
+  },
+  {
+    value: "$288K",
+    label: "Assignment fee",
+    source: "Rawnie T., agent",
+  },
+  {
+    value: "2×",
+    label: "Deals per year",
+    source: "Luxury Collective",
+  },
+  {
+    value: "6",
+    label: "Inbound calls in an hour",
+    source: "Noemie L., agent",
+  },
+];
+
+const {
+  kicker = "Proof from the floor",
+  primaryCtaLabel = "Schedule a discovery call",
+  primaryCtaHref = "/#book",
+  secondaryCtaLabel = "Watch the videos",
+  secondaryCtaHref = "#videos",
+  stats = defaultStats,
+} = Astro.props;
+---
+
+<section
+  id="top"
+  aria-labelledby="testimonials-hero-heading"
+  class="relative overflow-clip border-b border-[#E2E8F0] bg-linear-to-b from-[#FFFFFF] to-brand-canvas"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-48 left-1/2 h-144 w-2xl -translate-x-1/2 rounded-full bg-[#D3E3FD]/65 blur-3xl"
+  />
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -bottom-32 -left-24 h-96 w-136 rounded-full bg-[#FCE4D8]/60 blur-3xl"
+  />
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -right-24 -bottom-20 h-80 w-96 rounded-full bg-[#D3E3FD]/40 blur-3xl"
+  />
+
+  <div class="relative mx-auto max-w-360 px-5 pt-14 pb-12 text-center lg:px-8 lg:pt-24 lg:pb-16">
+    <p class="mb-5 text-base font-bold tracking-[0.2em] text-brand-accent uppercase">
+      {kicker}
+    </p>
+
+    <h1
+      id="testimonials-hero-heading"
+      class="mx-auto mb-6 max-w-[21ch] wrap-break-words text-[2.5rem] leading-[0.94] font-black tracking-tight text-brand-ink uppercase min-[400px]:text-[3rem] sm:text-6xl lg:text-7xl"
+    >
+      <span class="block">Operators don&apos;t</span>
+      <span class="block">sugarcoat.</span>
+      <span class="block text-brand-accent">Here&apos;s what they say.</span>
+    </h1>
+
+    <p class="mx-auto mb-8 max-w-[60ch] text-base leading-relaxed text-[#64748B] md:text-2xl">
+      No polished scripts, no stock quotes. These are agents, investors, and floor
+      managers talking about contacts per hour, leads on the board, and what changed
+      after they moved their outbound to MateDial.
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <a
+        href={primaryCtaHref}
+        class="inline-flex min-h-14 items-center justify-center rounded-full bg-brand-accent px-7 text-base font-bold text-[#FFFFFF] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#CF4E22] md:text-xl"
+      >
+        {primaryCtaLabel}
+      </a>
+      <a
+        href={secondaryCtaHref}
+        class="inline-flex min-h-14 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#FFFFFF] px-7 text-base font-semibold text-brand-ink transition duration-300 hover:-translate-y-0.5 hover:border-brand-ink/50 hover:bg-brand-ink hover:text-brand-canvas md:text-xl"
+      >
+        {secondaryCtaLabel}
+      </a>
+    </div>
+
+    <div class="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[22px] border border-[#E2E8F0] bg-[#E2E8F0] text-left lg:grid-cols-4">
+      {stats.map((stat) => (
+        <div class="bg-[#FFFFFF] px-5 py-6 sm:px-6">
+          <span class="block text-3xl leading-none font-black tracking-tight text-brand-ink tabular-nums sm:text-4xl">
+            {stat.value}
+          </span>
+          <span class="mt-3 block text-sm font-bold tracking-[0.12em] text-brand-accent uppercase">
+            {stat.label}
+          </span>
+          <span class="mt-1.5 block text-sm text-[#64748B]">{stat.source}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

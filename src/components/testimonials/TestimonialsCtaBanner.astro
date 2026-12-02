@@ -1,0 +1,66 @@
+---
+interface Props {
+  kicker?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const {
+  kicker = "Your turn",
+  ctaLabel = "Schedule a discovery call",
+  ctaHref = "/#book",
+  secondaryLabel = "See the platform",
+  secondaryHref = "/features",
+} = Astro.props;
+---
+
+<section aria-labelledby="testimonials-cta-heading" class="bg-brand-canvas py-16 lg:py-24">
+  <div class="mx-auto max-w-360 px-5 lg:px-8">
+    <div
+      class="relative overflow-hidden rounded-[30px] border border-brand-ink bg-brand-ink px-6 py-16 text-center text-[#FFFFFF] shadow-xl sm:px-12 lg:py-20"
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-24 left-1/2 h-88 w-176 -translate-x-1/2 rounded-full bg-brand-accent/45 blur-3xl"
+      />
+
+      <div class="relative mx-auto max-w-176">
+        <p class="mb-4 text-base font-bold tracking-[0.2em] text-[#FCE4D8] uppercase">
+          {kicker}
+        </p>
+        <h2
+          id="testimonials-cta-heading"
+          class="mx-auto mb-4 max-w-[22ch] text-4xl leading-[0.98] font-black tracking-tight text-[#FFFFFF] uppercase sm:text-5xl"
+        >
+          <span class="block">Put your floor</span>
+          <span class="block">on the record.</span>
+        </h2>
+        <p class="mx-auto mb-8 max-w-[46ch] text-base leading-relaxed text-[#FFFFFF]/75 md:text-xl">
+          Bring your list to a 30-minute walkthrough. We&apos;ll run campaigns, numbers,
+          and pacing live — then you can decide if it belongs on this page.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a
+            href={ctaHref}
+            class="inline-flex min-h-14 items-center justify-center rounded-full bg-brand-accent px-8 text-base font-bold text-[#FFFFFF] shadow-md transition hover:-translate-y-0.5 hover:bg-[#CF4E22] md:text-xl"
+          >
+            {ctaLabel}
+          </a>
+          <a
+            href={secondaryHref}
+            class="inline-flex min-h-14 items-center justify-center rounded-full border border-[#FFFFFF]/30 px-8 text-base font-semibold text-[#FFFFFF] transition hover:-translate-y-0.5 hover:border-[#FFFFFF]/60 hover:bg-[#FFFFFF]/10 md:text-xl"
+          >
+            {secondaryLabel}
+          </a>
+        </div>
+
+        <p class="mt-6 text-sm text-[#FFFFFF]/55">
+          No slide deck. No pressure. Just a straight read on fit.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

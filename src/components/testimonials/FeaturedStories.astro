@@ -1,0 +1,148 @@
+---
+interface Story {
+  metric: string;
+  metricLabel: string;
+  title: string;
+  quote: string;
+  name: string;
+  role: string;
+  initials: string;
+  featured?: boolean;
+}
+
+interface Props {
+  kicker?: string;
+  stories?: Story[];
+}
+
+const defaultStories: Story[] = [
+  {
+    metric: "2×",
+    metricLabel: "Deals per year",
+    title: "From 400 to 800 deals a year.",
+    quote:
+      "“MateDial transformed how we approach outbound calling. The team talks to more people, the pipeline stays full, and we doubled our deal count in a year.”",
+    name: "Eric Delgado",
+    role: "CEO, Luxury Collective",
+    initials: "ED",
+    featured: true,
+  },
+  {
+    metric: "$288K",
+    metricLabel: "Assignment fee",
+    title: "One lead straight from the dialer.",
+    quote:
+      "“I just made a $288,000 assignment fee from your dialer. Biggest deal I've ever done. The lead came straight from MateDial.”",
+    name: "Rawnie T.",
+    role: "Agent and investor",
+    initials: "RT",
+  },
+  {
+    metric: "2",
+    metricLabel: "Listings closed",
+    title: "Two closed, one under contract.",
+    quote:
+      "“In one hour I had six inbound calls and I'm canceling my other dialers. Two listings closed, one under contract — and I'm aiming for 10 a month.”",
+    name: "Noemie L.",
+    role: "Agent, Texas",
+    initials: "NL",
+  },
+];
+
+const { kicker = "Results on the board", stories = defaultStories } = Astro.props;
+---
+
+<section id="story" aria-labelledby="featured-stories-heading" class="py-16 lg:py-24">
+  <div class="mx-auto max-w-360 px-5 lg:px-8">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="mb-4 text-base font-bold tracking-[0.2em] text-brand-accent uppercase">
+          {kicker}
+        </p>
+        <h2
+          id="featured-stories-heading"
+          class="text-4xl leading-[0.98] font-black tracking-tight text-brand-ink uppercase sm:text-5xl"
+        >
+          <span class="block">The numbers</span>
+          <span class="block text-brand-accent">behind the quotes.</span>
+        </h2>
+      </div>
+      <a
+        href="#testimonials"
+        class="text-base font-semibold text-brand-accent no-underline hover:text-[#CF4E22]"
+      >
+        Read the wall <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      {stories.map((story) => (
+        <figure
+          class={`flex flex-col rounded-[26px] border p-7 shadow-sm sm:p-8 ${
+            story.featured
+              ? "border-brand-ink bg-brand-ink text-[#FFFFFF] shadow-xl"
+              : "border-[#E2E8F0] bg-[#FFFFFF]"
+          }`}
+        >
+          <span
+            class={`text-6xl leading-[0.85] font-black tracking-tighter tabular-nums ${
+              story.featured ? "text-[#FCE4D8]" : "text-brand-accent"
+            }`}
+          >
+            {story.metric}
+          </span>
+          <span
+            class={`mt-3 text-sm font-bold tracking-[0.16em] uppercase ${
+              story.featured ? "text-[#FFFFFF]/70" : "text-[#64748B]"
+            }`}
+          >
+            {story.metricLabel}
+          </span>
+
+          <h3
+            class={`mt-5 text-2xl leading-tight font-extrabold tracking-tight ${
+              story.featured ? "text-[#FFFFFF]" : "text-brand-ink"
+            }`}
+          >
+            {story.title}
+          </h3>
+
+          <blockquote
+            class={`mt-3 flex-1 border-l-[3px] pl-5 text-base leading-relaxed md:text-lg ${
+              story.featured
+                ? "border-[#E65C2E] text-[#FFFFFF]/85"
+                : "border-brand-accent/60 text-[#1E293B]/85"
+            }`}
+          >
+            {story.quote}
+          </blockquote>
+
+          <figcaption
+            class={`mt-6 flex items-center gap-3 border-t pt-5 ${
+              story.featured ? "border-[#FFFFFF]/15" : "border-[#E2E8F0]"
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              class={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-extrabold tracking-wider ${
+                story.featured
+                  ? "border border-[#FCE4D8]/50 bg-[#E65C2E]/30 text-[#FCE4D8]"
+                  : "bg-[#D3E3FD]/70 text-brand-primary"
+              }`}
+            >
+              {story.initials}
+            </span>
+            <span class="grid">
+              <span class={`font-bold ${story.featured ? "text-[#FFFFFF]" : "text-brand-ink"}`}>
+                {story.name}
+              </span>
+              <span class={`text-sm ${story.featured ? "text-[#FFFFFF]/70" : "text-[#64748B]"}`}>
+                {story.role}
+              </span>
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

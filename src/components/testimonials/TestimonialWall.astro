@@ -1,0 +1,224 @@
+---
+interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  result: string;
+  segments: Array<"agent" | "investor" | "team">;
+}
+
+const filters = [
+  { key: "all", label: "All stories" },
+  { key: "agent", label: "Agents" },
+  { key: "investor", label: "Investors" },
+  { key: "team", label: "Team leads" },
+];
+
+const testimonials: Testimonial[] = [
+  {
+    quote:
+      "“I just made a $288,000 assignment fee from your dialer. Biggest deal I've ever done. Couldn't believe it. The lead came straight from MateDial.”",
+    name: "Rawnie T.",
+    role: "Agent and investor",
+    result: "$288K assignment",
+    segments: ["agent", "investor"],
+  },
+  {
+    quote:
+      "“Angel, the new campaign change… holy crap. This must be what cavemen felt when they discovered fire. We dramatically improved our call-to-connect ratio, significantly increased lead volume, and saw a major drop in missed answers from day one.”",
+    name: "Daniel K.",
+    role: "Team lead",
+    result: "Connect rate up",
+    segments: ["team"],
+  },
+  {
+    quote:
+      "“High pickup rates and every session ends with leads or appointments. In one hour I had six inbound calls and I'm canceling my other dialers. Two listings closed, one under contract. If I stay consistent I'll take 10 listings a month!”",
+    name: "Noemie L.",
+    role: "Agent, Texas",
+    result: "2 listings closed",
+    segments: ["agent"],
+  },
+  {
+    quote:
+      "“The dialer blew my expectations out of the water. We're locking contracts like never before, night and day difference!”",
+    name: "Nicholas N.",
+    role: "Investor",
+    result: "More contracts",
+    segments: ["investor"],
+  },
+  {
+    quote:
+      "“Bro what the hell. This thing is flying. I talked to 40 people in just an hour and a half.”",
+    name: "Calvin R.",
+    role: "Wholesaler",
+    result: "40 conversations",
+    segments: ["investor"],
+  },
+  {
+    quote:
+      "“First day calling: 35 contacts in an hour and 15 minutes. One solid lead and great conversations!”",
+    name: "Eliseo C.",
+    role: "Agent",
+    result: "35 contacts",
+    segments: ["agent"],
+  },
+  {
+    quote:
+      "“The dialer is super fast. Eight leads in two hours. This is exactly what I needed for my business.”",
+    name: "Misael R.",
+    role: "Investor",
+    result: "8 leads in 2 hours",
+    segments: ["investor"],
+  },
+  {
+    quote: "“You weren't lying bro. This thing is fast, no time to breathe!”",
+    name: "Diego J.",
+    role: "Agent",
+    result: "Faster pacing",
+    segments: ["agent"],
+  },
+  {
+    quote: "“My team is having an incredible experience with MateDial.”",
+    name: "Tez A.",
+    role: "Floor manager",
+    result: "Team ramp",
+    segments: ["team"],
+  },
+  {
+    quote:
+      "“MateDial is a superior dialer. We tried it today and it went so freaking good!”",
+    name: "Anonymous User",
+    role: "Cold caller",
+    result: "First-day win",
+    segments: ["agent"],
+  },
+  {
+    quote:
+      "“Yes sir, all good. MateDial just won't quit. The call speed is incredibly fast.”",
+    name: "Cold Call Chat Group",
+    role: "Calling community",
+    result: "Call speed",
+    segments: ["team"],
+  },
+];
+
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+---
+
+<section
+  id="testimonials"
+  aria-labelledby="wall-heading"
+  class="border-b border-[#E2E8F0] bg-brand-canvas py-16 lg:py-24"
+>
+  <div class="mx-auto max-w-360 px-5 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="mb-4 text-base font-bold tracking-[0.2em] text-brand-accent uppercase">
+          In their words
+        </p>
+        <h2
+          id="wall-heading"
+          class="text-4xl leading-[0.98] font-black tracking-tight text-brand-ink uppercase sm:text-5xl"
+        >
+          <span class="block">Straight from</span>
+          <span class="block text-brand-accent">the floor.</span>
+        </h2>
+      </div>
+      <p class="text-base text-[#64748B] md:text-lg">
+        Showing <span data-testimonial-count class="font-bold text-brand-ink">{testimonials.length}</span>
+        of {testimonials.length} stories
+      </p>
+    </div>
+
+    <div
+      role="group"
+      aria-label="Filter testimonials by segment"
+      class="mt-8 flex flex-wrap gap-2.5"
+    >
+      {filters.map((filter) => (
+        <button
+          type="button"
+          data-testimonial-filter={filter.key}
+          aria-pressed={filter.key === "all" ? "true" : "false"}
+          class="inline-flex min-h-11 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#FFFFFF] px-5 text-sm font-bold tracking-[0.08em] text-[#64748B] uppercase transition hover:-translate-y-0.5 hover:border-brand-accent/50 hover:text-brand-accent aria-pressed:border-brand-accent aria-pressed:bg-brand-accent aria-pressed:text-[#FFFFFF] aria-pressed:shadow-md"
+        >
+          {filter.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3">
+      {testimonials.map((item) => (
+        <figure
+          data-testimonial
+          data-segments={item.segments.join(" ")}
+          class="mb-5 break-inside-avoid rounded-[20px] border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand-accent/40 hover:shadow-xl hover:shadow-brand-accent/10"
+        >
+          <span class="inline-flex items-center rounded-full border border-brand-accent/25 bg-[#FCE4D8]/60 px-3 py-1 text-xs font-bold tracking-[0.1em] text-brand-accent uppercase">
+            {item.result}
+          </span>
+          <blockquote class="mt-4 text-base leading-relaxed text-[#1E293B]/90 md:text-lg">
+            {item.quote}
+          </blockquote>
+          <figcaption class="mt-5 flex items-center gap-3 border-t border-[#E2E8F0] pt-4">
+            <span
+              aria-hidden="true"
+              class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#D3E3FD]/70 text-sm font-extrabold tracking-wider text-brand-primary"
+            >
+              {initials(item.name)}
+            </span>
+            <span class="grid">
+              <span class="font-bold text-brand-ink">{item.name}</span>
+              <span class="text-sm text-[#64748B]">{item.role}</span>
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <p class="mt-2 text-center text-base text-[#64748B]">
+      Have a story of your own?
+      <a
+        href="mailto:support@matedial.com?subject=My%20MateDial%20story"
+        class="ml-1 font-semibold text-brand-accent underline decoration-brand-accent/35 underline-offset-4 hover:decoration-brand-accent"
+      >
+        Send it to the team
+      </a>
+    </p>
+  </div>
+</section>
+
+<script>
+  const filterButtons =
+    document.querySelectorAll<HTMLButtonElement>("[data-testimonial-filter]");
+  const cards = document.querySelectorAll<HTMLElement>("[data-testimonial]");
+  const count = document.querySelector<HTMLElement>("[data-testimonial-count]");
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.testimonialFilter ?? "all";
+      let visible = 0;
+
+      filterButtons.forEach((item) => {
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+
+      cards.forEach((card) => {
+        const segments = (card.dataset.segments ?? "").split(" ");
+        const matches = filter === "all" || segments.includes(filter);
+        card.classList.toggle("hidden", !matches);
+        if (matches) visible += 1;
+      });
+
+      if (count) count.textContent = String(visible);
+    });
+  });
+</script>
