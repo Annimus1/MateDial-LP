@@ -12,13 +12,12 @@ interface Props {
 }
 
 const defaultPartners: PartnerLogo[] = [
-  { name: "Keller Williams", src: "/images/KellerWilliams_Infor_KW_RGB.png", width: 75, height: 34 },
-  { name: "SERHANT.", src: "/images/KellerWilliams_Infor_KW_RGB.png", width: 125, height: 22 },
-  { name: "Coldwell Banker", src: "/images/KellerWilliams_Infor_KW_RGB.png", width: 146, height: 20 },
-  { name: "Century 21", src: "/images/KellerWilliams_Infor_KW_RGB.png", width: 158, height: 17 },
-  { name: "eXp Realty", src: "/images/KellerWilliams_Infor_KW_RGB.png", width: 65, height: 34 },
-  { name: "Luxury Collective", src: "/images/KellerWilliams_Infor_KW_RGB.png", width: 160, height: 18 },
-  { name: "Compass", src: "/images/KellerWilliams_Infor_KW_RGB.png", width: 148, height: 20 },
+  { name: "Keller Williams", src: "/images/KellerWilliams_Infor_KW_RGB.png", width: 180, height: 100 },
+  { name: 'Prestige Perfume', src: '/images/pp.webp', width: 180, height: 100 },
+  { name: 'Blu Realty', src: '/images/bluRealty.svg', width: 180, height: 100 },
+  { name: 'Unwind Land CO', src: '/images/Unwind_Land_CO.png', width: 180, height: 100 },
+  { name: 'Collective Energy', src: '/images/collectiveEnergy.webp', width: 180, height: 100 },
+  { name: 'TruBuyers', src: '/images/truebuyers.webp', width: 180, height: 100 },
 ];
 
 const { label = "Outbound floors running MateDial", partners = defaultPartners } = Astro.props;
@@ -47,7 +46,7 @@ const { label = "Outbound floors running MateDial", partners = defaultPartners }
           />
         ))}
       </div>
-      <div aria-hidden="true" class="flex shrink-0 items-center gap-12 pr-12 md:gap-16 md:pr-16">
+      <div aria-hidden="true" class="flex shrink-0 items-center gap-20 pr-12 md:gap-16 md:pr-16">
         {partners.map((partner) => (
           <img
             src={partner.src}
@@ -56,7 +55,7 @@ const { label = "Outbound floors running MateDial", partners = defaultPartners }
             height={partner.height}
             loading="lazy"
             decoding="async"
-            class="max-w-none opacity-60 grayscale"
+            class="max-w-none opacity-60 grayscale transition hover:opacity-90 hover:grayscale-0"
           />
         ))}
       </div>
