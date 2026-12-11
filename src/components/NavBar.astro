@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+
 interface NavLink {
   label: string;
   href: string;
@@ -6,6 +8,7 @@ interface NavLink {
 
 interface Props {
   brandName?: string;
+  dialerHref?: string;
   links?: NavLink[];
   ctaLabel?: string;
   ctaHref?: string;
@@ -13,6 +16,7 @@ interface Props {
 
 const {
   brandName = "MateDial",
+  dialerHref = "https://cloud.matedial.com",
   links = [
     { label: "Features", href: "/features" },
     { label: "Solutions", href: "/solutions" },
@@ -32,12 +36,11 @@ const {
       aria-label={`${brandName} — home`}
       class="inline-flex items-center gap-2.5 text-brand-ink no-underline"
     >
-      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#D3E3FD] font-black text-brand-accent">
-        {brandName.slice(0, 2).toUpperCase()}
-      </span>
-      <span class="text-2xl font-extrabold tracking-tight text-brand-ink">
-        {brandName}
-      </span>
+      <img 
+        src="/LogoB.png"
+        alt="MateDial Logo"
+        class="inline-flex h-12 items-center justify-center font-black text-brand-accent" 
+      />
     </a>
 
     <nav
@@ -60,6 +63,12 @@ const {
             </a>
           </li>
         ))}
+        <li class="pt-2 md:hidden">
+          <a
+            href={dialerHref}
+            class="flex min-h-11 w-full items-center justify-center rounded-full bg-brand-accent px-6 text-lg font-bold text-[#FFFFFF] shadow-md"
+          >Log In</a>
+        </li>
       </ul>
     </nav>
 
@@ -71,18 +80,26 @@ const {
         {ctaLabel}
       </a>
 
-      <button
+      <a
+        href={dialerHref}
+        class="hidden h-11 items-center justify-center rounded-full border border-brand-accent px-6 text-lg font-bold text-brand-accent transition hover:-translate-y-0.5 hover:bg-brand-accent hover:text-[#FFFFFF] md:inline-flex"
+      >Log In</a>
+
+      <div>
+        <button
         type="button"
         data-nav-toggle
         aria-expanded="false"
         aria-controls="primary-nav"
         aria-label="Toggle navigation menu"
         class="inline-flex h-11 w-11 flex-col items-center justify-center gap-1.25 rounded-[14px] border border-[#E2E8F0] bg-[#FFFFFF] md:hidden"
-      >
+        >
         <span class="h-0.5 w-5 rounded bg-brand-ink transition-transform" />
         <span class="h-0.5 w-5 rounded bg-brand-ink transition-opacity" />
         <span class="h-0.5 w-5 rounded bg-brand-ink transition-transform" />
       </button>
+      
+    </div>
     </div>
   </div>
 </header>
