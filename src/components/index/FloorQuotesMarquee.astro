@@ -1,126 +1,144 @@
 ---
-const rowA = [
+interface Note {
+  quote: string;
+  name: string;
+  role: string;
+  initials: string;
+  variant?: "light" | "dark" | "warm";
+}
+
+interface Props {
+  notes?: Note[];
+}
+
+const defaultNotes: Note[] = [
   {
     quote:
-      "“First hour on MateDial: 52 dials, 11 conversations, three callbacks on the board. Our old dialer needed a whole morning to get there.”",
-    author: "Marcus D. — Floor lead, Tampa",
+      "First hour on MateDial: 52 dials, 11 conversations, three callbacks on the board. Our old dialer needed a whole morning to get there.",
+    name: "Marcus D.",
+    role: "Floor lead — Tampa",
+    initials: "MD",
+    variant: "light",
   },
   {
     quote:
-      "“Caller ID rotation is the real difference. We stopped watching numbers get flagged by lunch and kept the same area codes clear all week.”",
-    author: "Janelle P. — Team manager",
+      "Preview mode is our closer's edge — they see the record, take one breath, and dial. Appointments are landing same day.",
+    name: "Renee A.",
+    role: "Acquisitions",
+    initials: "RA",
+    variant: "warm",
   },
   {
     quote:
-      "“Predictive pacing feels controlled, not chaotic. We hold under 3% drop and agents stay in conversation instead of waiting for a tone.”",
-    author: "Aaron V. — Sales director",
+      "The handoff is what I notice most. Dispositions are already in place before the shift closes, so the morning starts with a clean list instead of cleanup.",
+    name: "Dana K.",
+    role: "Floor manager — Phoenix",
+    initials: "DK",
+    variant: "dark",
   },
   {
     quote:
-      "“Loaded 4,200 records at 8:05 and the room was talking by 8:10. No campaign rebuild, no dialer babysitting.”",
-    author: "Cristina M. — Operations",
-  },
-  {
-    quote:
-      "“My reps used to fight the software. Now they fight for the next call. Contacts per hour are up and nobody is asking to switch back.”",
-    author: "Dwayne K. — Floor owner",
+      "We used to lose the first hour of every shift warming up the room. Now people are already in conversation while the coffee is still hot.",
+    name: "Luis M.",
+    role: "Team lead — Orlando",
+    initials: "LM",
+    variant: "light",
   },
 ];
 
-const rowB = [
-  {
-    quote:
-      "“Preview mode is our closer's edge — they see the record, take one breath, and dial. Appointments are landing same day.”",
-    author: "Renee A. — Acquisitions",
-  },
-  {
-    quote:
-      "“We run three campaigns at once and the floor dashboard tells me who is live, who is paused, and who needs a whisper.”",
-    author: "Victor S. — Sales manager",
-  },
-  {
-    quote:
-      "“The CRM handoff is quiet and exact. Dispositions, notes, and stages land where they should without my admin chasing them.”",
-    author: "Hannah L. — Team lead",
-  },
-  {
-    quote:
-      "“Inbound and outbound in the same seat means no dead air. Missed calls route back into the campaign instead of a voicemail graveyard.”",
-    author: "Omar B. — Brokerage",
-  },
-  {
-    quote:
-      "“New hires hit 30 contacts in their first shift. Ramp time went from weeks to days because the dialer does the heavy lifting.”",
-    author: "Teresa G. — Recruiting",
-  },
-  {
-    quote:
-      "“Two weeks in: 14 appointments set, four contracts out, and the list is cleaner than when we started.”",
-    author: "Miguel R. — Investor",
-  },
-];
+const { notes = defaultNotes } = Astro.props;
 ---
 
 <section
   id="testimonials"
   aria-labelledby="quotes-heading"
-  class="overflow-hidden border-y border-[#E2E8F0] bg-[#FFFFFF] py-16 lg:py-20"
+  class="canvas-linear border-y border-line py-16 lg:py-24"
 >
-  <header class="mx-auto mb-9 max-w-360 px-5 lg:px-8">
-    <p class="mb-4 text-base font-bold tracking-[0.2em] text-[#E65C2E] uppercase">
-      From the floor
-    </p>
-    <h2
-      id="quotes-heading"
-      class="text-4xl leading-none font-extrabold tracking-tight text-[#1E293B] uppercase sm:text-5xl"
-    >
-      What teams say after a week.
-    </h2>
-  </header>
-
-  <div class="overflow-hidden">
-    <div class="animate-marquee flex w-max [--marquee-duration:90s]">
-      {[0, 1].map((copy) => (
-        <div
-          aria-hidden={copy === 1 ? "true" : undefined}
-          class="flex shrink-0 items-stretch gap-4 pr-4"
+  <div class="mx-auto max-w-360 px-5 lg:px-8">
+    <header class="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="mb-3 text-xs font-bold tracking-[0.2em] text-brand-accent uppercase">
+          Field notes
+        </p>
+        <h2
+          id="quotes-heading"
+          class="font-display max-w-[16ch] text-3xl leading-[0.98] font-bold tracking-[-0.03em] text-brand-ink uppercase sm:text-5xl"
         >
-          {rowA.map((item) => (
-            <figure class="flex w-[min(78vw,26.25rem)] shrink-0 flex-col justify-between gap-3.5 rounded-[20px] border border-[#E2E8F0] bg-[#FDF7F2] px-6 py-6">
-              <blockquote class="text-base leading-relaxed text-[#1E293B]">
-                {item.quote}
-              </blockquote>
-              <figcaption class="flex items-center gap-2.5 text-base font-bold tracking-wide text-[#E65C2E]">
-                <span class="h-2 w-2 shrink-0 rounded-full bg-[#E65C2E]" />
-                {item.author}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      ))}
-    </div>
-  </div>
+          Notes from floors
+          <span class="text-brand-accent">&nbsp that dial.</span>
+        </h2>
+      </div>
+      <p class="max-w-[28ch] text-sm leading-relaxed text-muted">
+        Anonymized notes from operators running MateDial on live lists.
+      </p>
+    </header>
 
-  <div class="mt-4 overflow-hidden">
-    <div class="animate-marquee flex w-max [--marquee-duration:110s]">
-      {[0, 1].map((copy) => (
-        <div
-          aria-hidden={copy === 1 ? "true" : undefined}
-          class="flex shrink-0 items-stretch gap-4 pr-4"
-        >
-          {rowB.map((item) => (
-            <figure class="flex w-[min(78vw,26.25rem)] shrink-0 flex-col justify-between gap-3.5 rounded-[20px] border border-[#E2E8F0] bg-[#FDF7F2] px-6 py-6">
-              <blockquote class="text-base leading-relaxed text-[#1E293B]">
-                {item.quote}
+    <ul class="masonry">
+      {notes.map((note) => (
+        <li>
+          <figure
+            class={`flex break-inside-avoid flex-col justify-between gap-6 rounded-2xl border p-6 shadow-[0_12px_30px_-24px_rgba(30,41,59,0.4)] sm:p-7 ${
+              note.variant === "dark"
+                ? "border-brand-ink bg-brand-ink text-white"
+                : note.variant === "warm"
+                  ? "border-brand-accent/20 bg-soft-orange/60"
+                  : "border-line bg-surface"
+            }`}
+          >
+            <div>
+              <span
+                aria-hidden="true"
+                class="mb-4 flex items-center gap-1.5 text-brand-accent"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-brand-accent" />
+                <span class="h-px w-7 bg-brand-accent/50" />
+              </span>
+              <blockquote
+                class={`text-base leading-relaxed sm:text-lg ${
+                  note.variant === "dark" ? "text-white/90" : "text-brand-ink"
+                }`}
+              >
+                &ldquo;{note.quote}&rdquo;
               </blockquote>
-              <figcaption class="flex items-center gap-2.5 text-base font-bold tracking-wide text-[#E65C2E]">
-                <span class="h-2 w-2 shrink-0 rounded-full bg-[#E65C2E]" />
-                {item.author}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+            </div>
+
+            <figcaption
+              class={`flex items-center gap-3 border-t border-dashed pt-5 ${
+                note.variant === "dark"
+                  ? "border-white/15"
+                  : "border-brand-ink/15"
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                class={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-xs font-bold tracking-wider ${
+                  note.variant === "dark"
+                    ? "border-white/20 bg-white/10 text-white"
+                    : "border-brand-primary/20 bg-soft-blue text-brand-primary"
+                }`}
+              >
+                {note.initials}
+              </span>
+              <span class="grid">
+                <span
+                  class={`text-sm font-bold ${
+                    note.variant === "dark" ? "text-white" : "text-brand-ink"
+                  }`}
+                >
+                  {note.name}
+                </span>
+                <span
+                  class={`text-xs ${
+                    note.variant === "dark" ? "text-white/60" : "text-muted"
+                  }`}
+                >
+                  {note.role}
+                </span>
+              </span>
+            </figcaption>
+          </figure>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </section>

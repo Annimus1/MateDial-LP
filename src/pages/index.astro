@@ -3,7 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import Hero from '../components/index/Hero.astro';
 import TrustMarquee from '../components/index/TrustMarquee.astro';
 import SeatLedger from '../components/index/SeatLedger.astro';
+import ShiftTimeline from '../components/index/ShiftTimeline.astro';
 import PlatformBento from '../components/index/PlatformBento.astro';
+import NumberHealthConsole from '../components/index/NumberHealthConsole.astro';
 import FloorQuotesMarquee from '../components/index/FloorQuotesMarquee.astro';
 import SuccessStoryBanner from '../components/index/SuccessStoryBanner.astro';
 import VideoProofGrid from '../components/index/VideoProofGrid.astro';
@@ -13,26 +15,24 @@ import DiscoveryCloser from '../components/index/DiscoveryCloser.astro';
 <Layout>
 	<Hero />
 	<TrustMarquee />
-	
-	<div class="relative isolate overflow-hidden bg-brand-canvas">
+
+	<div class="canvas-linear relative isolate overflow-hidden">
 		<div
 			aria-hidden="true"
-			class="pointer-events-none absolute -right-36 -bottom-40 -z-10 h-192 w-4xl rounded-full bg-[#D3E3FD]/60 blur-3xl"
+			class="pointer-events-none absolute -right-36 -bottom-40 -z-10 h-192 w-4xl rounded-full bg-soft-blue/60 blur-3xl"
 		/>
 		<div
 			aria-hidden="true"
-			class="pointer-events-none absolute -top-24 -left-32 -z-10 h-128 w-2xl rounded-full bg-[#FCE4D8]/65 blur-3xl"
+			class="pointer-events-none absolute -top-24 -left-32 -z-10 h-128 w-2xl rounded-full bg-soft-orange/65 blur-3xl"
 		/>
 		<SeatLedger />
+		<ShiftTimeline />
 		<PlatformBento />
-	</div>
-	
-	<FloorQuotesMarquee />
-	
-	<div id="bg" class="bg-linear-to-b from-[#FFFFFF] via-[#D3E3FD]/55 to-[#FFFFFF]">
-		<SuccessStoryBanner />
-		<VideoProofGrid />
+		<NumberHealthConsole />
 	</div>
 
-	<DiscoveryCloser />	
+	<FloorQuotesMarquee />
+	<SuccessStoryBanner />
+	<VideoProofGrid />
+	<DiscoveryCloser />
 </Layout>

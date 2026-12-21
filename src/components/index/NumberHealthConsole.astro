@@ -1,0 +1,165 @@
+---
+const numbers = [
+  { id: "+1 (813) 555-0142", state: "Healthy", tone: "ok", health: 94 },
+  { id: "+1 (727) 555-0186", state: "Healthy", tone: "ok", health: 88 },
+  { id: "+1 (941) 555-0129", state: "Warming", tone: "warm", health: 61 },
+  { id: "+1 (305) 555-0173", state: "Resting", tone: "rest", health: 34 },
+];
+---
+
+<section
+  aria-labelledby="console-heading"
+  class="mx-auto max-w-360 px-5 pb-16 lg:px-8 lg:pb-24"
+>
+  <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+    <article
+      class="relative flex h-full flex-col overflow-hidden rounded-3xl bg-brand-ink p-6 text-white sm:p-9 lg:col-span-8 lg:p-11"
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-32 -right-24 h-80 w-80 rounded-full bg-brand-primary/40 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-brand-accent/15 blur-3xl"
+      />
+
+      <div class="relative grid flex-1 grid-cols-1 items-center gap-8 xl:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+        <div>
+          <p class="mb-3 text-xs font-bold tracking-[0.2em] text-brand-accent uppercase">
+            Number health console
+          </p>
+          <h2
+            id="console-heading"
+            class="font-display mb-4 text-3xl leading-[0.98] font-bold tracking-[-0.03em] uppercase sm:text-4xl"
+          >
+            Keep every number
+            <span class="text-soft-orange">in the clear.</span>
+          </h2>
+          <p class="max-w-[44ch] text-sm leading-relaxed text-white/75 sm:text-base">
+            Your pool is registered to Tier-1 carriers and watched like a fleet. When a
+            number starts to look tired, rotation gives it room to recover and keeps
+            the floor answering.
+          </p>
+        </div>
+
+        <div
+          class="rounded-2xl border border-white/12 bg-white/[0.04] p-4 backdrop-blur-sm sm:p-5"
+        >
+          <div class="mb-4 flex items-center justify-between gap-4">
+            <span class="text-[0.68rem] font-bold tracking-[0.18em] text-white/55 uppercase">
+              Live pool
+            </span>
+            <span class="rounded-full border border-white/15 px-2.5 py-1 text-[0.68rem] font-semibold text-white/70">
+              Pool sample
+            </span>
+          </div>
+
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 420 64"
+            fill="none"
+            class="mb-4 h-16 w-full"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0 38h54l11-18 13 34 12-44 14 50 12-28 12 10h34l11-10 12 22 11-36 12 40 11-22 11 10h58l10-14 12 26 11-32 12 34 11-18 11 8h66"
+              stroke="var(--color-brand-accent)"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+          <ul class="grid gap-2">
+            {numbers.map((item) => (
+              <li
+                class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-white/10 bg-brand-ink/60 px-3.5 py-2.5"
+              >
+                <span
+                  class={`h-2 w-2 rounded-full ${
+                    item.tone === "ok"
+                      ? "bg-emerald-400"
+                      : item.tone === "warm"
+                        ? "bg-brand-accent"
+                        : "bg-white/35"
+                  }`}
+                />
+                <span class="truncate font-mono text-xs text-white/85">
+                  {item.id}
+                </span>
+                <span class="text-right text-[0.65rem] font-semibold tracking-[0.1em] text-white/60 uppercase sm:w-20">
+                  {item.state}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-4 flex items-center justify-between gap-4 border-t border-white/10 pt-4">
+            <span class="text-[0.68rem] font-semibold tracking-[0.16em] text-white/50 uppercase">
+              Spam risk
+            </span>
+            <div class="flex flex-1 items-center gap-3">
+              <span class="relative h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                <span class="absolute inset-y-0 left-0 w-[9%] rounded-full bg-emerald-400" />
+              </span>
+              <span class="font-display text-lg leading-none font-bold text-white tabular-nums">
+                9%
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="grid gap-5 lg:col-span-4">
+      <article class="flex flex-col rounded-2xl border border-line bg-surface p-6 sm:p-7">
+        <p class="mb-2 text-[0.68rem] font-bold tracking-[0.18em] text-brand-accent uppercase">
+          Tier-1 registration
+        </p>
+        <h3 class="font-display mb-2.5 text-xl leading-tight font-bold tracking-[-0.02em] text-brand-ink sm:text-2xl">
+          Registered before it rings.
+        </h3>
+        <p class="text-sm leading-relaxed text-muted">
+          Every number in the pool is registered with Tier-1 carriers before it makes
+          a single dial.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          {["Verizon", "T-Mobile", "Tier-1"].map((carrier) => (
+            <span class="rounded-full border border-line bg-brand-canvas px-3 py-1 text-xs font-semibold text-brand-ink/75">
+              {carrier}
+            </span>
+          ))}
+        </div>
+      </article>
+
+      <article class="flex flex-1 flex-col rounded-2xl border border-brand-accent/20 bg-soft-orange/60 p-6 sm:p-7">
+        <p class="mb-2 text-[0.68rem] font-bold tracking-[0.18em] text-brand-accent uppercase">
+          Auto-replace
+        </p>
+        <h3 class="font-display mb-2.5 text-xl leading-tight font-bold tracking-[-0.02em] text-brand-ink sm:text-2xl">
+          Tired numbers sit out.
+        </h3>
+        <p class="text-sm leading-relaxed text-brand-ink/75">
+          Weak performers get flagged and swapped from the rotation before they cost
+          you live answers.
+        </p>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 220 32"
+          fill="none"
+          class="mt-auto pt-5"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0 20h34l7-12 9 22 8-28 9 30 8-16 8 6h30l7-6 8 14 8-22 8 24 8-12 8 4h38"
+            stroke="var(--color-brand-primary)"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </article>
+    </div>
+  </div>
+</section>

@@ -342,27 +342,18 @@
   }
 
   .waveform-path {
-    stroke-dasharray: 220;
-    stroke-dashoffset: 220;
-    animation: draw-wave 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    stroke-dasharray: 260;
+    stroke-dashoffset: 0;
+    animation: breathe-wave 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
 
-  @keyframes draw-wave {
-    0% {
-      stroke-dashoffset: 220;
-      opacity: 0.35;
+  @keyframes breathe-wave {
+    0%,
+    100% {
+      opacity: 0.55;
     }
     55% {
-      stroke-dashoffset: 0;
       opacity: 1;
-    }
-    78% {
-      stroke-dashoffset: 0;
-      opacity: 1;
-    }
-    100% {
-      stroke-dashoffset: -220;
-      opacity: 0.35;
     }
   }
 

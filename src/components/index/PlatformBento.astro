@@ -1,119 +1,242 @@
 ---
 const modes = ["Power", "Preview", "Predictive"];
-
-const secondaryTiles = [
-  {
-    number: "04",
-    title: "Coaching while the call is live",
-    body: "Real-time monitoring on Premium and above: listen in, whisper to the agent, or take over the call. Blended teams keep inbound and outbound on the same floor.",
-  },
-  {
-    number: "05",
-    title: "Dashboards a manager can act on",
-    body: "Live agent views, dispositions, scripts, and recordings held 90–360 days. Calls route to your strongest closers so the best leads get the best shot.",
-  },
-  {
-    number: "06",
-    title: "Campaign control that holds up",
-    body: "Campaign monitoring on Premium and above, CSV import with dedupe, time-zone windows, daily caps, and campaign-level DNC. Need records? We also provide targeted property lists from $0.04 per record.",
-  },
-];
 ---
 
 <section
   id="features"
   aria-labelledby="features-heading"
-  class="py-20 lg:py-28"
+  class="py-16 lg:pb-24"
 >
   <div class="mx-auto max-w-360 px-5 lg:px-8">
-    <header class="mb-12 max-w-208">
-      <p class="mb-4 text-base font-bold tracking-[0.2em] text-[#E65C2E] uppercase">
-        What you dial on
+    <header class="mb-10 max-w-2xl">
+      <p class="mb-3 text-xs font-bold tracking-[0.2em] text-brand-accent uppercase">
+        The platform
       </p>
       <h2
         id="features-heading"
-        class="mb-4 text-4xl leading-none font-extrabold tracking-tight text-[#1E293B] uppercase sm:text-5xl"
+        class="font-display mb-4 text-3xl leading-[0.98] font-bold tracking-[-0.03em] text-brand-ink uppercase sm:text-5xl"
       >
-        What decides
-        <br />
-        whether a shift <span class="text-[#E65C2E]">pays off.</span>
+        The stack behind <br/>
+        <span class="text-brand-accent">a working floor.</span>
       </h2>
-      <p class="max-w-[50ch] text-lg md:text-2xl leading-relaxed text-[#64748B]">
-        Six pieces of the stack that control how many live conversations you get — and
-        how long your numbers stay in rotation.
+      <p class="text-base leading-relaxed text-muted sm:text-lg">
+        Six moving parts that decide how many real conversations a shift produces — and
+        how long your numbers keep answering.
       </p>
     </header>
 
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-6">
-      <article class="flex flex-col gap-3 rounded-[22px] border border-[#E2E8F0] bg-[#FFFFFF] p-7 transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#E65C2E]/50 hover:shadow-2xl hover:shadow-[#E65C2E]/25 sm:col-span-2 lg:col-span-3 lg:row-span-2">
-        <span class="text-2xl font-extrabold tracking-[0.16em] text-[#E65C2E]">
-          01
-        </span>
-        <h3 class="max-w-[15ch] text-3xl leading-tight font-extrabold tracking-tight text-[#1E293B] sm:text-[1.75rem]">
-          Dialing modes that fit the list
-        </h3>
-        <p class="max-w-[46ch] text-lg md:text-xl leading-relaxed text-[#64748B]">
-          Power, preview, and predictive campaigns on one carrier. Start single-line or
-          move up to triple-line dialing — agents only pick up when a person answers.
-        </p>
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
+      <article
+        class="grid h-full gap-7 rounded-2xl bg-brand-primary p-6 text-white sm:p-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:items-center lg:col-span-12"
+      >
+        <div>
+          <p class="mb-2 text-[0.68rem] font-bold tracking-[0.18em] text-soft-blue uppercase">
+            Dialing modes
+          </p>
+          <h3 class="font-display mb-3 max-w-[18ch] text-2xl leading-tight font-bold tracking-[-0.02em] sm:text-3xl">
+            Dial the way the list deserves.
+          </h3>
+          <p class="max-w-[52ch] text-sm leading-relaxed text-white/80 sm:text-base">
+            Run power, preview, and predictive campaigns from one seat. Start with a
+            single line on Starter and scale to 7 lines per seat on Premium Pro —
+            agents only pick up when a person is actually there.
+          </p>
+        </div>
 
-        <div aria-hidden="true" class="mt-auto grid gap-3 pt-6">
+        <div aria-hidden="true" class="flex flex-col gap-4">
           <div class="flex flex-wrap gap-2">
             {modes.map((mode) => (
-              <span class="rounded-full border border-[#E65C2E]/30 bg-[#FCE4D8]/70 px-4 py-1.5 text-base font-semibold text-[#E65C2E]">
+              <span class="rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold text-white">
                 {mode}
               </span>
             ))}
           </div>
-          <div class="h-3 overflow-hidden rounded-full bg-[#FDF7F2] ring-1 ring-[#E2E8F0]">
-            <span class="block h-full w-4/5 rounded-full bg-linear-to-r from-[#E65C2E] to-[#F59E6B]" />
+          <div class="grid grid-cols-3 gap-2.5">
+            {[100, 62, 28].map((fill, index) => (
+              <span class="relative h-2.5 overflow-hidden rounded-full bg-white/15">
+                <span
+                  class={`absolute inset-y-0 left-0 rounded-full ${
+                    index === 0 ? "bg-brand-accent" : "bg-soft-blue/80"
+                  }`}
+                  style={`width: ${fill}%`}
+                />
+              </span>
+            ))}
           </div>
-          <div class="flex justify-between text-base tracking-widest text-[#64748B] uppercase">
+          <div class="flex justify-between text-[0.65rem] font-semibold tracking-[0.16em] text-white/55 uppercase">
             <span>1 line</span>
-            <span>3 lines</span>
+            <span>7 lines</span>
           </div>
         </div>
       </article>
 
-      <article class="flex flex-col gap-3 rounded-[22px] border border-[#0052B4] bg-[#0052B4] p-7 text-[#FFFFFF] transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-2xl hover:shadow-[#0052B4]/35 lg:col-span-3">
-        <span class="text-2xl font-extrabold tracking-[0.16em] text-[#D3E3FD]">
-          02
-        </span>
-        <h3 class="text-3xl font-extrabold tracking-tight sm:text-[1.4375rem]">
-          Numbers that stay in rotation
-        </h3>
-        <p class="text-lg md:text-xl leading-relaxed text-[#FFFFFF]/85">
-          5, 20, or 100 registered numbers by plan. Each one is registered with Verizon
-          and T-Mobile, rotated to dodge spam flags, and monitored so a weak number
-          gets replaced before it costs you answers.
+      <article
+        class="flex h-full flex-col rounded-2xl bg-brand-ink p-6 text-white sm:p-8 lg:col-span-6"
+      >
+        <p class="mb-2 text-[0.68rem] font-bold tracking-[0.18em] text-brand-accent uppercase">
+          Number health
         </p>
+        <h3 class="font-display mb-3 text-2xl leading-tight font-bold tracking-[-0.02em] sm:text-3xl">
+          Numbers with a shelf life.
+        </h3>
+        <p class="text-sm leading-relaxed text-white/75 sm:text-base">
+          10, 40, or 100 registered numbers by plan — custom pools on Enterprise. Each
+          one is registered with Verizon and T-Mobile, rotated to dodge spam flags,
+          and monitored so a tired number gets replaced before it costs you answers.
+        </p>
+
+        <div aria-hidden="true" class="mt-auto pt-8">
+          <div class="flex items-center justify-between text-[0.65rem] font-semibold tracking-[0.16em] text-white/50 uppercase">
+            <span>Rotation</span>
+            <span class="text-brand-accent">Live</span>
+          </div>
+          <svg viewBox="0 0 260 56" fill="none" class="mt-2 h-14 w-full">
+            <path
+              d="M2 32h40l9-16 11 30 10-38 12 44 10-24 10 8h28l9-8 10 18 9-30 10 34 9-18 9 8h38"
+              stroke="var(--color-brand-accent)"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div class="mt-1 flex flex-wrap gap-2">
+            {["Healthy", "Warming", "Resting"].map((state) => (
+              <span class="rounded-full border border-white/15 px-2.5 py-0.5 text-[0.68rem] font-semibold text-white/70">
+                {state}
+              </span>
+            ))}
+          </div>
+        </div>
       </article>
 
-      <article class="flex flex-col gap-3 rounded-[22px] border border-[#E2E8F0] bg-[#FFFFFF] p-7 transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#E65C2E]/50 hover:shadow-2xl hover:shadow-[#E65C2E]/25 lg:col-span-3">
-        <span class="text-2xl font-extrabold tracking-[0.16em] text-[#E65C2E]">
-          03
-        </span>
-        <h3 class="text-3xl font-extrabold tracking-tight text-[#1E293B] sm:text-[1.4375rem]">
-          CRM handoff without re-entry
+      <article
+        class="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:col-span-6"
+      >
+        <p class="mb-2 text-[0.68rem] font-bold tracking-[0.18em] text-brand-accent uppercase">
+          Live coaching
+        </p>
+        <h3 class="font-display mb-3 text-2xl leading-tight font-bold tracking-[-0.02em] text-brand-ink sm:text-3xl">
+          Step in without stepping on the call.
         </h3>
-        <p class="text-lg md:text-xl leading-relaxed text-[#64748B]">
+        <p class="text-sm leading-relaxed text-muted sm:text-base">
+          Listen in, whisper to the agent, or take over the line from the same seat.
+          Inbound and outbound stay on one floor, so blended teams are never juggling
+          two systems.
+        </p>
+
+        <div
+          aria-hidden="true"
+          class="mt-7 flex items-center gap-4 rounded-xl border border-line bg-brand-canvas px-4 py-4"
+        >
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-soft-orange text-brand-accent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4.5 w-4.5">
+              <path d="M3 12a9 9 0 0 1 18 0" />
+              <rect x="3" y="11" width="4" height="7" rx="1.5" />
+              <rect x="17" y="11" width="4" height="7" rx="1.5" />
+              <path d="M19 18a3 3 0 0 1-3 3h-2" />
+            </svg>
+          </span>
+          <div class="grid flex-1 gap-2">
+            {[74, 48, 88].map((w, index) => (
+              <span class="h-1.5 rounded-full bg-line">
+                <span
+                  class={`block h-full rounded-full ${
+                    index === 2 ? "bg-brand-accent" : "bg-brand-primary/60"
+                  }`}
+                  style={`width: ${w}%`}
+                />
+              </span>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="flex h-full flex-col rounded-2xl border border-line bg-soft-orange/60 p-6 sm:p-8 lg:col-span-5"
+      >
+        <p class="mb-2 text-[0.68rem] font-bold tracking-[0.18em] text-brand-accent uppercase">
+          CRM handoff
+        </p>
+        <h3 class="font-display mb-3 max-w-[20ch] text-2xl leading-tight font-bold tracking-[-0.02em] text-brand-ink sm:text-3xl">
+          The notes land where they belong.
+        </h3>
+        <p class="max-w-[52ch] text-sm leading-relaxed text-brand-ink/75 sm:text-base">
           External CRM integration on Premium and above. Call outcomes sync out and
           contact or stage changes come back, so reps aren't copying notes between
-          systems. Zapier and webhooks cover the rest of your stack.
+          tabs. Zapier and webhooks cover the rest of your stack.
         </p>
+
+        <div
+          aria-hidden="true"
+          class="mt-7 grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-xl border border-brand-ink/10 bg-surface/80 px-4 py-4"
+        >
+          <div class="rounded-lg border border-line bg-surface px-3 py-2.5">
+            <span class="block text-[0.65rem] font-bold tracking-[0.14em] text-muted uppercase">
+              Dialer
+            </span>
+            <span class="mt-1.5 block h-1.5 w-4/5 rounded-full bg-brand-primary/50" />
+            <span class="mt-1.5 block h-1.5 w-3/5 rounded-full bg-line" />
+          </div>
+          <svg viewBox="0 0 40 16" fill="none" class="h-4 w-10 text-brand-accent">
+            <path d="M1 5h30m0 0-4-4m4 4-4 4M39 11H9m0 0 4-4m-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="rounded-lg border border-line bg-surface px-3 py-2.5">
+            <span class="block text-[0.65rem] font-bold tracking-[0.14em] text-muted uppercase">
+              CRM
+            </span>
+            <span class="mt-1.5 block h-1.5 w-2/3 rounded-full bg-brand-accent/60" />
+            <span class="mt-1.5 block h-1.5 w-4/5 rounded-full bg-line" />
+          </div>
+        </div>
       </article>
 
-      {secondaryTiles.map((tile) => (
-        <article class="flex flex-col gap-3 rounded-[22px] border border-[#E2E8F0] bg-[#FFFFFF] p-7 transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#E65C2E]/50 hover:shadow-2xl hover:shadow-[#E65C2E]/25 lg:col-span-2">
-          <span class="text-2xl font-extrabold tracking-[0.16em] text-[#E65C2E]">
-            {tile.number}
-          </span>
-          <h3 class="text-3xl font-extrabold tracking-tight text-[#1E293B] sm:text-[1.4375rem]">
-            {tile.title}
+      <article
+        class="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 sm:p-7 lg:col-span-7"
+      >
+        <p class="mb-2 text-[0.68rem] font-bold tracking-[0.18em] text-brand-accent uppercase">
+          Floor visibility
+        </p>
+        <h3 class="font-display mb-3 text-xl leading-tight font-bold tracking-[-0.02em] text-brand-ink sm:text-2xl">
+          The whole floor on one screen.
+        </h3>
+        <p class="text-sm leading-relaxed text-muted sm:text-base">
+          Live agent views, dispositions, scripts, and recordings held 90–360 days.
+          Calls route to your strongest closers so the best leads get the best shot.
+        </p>
+        <div aria-hidden="true" class="mt-6 grid grid-cols-6 items-end gap-2">
+          {[35, 58, 44, 82, 66, 94].map((h, i) => (
+            <span
+              class={`rounded-t-sm ${i === 5 ? "bg-brand-accent" : i % 2 ? "bg-brand-primary/45" : "bg-soft-blue"}`}
+              style={`height: ${h * 0.55}px`}
+            />
+          ))}
+        </div>
+      </article>
+
+      <article
+        class="flex h-full flex-col gap-4 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-6 md:col-span-2 lg:col-span-12"
+      >
+        <div>
+          <p class="mb-1.5 text-[0.68rem] font-bold tracking-[0.18em] text-brand-accent uppercase">
+            Campaign guardrails
+          </p>
+          <h3 class="font-display mb-1.5 text-lg leading-tight font-bold tracking-[-0.02em] text-brand-ink sm:text-xl">
+            Rules that keep lists clean.
           </h3>
-          <p class="text-lg md:text-xl leading-relaxed text-[#64748B]">{tile.body}</p>
-        </article>
-      ))}
+          <p class="max-w-[64ch] text-sm leading-relaxed text-muted">
+            CSV import with dedupe, time-zone calling windows, daily caps, and
+            campaign-level DNC. Need records too? Targeted property lists are available
+            as an add-on.
+          </p>
+        </div>
+        <div aria-hidden="true" class="flex flex-wrap gap-2 sm:shrink-0 sm:justify-end">
+          {["CSV dedupe", "Time zones", "Daily caps", "Campaign DNC"].map((rule) => (
+            <span class="rounded-full border border-line bg-brand-canvas px-3 py-1 text-xs font-semibold text-brand-ink/75">
+              {rule}
+            </span>
+          ))}
+        </div>
+      </article>
     </div>
   </div>
 </section>
