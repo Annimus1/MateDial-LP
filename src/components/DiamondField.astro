@@ -40,33 +40,54 @@
         "img",
         "picture",
         "video",
+        "form",
+        "fieldset",
+        "input",
+        "select",
+        "textarea",
+        "button",
+        "label",
         "article",
         "figure",
+        "[role='dialog']",
         ".polaroid-card",
-        "[class*='rounded-xl']",
         "[class*='rounded-2xl']",
         "[class*='rounded-3xl']",
-        "[class*='rounded-[']",
-        "[class*='rounded-full']",
+        "[class*='rounded-4xl']",
+        "[class*='rounded-xl']",
         "[class*='rounded-lg']",
+        "[class*='rounded-full']",
+        "[class*='rounded-[']",
         "section[aria-label='Teams and signals']",
       ].join(",");
 
+      let excludedEls: HTMLElement[] = [];
       let excludedRects: DOMRect[] = [];
       let lastRefresh = 0;
 
+      const updateExcludedRects = () => {
+        const next: DOMRect[] = [];
+        for (const el of excludedEls) {
+          const r = el.getBoundingClientRect();
+          if (r.width < 2 || r.height < 2 || r.bottom < -8 || r.top > height + 8) {
+            continue;
+          }
+          next.push(new DOMRect(r.left - 6, r.top - 6, r.width + 12, r.height + 12));
+        }
+        excludedRects = next;
+      };
+
       const refreshExclusions = () => {
         lastRefresh = performance.now();
-        const next: DOMRect[] = [];
+        const list: HTMLElement[] = [];
         document.querySelectorAll<HTMLElement>(cardSelector).forEach((el) => {
           if (el === canvas) return;
           const cs = getComputedStyle(el);
           if (cs.display === "none" || cs.visibility === "hidden") return;
-          const r = el.getBoundingClientRect();
-          if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > height) return;
-          next.push(new DOMRect(r.left - 6, r.top - 6, r.width + 12, r.height + 12));
+          list.push(el);
         });
-        excludedRects = next;
+        excludedEls = list;
+        updateExcludedRects();
       };
 
       const inChrome = (x: number, y: number) => {
@@ -91,6 +112,7 @@
 
       const draw = () => {
         ctx.clearRect(0, 0, width, height);
+        updateExcludedRects();
 
         const rows = Math.ceil(height / rowGap) + 1;
         const cols = Math.ceil(width / spacing) + 1;
