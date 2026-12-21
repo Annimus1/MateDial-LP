@@ -1,6 +1,10 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
 @import "tailwindcss";
 
 @theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --color-brand-accent: #E65C2E;
   --color-brand-primary: #0052B4;
   --color-brand-ink: #1E293B;
