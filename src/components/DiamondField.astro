@@ -1,0 +1,247 @@
+<canvas
+  data-diamond-field
+  aria-hidden="true"
+  class="pointer-events-none fixed inset-0 z-20 h-full w-full mix-blend-multiply"
+></canvas>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-diamond-field]");
+
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+    if (ctx) {
+      const spacing = 46;
+      const rowGap = 38;
+      const radius = 170;
+
+      const canMorph = () =>
+        finePointer.matches &&
+        !reducedMotion.matches &&
+        pointerX > -9000 &&
+        pointerY > -9000;
+
+      let width = 0;
+      let height = 0;
+      let pointerX = -9999;
+      let pointerY = -9999;
+      let targetX = -9999;
+      let targetY = -9999;
+      let frame = 0;
+
+      const header = document.querySelector<HTMLElement>("header");
+      const footer = document.querySelector<HTMLElement>("footer");
+
+      const cardSelector = [
+        "header",
+        "footer",
+        "img",
+        "picture",
+        "video",
+        "article",
+        "figure",
+        ".polaroid-card",
+        "[class*='rounded-xl']",
+        "[class*='rounded-2xl']",
+        "[class*='rounded-3xl']",
+        "[class*='rounded-[']",
+        "[class*='rounded-full']",
+        "[class*='rounded-lg']",
+        "section[aria-label='Teams and signals']",
+      ].join(",");
+
+      let excludedRects: DOMRect[] = [];
+      let lastRefresh = 0;
+
+      const refreshExclusions = () => {
+        lastRefresh = performance.now();
+        const next: DOMRect[] = [];
+        document.querySelectorAll<HTMLElement>(cardSelector).forEach((el) => {
+          if (el === canvas) return;
+          const cs = getComputedStyle(el);
+          if (cs.display === "none" || cs.visibility === "hidden") return;
+          const r = el.getBoundingClientRect();
+          if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > height) return;
+          next.push(new DOMRect(r.left - 6, r.top - 6, r.width + 12, r.height + 12));
+        });
+        excludedRects = next;
+      };
+
+      const inChrome = (x: number, y: number) => {
+        for (const el of [header, footer]) {
+          if (!el) continue;
+          const r = el.getBoundingClientRect();
+          if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
+            return true;
+          }
+        }
+        return false;
+      };
+
+      const inExcluded = (x: number, y: number) => {
+        for (const r of excludedRects) {
+          if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
+            return true;
+          }
+        }
+        return inChrome(x, y);
+      };
+
+      const draw = () => {
+        ctx.clearRect(0, 0, width, height);
+
+        const rows = Math.ceil(height / rowGap) + 1;
+        const cols = Math.ceil(width / spacing) + 1;
+
+        for (let row = 0; row <= rows; row++) {
+          const offset = row % 2 === 0 ? 0 : spacing / 2;
+          const y = row * rowGap;
+
+          for (let col = 0; col <= cols; col++) {
+            const x = col * spacing + offset;
+            if (inExcluded(x, y)) continue;
+            const dx = x - pointerX;
+            const dy = y - pointerY;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const raw = canMorph() ? Math.max(0, 1 - dist / radius) : 0;
+            const t = raw * raw * (3 - 2 * raw);
+
+            const size = 6.2 * (1 - t) + 1.35 * t;
+
+            if (t > 0.45) {
+              ctx.beginPath();
+              ctx.arc(x, y, size + t * 0.5, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(230, 92, 46, ${(0.18 + t * 0.42).toFixed(3)})`;
+              ctx.fill();
+            } else {
+              ctx.beginPath();
+              ctx.moveTo(x, y - size);
+              ctx.lineTo(x + size, y);
+              ctx.lineTo(x, y + size);
+              ctx.lineTo(x - size, y);
+              ctx.closePath();
+              ctx.strokeStyle =
+                (row + col) % 5 === 0
+                  ? `rgba(0, 82, 180, ${(0.1 + t * 0.2).toFixed(3)})`
+                  : `rgba(30, 41, 59, ${(0.09 + t * 0.12).toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.lineJoin = "round";
+              ctx.stroke();
+            }
+          }
+        }
+      };
+
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        refreshExclusions();
+        draw();
+      };
+
+      const tick = () => {
+        frame = 0;
+        if (performance.now() - lastRefresh > 350) refreshExclusions();
+        if (targetX < -9000) {
+          pointerX = -9999;
+          pointerY = -9999;
+        } else if (pointerX < -9000) {
+          pointerX = targetX;
+          pointerY = targetY;
+        } else {
+          pointerX += (targetX - pointerX) * 0.18;
+          pointerY += (targetY - pointerY) * 0.18;
+        }
+        draw();
+
+        if (
+          Math.abs(targetX - pointerX) > 0.5 ||
+          Math.abs(targetY - pointerY) > 0.5
+        ) {
+          frame = requestAnimationFrame(tick);
+        }
+      };
+
+      const schedule = () => {
+        if (reducedMotion.matches) return;
+        if (!frame) frame = requestAnimationFrame(tick);
+      };
+
+      window.addEventListener(
+        "pointermove",
+        (event) => {
+          if (!finePointer.matches) return;
+          if (inChrome(event.clientX, event.clientY)) {
+            targetX = -9999;
+            targetY = -9999;
+          } else {
+            targetX = event.clientX;
+            targetY = event.clientY;
+          }
+          schedule();
+        },
+        { passive: true },
+      );
+
+      window.addEventListener(
+        "pointerleave",
+        () => {
+          targetX = -9999;
+          targetY = -9999;
+          schedule();
+        },
+        { passive: true },
+      );
+
+      window.addEventListener("blur", () => {
+        targetX = -9999;
+        targetY = -9999;
+        schedule();
+      });
+
+      let scrollFrame = 0;
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (scrollFrame) return;
+          scrollFrame = requestAnimationFrame(() => {
+            scrollFrame = 0;
+            refreshExclusions();
+            draw();
+          });
+          window.setTimeout(() => {
+            refreshExclusions();
+            draw();
+          }, 900);
+        },
+        { passive: true },
+      );
+
+      window.addEventListener("resize", resize, { passive: true });
+      const resetPointer = () => {
+        pointerX = -9999;
+        pointerY = -9999;
+        targetX = -9999;
+        targetY = -9999;
+        draw();
+      };
+
+      reducedMotion.addEventListener?.("change", resetPointer);
+      finePointer.addEventListener?.("change", resetPointer);
+
+      resize();
+      window.setTimeout(() => {
+        refreshExclusions();
+        draw();
+      }, 1100);
+    }
+  }
+</script>
