@@ -9,6 +9,7 @@ type DialerPlan = {
   annual: number;
   custom: boolean;
   includedNumbers: number;
+  includedLines: number;
   badge?: string;
 };
 
@@ -19,6 +20,7 @@ type PricingPlan = {
   monthlyPrice: number;
   annualPrice: number;
   includedNumbers: number;
+  includedLines: number;
   custom?: boolean;
   linkMonthly?: string;
   linkAnnual?: string;
@@ -34,6 +36,8 @@ type Pricing = {
   listTiers: ListTier[];
   starterDialer: PricingPlan;
   premiumDialer: PricingPlan;
+  premiumProDialer: PricingPlan;
+  enterpriseDialer: PricingPlan;
 };
 
 interface Props {
@@ -69,12 +73,15 @@ const toDialerPlan = (plan: PricingPlan, badge?: string): DialerPlan => ({
   annual: plan.annualPrice,
   custom: Boolean(plan.custom),
   includedNumbers: plan.includedNumbers,
+  includedLines: plan.includedLines,
   badge,
 });
 
 const plans: DialerPlan[] = [
   toDialerPlan(pricing.starterDialer),
   toDialerPlan(pricing.premiumDialer, "Popular"),
+  toDialerPlan(pricing.premiumProDialer, "Best Value"),
+  toDialerPlan(pricing.enterpriseDialer),
 ];
 
 const leadTypes = [
@@ -321,7 +328,7 @@ const calculatorConfig = {
                     >
                       {plan.custom
                         ? "Tailored quote"
-                        : `${plan.includedNumbers} numbers included`}
+                        : `${plan.includedNumbers} DIDs · ${plan.includedLines} ${plan.includedLines === 1 ? "line" : "lines"}`}
                     </span>
                   </button>
                 ))
@@ -723,6 +730,7 @@ const calculatorConfig = {
     annual: number;
     custom: boolean;
     includedNumbers: number;
+    includedLines: number;
     badge?: string;
   };
 
@@ -987,7 +995,7 @@ const calculatorConfig = {
         if (metaElement) {
           metaElement.textContent = buttonPlan.custom
             ? "Tailored quote"
-            : `${buttonPlan.includedNumbers} numbers included`;
+            : `${buttonPlan.includedNumbers} DIDs · ${buttonPlan.includedLines} ${buttonPlan.includedLines === 1 ? "line" : "lines"}`;
         }
       });
 
