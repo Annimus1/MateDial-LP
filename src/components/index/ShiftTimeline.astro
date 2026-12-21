@@ -1,0 +1,139 @@
+---
+const acts = [
+  {
+    step: "01",
+    label: "Start of shift",
+    title: "Log in. That's the setup.",
+    body: "Open MateDial with your username and password. Your campaigns, list, and number pool are already waiting — there is no dialer setup to do on your side.",
+    visual: "list",
+  },
+  {
+    step: "02",
+    label: "On the floor",
+    title: "Click Ready. Take calls.",
+    body: "Hit Ready and the dialer starts handing you live conversations. Pacing, number rotation, and routing run behind the scenes, so your attention stays on the call.",
+    visual: "floor",
+  },
+  {
+    step: "03",
+    label: "Wrap-up",
+    title: "Log the call and move on.",
+    body: "Note the outcome and take the next one. Dispositions and notes save as you go, so the shift ends clean without extra admin.",
+    visual: "close",
+  },
+];
+---
+
+<section
+  id="shift"
+  aria-labelledby="shift-heading"
+  class="border-y border-line bg-surface py-16 lg:py-24"
+>
+  <div class="mx-auto max-w-360 px-5 lg:px-8">
+    <header class="mb-12 max-w-2xl">
+      <p class="mb-3 text-xs font-bold tracking-[0.2em] text-brand-accent uppercase">
+        How a shift runs
+      </p>
+      <h2
+        id="shift-heading"
+        class="font-display mb-4 text-3xl leading-[0.98] font-bold tracking-[-0.03em] text-brand-ink uppercase sm:text-5xl"
+      >
+        One shift,&nbsp
+        <span class="text-brand-accent">three acts.</span>
+      </h2>
+      <p class="text-base leading-relaxed text-muted sm:text-lg">
+        Two clicks from login to live conversations. MateDial keeps the floor, the
+        number pool, and the pacing running while your agents stay on calls.
+      </p>
+    </header>
+
+    <ol class="relative grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute top-[3.25rem] right-8 left-8 hidden h-px bg-line lg:block"
+      />
+
+      {acts.map((act) => (
+        <li class="relative">
+          <article
+            class="flex h-full flex-col rounded-2xl border border-line bg-brand-canvas p-6 sm:p-7"
+          >
+            <div class="mb-6 flex items-center justify-between gap-4">
+              <span class="font-display text-4xl leading-none font-bold tracking-[-0.03em] text-brand-accent tabular-nums">
+                {act.step}
+              </span>
+              <span class="text-[0.68rem] font-bold tracking-[0.18em] text-muted uppercase">
+                {act.label}
+              </span>
+            </div>
+
+            <div
+              aria-hidden="true"
+              class="mb-6 flex h-28 items-center justify-center overflow-hidden rounded-xl border border-line bg-surface px-5"
+            >
+              {act.visual === "list" && (
+                <div class="grid w-full gap-2.5">
+                  {[88, 64, 76, 42].map((w, index) => (
+                    <div class="flex items-center gap-2.5">
+                      <span class="h-1.5 w-1.5 rounded-full bg-brand-accent" />
+                      <span
+                        class="h-2 rounded-full bg-soft-blue"
+                        style={`width: ${w}%`}
+                      />
+                      {index === 0 && (
+                        <span class="ml-auto h-2 w-8 rounded-full bg-brand-primary/70" />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {act.visual === "floor" && (
+                <svg viewBox="0 0 220 64" fill="none" class="h-16 w-full">
+                  <path
+                    d="M2 34h34l8-14 10 28 9-34 11 40 9-22 9 8h22l8-8 9 16 8-26 9 30 8-16 8 6h38"
+                    stroke="var(--color-brand-primary)"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="84" cy="14" r="4" fill="var(--color-brand-accent)" />
+                  <circle cx="150" cy="24" r="3" fill="var(--color-brand-accent)" />
+                </svg>
+              )}
+
+              {act.visual === "close" && (
+                <div class="grid w-full gap-2.5">
+                  {[72, 54, 66].map((w) => (
+                    <div class="flex items-center gap-2.5">
+                      <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand-primary/10">
+                        <svg viewBox="0 0 12 12" fill="none" class="h-2.5 w-2.5">
+                          <path
+                            d="M2.5 6.2 5 8.5l4.5-5"
+                            stroke="var(--color-brand-primary)"
+                            stroke-width="1.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </span>
+                      <span
+                        class="h-2 rounded-full bg-soft-orange"
+                        style={`width: ${w}%`}
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <h3 class="font-display mb-2.5 text-xl leading-tight font-bold tracking-[-0.01em] text-brand-ink sm:text-2xl">
+              {act.title}
+            </h3>
+            <p class="text-sm leading-relaxed text-muted sm:text-base">{act.body}</p>
+          </article>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

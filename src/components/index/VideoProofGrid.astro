@@ -3,6 +3,7 @@ interface VideoItem {
   id?: string;
   title: string;
   tag: string;
+  duration?: string;
   thumbnail?: string;
   person?: string;
   featured?: boolean;
@@ -13,25 +14,26 @@ interface Props {
 }
 
 // Paste the YouTube video ID for each slot into `id` (the part after
-// "watch?v=" or "youtu.be/"). Leave `id` empty to keep the placeholder card.
+// "watch?v=" or "youtu.be/"). Leave `id` empty to keep the designed placeholder.
 const defaultVideos: VideoItem[] = [
   {
     id: "",
-    title: "Customer Success Story",
-    tag: "Video testimonial",
+    title: "Morning huddle: pacing a seven-line floor",
+    tag: "Tape 01",
+    duration: "04:12",
     featured: true,
   },
   {
     id: "",
-    title: "Real Results with MateDial",
-    tag: "Video testimonial",
-    featured: false,
+    title: "Resetting a number pool mid-shift",
+    tag: "Tape 02",
+    duration: "03:48",
   },
   {
     id: "",
-    title: "Sales Team Transformation",
-    tag: "Video testimonial",
-    featured: false,
+    title: "Whisper coaching on a live call",
+    tag: "Tape 03",
+    duration: "05:06",
   },
 ];
 
@@ -41,39 +43,45 @@ const { videos = defaultVideos } = Astro.props;
 <section
   id="videos"
   aria-labelledby="videos-heading"
-  class="scroll-mt-24 pb-20 lg:pb-28"
+  class="canvas-linear-soft scroll-mt-24 border-b border-line py-16 lg:py-24"
 >
   <div class="mx-auto max-w-360 px-5 lg:px-8">
-    <header class="mb-9 flex flex-wrap items-baseline justify-between gap-4">
-      <h2
-        id="videos-heading"
-        class="text-3xl font-extrabold tracking-tight text-[#1E293B] uppercase sm:text-[2.5rem]"
-      >
-        See it in the field.
-      </h2>
+    <header class="mb-9 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="mb-3 text-xs font-bold tracking-[0.2em] text-brand-accent uppercase">
+          Tape deck
+        </p>
+        <h2
+          id="videos-heading"
+          class="font-display text-3xl leading-[0.98] font-bold tracking-[-0.03em] text-brand-ink uppercase sm:text-5xl"
+        >
+          Recordings
+          <span class="text-brand-accent">from the floor.</span>
+        </h2>
+      </div>
       <a
         href="#testimonials"
-        class="text-base font-semibold text-[#E65C2E] no-underline hover:text-[#CF4E22]"
+        class="text-sm font-bold text-brand-accent underline decoration-brand-accent/35 underline-offset-4 transition hover:decoration-brand-accent"
       >
-        All testimonials <span aria-hidden="true">→</span>
+        All field notes <span aria-hidden="true">&rarr;</span>
       </a>
     </header>
 
-    <ul class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
-      {videos.map((video) => {
+    <ul class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {videos.map((video, index) => {
         const hasVideo = (video.id ?? "").trim().length > 0;
         const poster =
           video.thumbnail || "https://i.ytimg.com/vi/" + video.id + "/hqdefault.jpg";
 
         return (
-          <li class={!video.featured ? "lg:mt-10" : ""}>
-            <figure class="m-0 grid gap-3.5 transition-transform duration-300 hover:-translate-y-1">
+          <li>
+            <figure class="m-0 grid gap-4">
               {hasVideo ? (
                 <div
                   data-yt-lite
                   data-video-id={video.id}
                   data-video-title={video.title}
-                  class="relative aspect-video overflow-hidden rounded-[22px] border border-[#E2E8F0] bg-[#1E293B] shadow-md"
+                  class="relative aspect-video overflow-hidden rounded-xl border border-line bg-brand-ink shadow-md"
                 >
                   <button
                     type="button"
@@ -91,71 +99,71 @@ const { videos = defaultVideos } = Astro.props;
                     />
                     <span
                       aria-hidden="true"
-                      class="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-[#1E293B]/60 backdrop-blur-xs transition group-hover:scale-110 group-hover:bg-[#E65C2E]"
+                      class="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-brand-ink/60 backdrop-blur-xs transition group-hover:scale-110 group-hover:bg-brand-accent"
                     >
                       <span class="ml-1 border-y-[9px] border-l-15 border-y-transparent border-l-white" />
                     </span>
+                    {video.duration && (
+                      <span class="absolute right-3 bottom-3 rounded-full bg-brand-ink/80 px-2.5 py-1 font-mono text-[0.68rem] text-white">
+                        {video.duration}
+                      </span>
+                    )}
                   </button>
                 </div>
               ) : (
-                <div class="relative flex aspect-video items-center justify-center overflow-hidden rounded-[22px] border-2 border-dashed border-[#E65C2E]/30 bg-[#FDF7F2]/70">
-                  <div
+                <div class="group relative aspect-video overflow-hidden rounded-xl border border-white/10 bg-brand-ink">
+                  <svg
                     aria-hidden="true"
-                    class="pointer-events-none absolute -top-12 -right-10 h-36 w-36 rounded-full bg-[#D3E3FD]/50 blur-2xl"
-                  />
-                  <div class="relative flex flex-col items-center gap-3 px-6 text-center">
-                    <span class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#FCE4D8] text-[#E65C2E]">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="m10 8 6 4-6 4V8Z" />
-                        <rect width="18" height="18" x="3" y="3" rx="2" />
-                      </svg>
-                    </span>
-                    <span class="text-sm font-bold tracking-[0.14em] text-[#E65C2E] uppercase">
-                      Video coming soon
-                    </span>
-                    <span class="max-w-[26ch] text-sm leading-relaxed text-[#64748B]">
-                      A YouTube testimonial will live here.
-                    </span>
-                  </div>
+                    viewBox="0 0 360 200"
+                    fill="none"
+                    class="absolute inset-0 h-full w-full opacity-70"
+                    preserveAspectRatio="none"
+                  >
+                    <path
+                      d="M0 118h48l10-16 12 30 11-40 13 46 11-24 11 8h36l10-8 11 20 10-32 11 36 10-20 10 8h62l9-12 11 24 10-30 11 32 10-16 10 6h44"
+                      stroke="var(--color-brand-accent)"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+
+                  <span
+                    aria-hidden="true"
+                    class="absolute top-4 left-4 font-display text-4xl leading-none font-bold tracking-[-0.03em] text-white/15 tabular-nums"
+                  >
+                    0{index + 1}
+                  </span>
+
+                  <span
+                    aria-hidden="true"
+                    class="absolute top-1/2 left-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-white/5 text-white transition group-hover:border-brand-accent group-hover:bg-brand-accent"
+                  >
+                    <span class="ml-0.5 border-y-[8px] border-l-[13px] border-y-transparent border-l-current" />
+                  </span>
+
+                  <span class="absolute right-3 bottom-3 rounded-full border border-white/15 bg-brand-ink/80 px-2.5 py-1 font-mono text-[0.68rem] text-white/70">
+                    {video.duration ?? "--:--"}
+                  </span>
+                  <span class="absolute bottom-3 left-3 rounded-full bg-brand-accent px-2.5 py-1 text-[0.62rem] font-bold tracking-[0.12em] text-white uppercase">
+                    Coming soon
+                  </span>
                 </div>
               )}
 
               <figcaption class="grid gap-1">
-                <span class="text-base font-bold tracking-[0.14em] text-[#E65C2E] uppercase">
+                <span class="text-[0.68rem] font-bold tracking-[0.18em] text-brand-accent uppercase">
                   {video.tag}
                 </span>
-                {hasVideo ? (
-                  <>
-                    <span
-                      class={`font-bold text-[#1E293B] ${
-                        video.featured ? "text-xl" : "text-[1.0625rem]"
-                      }`}
-                    >
-                      {video.title}
-                    </span>
-                    {video.person && (
-                      <span class="text-sm text-[#64748B]">{video.person}</span>
-                    )}
-                  </>
-                ) : (
-                  <span
-                    class={`font-bold text-[#1E293B]/55 ${
-                      video.featured ? "text-xl" : "text-[1.0625rem]"
-                    }`}
-                  >
-                    Coming soon
-                  </span>
+                <span
+                  class={`font-display leading-tight font-bold tracking-[-0.01em] ${
+                    hasVideo ? "text-brand-ink" : "text-brand-ink/70"
+                  } ${video.featured ? "text-xl" : "text-lg"}`}
+                >
+                  {video.title}
+                </span>
+                {video.person && (
+                  <span class="text-xs text-muted">{video.person}</span>
                 )}
               </figcaption>
             </figure>
@@ -173,7 +181,7 @@ const { videos = defaultVideos } = Astro.props;
       "click",
       () => {
         const videoId = el.dataset.videoId;
-        const title = el.dataset.videoTitle || "Video testimonial";
+        const title = el.dataset.videoTitle || "Recording";
         if (!videoId) return;
         const iframe = document.createElement("iframe");
         iframe.src = "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1";
@@ -183,7 +191,7 @@ const { videos = defaultVideos } = Astro.props;
         iframe.className = "absolute inset-0 h-full w-full border-0";
         el.replaceChildren(iframe);
       },
-      { once: true }
+      { once: true },
     );
   });
 </script>

@@ -1,10 +1,19 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
 @import "tailwindcss";
 
 @theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --color-brand-accent: #E65C2E;
   --color-brand-primary: #0052B4;
   --color-brand-ink: #1E293B;
   --color-brand-canvas: #FDF7F2;
+  --color-surface: #FFFFFF;
+  --color-soft-blue: #D3E3FD;
+  --color-soft-orange: #FCE4D8;
+  --color-muted: #64748B;
+  --color-line: #E2E8F0;
 }
 
 html {
@@ -64,6 +73,47 @@ html.js footer.is-revealed {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+
+.canvas-linear {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-brand-canvas) 0%,
+    #ffffff 48%,
+    var(--color-brand-canvas) 100%
+  );
+}
+
+.canvas-linear-soft {
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #eef4ff 50%,
+    #ffffff 100%
+  );
+}
+
+.masonry {
+  columns: 1;
+  column-gap: 1.25rem;
+}
+
+.masonry > * {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .masonry {
+    columns: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry {
+    columns: 3;
   }
 }
 

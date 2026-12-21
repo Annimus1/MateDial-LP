@@ -1,265 +1,606 @@
----
-const initialFeed = [
-  { tone: "live", line: "Line 02", status: "Agent connected — live call", time: "0:18" },
-  { tone: "ring", line: "Line 03", status: "Ringing prospect", time: "0:06" },
-  { tone: "idle", line: "Line 01", status: "No answer — number rotated", time: "0:36" },
-  { tone: "idle", line: "Line 03", status: "Voicemail — skipped", time: "0:25" },
-];
-
-const toneMap: Record<string, string> = {
-  live: "bg-[#0052B4]",
-  ring: "bg-[#E65C2E]",
-  next: "bg-[#E65C2E]/70",
-  idle: "bg-[#64748B]/60",
-};
-
-const lineStates: Array<"idle" | "ring" | "live"> = ["idle", "live", "ring"];
-const barStyles = {
-  idle: { width: "0%", color: "bg-[#E65C2E]" },
-  ring: { width: "50%", color: "bg-[#E65C2E]" },
-  live: { width: "100%", color: "bg-[#22C55E]" },
-} as const;
----
-
 <section
   id="top"
+  data-hero
   aria-labelledby="hero-heading"
-  class="relative overflow-hidden bg-[#FDF7F2]"
+  class="relative isolate flex w-full items-center overflow-hidden bg-brand-canvas min-h-screen"
 >
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute -top-40 -left-36 h-144 w-3xl rounded-full bg-[#D3E3FD]/60 blur-3xl"
-  />
+    data-glow-blue
+    class="glow-orb glow-blue"
+  ></div>
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute -top-24 -right-32 h-128 w-2xl rounded-full bg-[#FCE4D8]/65 blur-3xl"
-  />
+    data-glow-orange
+    class="glow-orb glow-orange"
+  ></div>
 
-  <div class="relative mx-auto grid max-w-360 grid-cols-1 items-center gap-12 px-5 py-12 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-16 lg:px-8 lg:py-24">
-    <div>
-        <p class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#E65C2E]/50 bg-[#FFFFFF] px-4 py-2 text-base font-semibold tracking-[0.14em] text-[#E65C2E] uppercase">
-        <span aria-hidden="true" class="h-2 w-2 rounded-full bg-[#E65C2E]" />
-        Cloud outbound dialer for real-estate teams
-      </p>
-
-      <h1
-        id="hero-heading"
-        class="mb-6 break-words text-[2rem] leading-[0.95] font-black tracking-tight text-[#1E293B] uppercase min-[400px]:text-[2.5rem] sm:text-6xl lg:text-7xl"
-      >
-        <span class="block font-extrabold">Live answers.</span>
-        <span class="block font-extrabold text-[#E65C2E]">Clean numbers.</span>
-        <span class="block font-extrabold">No wasted dials.</span>
-      </h1>
-
-      <p class="mb-8 max-w-[47ch] md:text-2xl leading-relaxed text-[#64748B] text-lg">
-        Run power, preview, and predictive campaigns on our own carrier. Every number
-        is registered with Verizon and T-Mobile, then rotated before it can get
-        flagged — so agents spend the shift on live conversations instead of fighting
-        carrier filters. Recordings, monitoring, and CRM handoff stay in one place.
-      </p>
-
-      <div class="mb-5 flex flex-wrap items-center gap-4">
-        <a
-          href="/pricing"
-          class="inline-flex min-h-14 items-center justify-center rounded-full bg-[#E65C2E] px-8 text-xl py-6 font-bold text-[#FFFFFF] shadow-md transition hover:-translate-y-0.5 hover:bg-[#CF4E22]"
+  <div
+    class="relative z-10 mx-auto w-full max-w-360 px-5 py-12 sm:px-8 sm:py-16 lg:px-8 lg:py-24"
+  >
+    <div
+      class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,4fr)] lg:items-stretch lg:gap-10"
+    >
+      <div class="flex flex-col items-start">
+        <h1
+          id="hero-heading"
+          class="font-display mb-6 text-[clamp(2rem,8.5vw,3.25rem)] leading-[0.98] font-bold tracking-[-0.035em] text-brand-ink uppercase sm:mb-7 sm:text-[clamp(2.75rem,6vw,4rem)] lg:text-[clamp(3rem,5.5vw,5rem)]"
         >
-          Schedule a discovery call
-        </a>
-        <a
-          href="#features"
-          class="inline-flex min-h-14 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#FFFFFF] px-7 text-xl py-6 font-semibold text-[#1E293B] transition hover:-translate-y-0.5 hover:border-[#E65C2E]"
+          <span class="reveal-mask">
+            <span class="reveal-line line-1 block whitespace-nowrap">Clean numbers.</span>
+          </span>
+          <span class="reveal-mask">
+            <span class="reveal-line line-2 block whitespace-nowrap">
+              <span class="accent-word">
+                Full control.
+                <span class="accent-underline" aria-hidden="true"></span>
+              </span>
+            </span>
+          </span>
+          <span class="reveal-mask">
+            <span class="reveal-line line-3 block whitespace-nowrap">More live calls.</span>
+          </span>
+        </h1>
+
+        <p
+          class="reveal-fade reveal-copy mb-8 max-w-[46ch] text-xl leading-[1.65] text-brand-ink/80 sm:mb-9 sm:text-lg"
         >
-          See the platform
-        </a>
+          Your own registered numbers, protected and managed under your roof. Give your
+          agents a clearer path to real conversations without shared-number noise or
+          wasted rings.
+        </p>
+
+        <div class="reveal-fade reveal-cta w-full sm:w-auto">
+          <div data-magnetic-wrap class="inline-block w-full sm:w-auto">
+            <a
+              href="/pricing"
+              data-magnetic-cta
+              class="magnetic-btn w-full justify-center px-6 py-4 text-xl sm:w-auto sm:px-8"
+            >
+              <span>Schedule a discovery call</span>
+              <svg
+                class="btn-arrow"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.25"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <p
+          class="reveal-fade reveal-caption mt-5 text-xs font-medium tracking-[0.01em] text-brand-ink/05 sm:text-md"
+        >
+          30 minutes &middot; live walkthrough &middot; no commitment
+        </p>
       </div>
 
-      <p class="text-lg tracking-wide text-[#64748B]">
-        30 minutes · live walkthrough on your own list · no commitment
-      </p>
-    </div>
-
-    <div aria-hidden="true" class="relative">
-      <div class="relative rounded-[26px] border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-4">
-          <span class="inline-flex items-center gap-2.5 text-base font-bold tracking-wider text-[#1E293B] uppercase">
-            <span class="h-2.5 w-2.5 rounded-full bg-[#E65C2E]" />
-            Live floor
-          </span>
-          <span class="rounded-full border border-[#E65C2E]/30 bg-[#FCE4D8]/70 px-3.5 py-1 text-base font-bold tracking-wider text-[#E65C2E] uppercase">
-            3 lines · 1 agent
-          </span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-4 py-4">
-          <div class="border-r border-[#E2E8F0] pr-4">
-            <span class="mb-1 block text-base font-semibold tracking-[0.16em] text-[#64748B] uppercase">
-              Dials today
-            </span>
-            <span
-              data-console-dials
-              class="block text-4xl font-extrabold tracking-tight text-[#1E293B] tabular-nums sm:text-[2.75rem]"
+      <div class="relative flex justify-center lg:justify-end">
+        <div
+          data-polaroid-layer
+          class="polaroid-parallax-layer w-full max-w-136 lg:flex lg:h-full lg:max-w-none"
+        >
+          <div class="polaroid-card flex h-full w-full flex-col p-2 pb-3 sm:p-3 sm:pb-3.5">
+            <div
+              data-hero-image
+              class="photo-placeholder relative aspect-16/10 w-full overflow-hidden rounded-[14px] border border-brand-ink/5 sm:rounded-2xl lg:aspect-auto lg:min-h-0 lg:flex-1"
             >
-              1,440
-            </span>
-          </div>
-          <div>
-            <span class="mb-1 block text-base font-semibold tracking-[0.16em] text-[#64748B] uppercase">
-              Live answers
-            </span>
-            <span
-              data-console-connects
-              class="block text-4xl font-extrabold tracking-tight text-[#E65C2E] tabular-nums sm:text-[2.75rem]"
-            >
-              153
-            </span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2 py-3">
-          {Array.from({ length: 3 }).map((_, idx) => {
-            const state = lineStates[idx] ?? "idle";
-            const style = barStyles[state];
-            return (
-              <span
-                data-line-bar={idx + 1}
-                class="relative block h-8 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#FDF7F2]"
-              >
-                <i
-                  data-line-fill
-                  class={`block h-full rounded-md transition-all duration-700 ease-out ${style.color}`}
-                  style={`width: ${style.width}`}
-                />
-              </span>
-            );
-          })}
-        </div>
-
-        <div data-console-feed class="grid grid-cols-1 gap-2 border-t border-[#E2E8F0] pt-3.5">
-          {initialFeed.map((row) => (
-            <div class="feed-row flex h-10 items-center gap-3 rounded-[10px] border border-[#E2E8F0] bg-[#FDF7F2] px-3 text-base">
-              <span
-                data-tone={row.tone}
-                class={`feed-dot h-2 w-2 shrink-0 rounded-full ${toneMap[row.tone]}`}
+              <img
+                src="/dashboard.png"
+                alt="MateDial call center overview dashboard"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="absolute inset-0 h-full w-full object-cover object-top-left"
               />
-              <span class="feed-line w-16 shrink-0 font-semibold text-[#1E293B]">
-                {row.line}
-              </span>
-              <span class="feed-status min-w-0 flex-1 truncate text-[#64748B]">
-                {row.status}
-              </span>
-              <span class="feed-time text-base text-[#64748B] tabular-nums">
-                {row.time}
-              </span>
             </div>
-          ))}
-        </div>
 
-        <p class="mt-3.5 text-base font-semibold tracking-[0.16em] text-[#64748B] uppercase">
-          Illustrative floor view
-        </p>
+            <div
+              data-pulse-overlay
+              class="pulse-overlay mt-2.5 flex items-center gap-3 px-1.5 sm:mt-3 sm:px-2"
+            >
+              <span
+                aria-hidden="true"
+                class="relative flex h-3.5 w-3.5 shrink-0 items-center justify-center"
+              >
+                <span class="pulse-ring"></span>
+                <span
+                  class="relative block h-3 w-3 rounded-full bg-brand-accent"
+                ></span>
+              </span>
+
+              <svg
+                aria-hidden="true"
+                class="h-6 w-28 overflow-visible sm:h-7 sm:w-36"
+                viewBox="0 0 140 28"
+                fill="none"
+              >
+                <path
+                  class="waveform-path"
+                  d="M0 14 L26 14 L34 6 L42 22 L50 10 L58 18 L66 14 L82 14 L90 4 L98 24 L106 11 L114 17 L122 14 L140 14"
+                  stroke="var(--color-brand-primary)"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<script>
-  type BarState = "idle" | "ring" | "live";
-
-  const events = [
-    { text: "Call answered — prospect live", tone: "live", bar: "live" },
-    { text: "Ringing prospect", tone: "ring", bar: "ring" },
-    { text: "Voicemail — skipped", tone: "idle", bar: "idle" },
-    { text: "No answer — number rotated", tone: "idle", bar: "idle" },
-    { text: "Spam guard — rotating ID", tone: "idle", bar: "idle" },
-    { text: "Next contact queued", tone: "next", bar: "ring" },
-    { text: "Outcome pushed to CRM", tone: "ring", bar: null },
-  ] as const;
-
-  const toneClassMap: Record<string, string> = {
-    live: "bg-[#0052B4]",
-    ring: "bg-[#E65C2E]",
-    next: "bg-[#E65C2E]/70",
-    idle: "bg-[#64748B]/60",
-  };
-
-  const barStyles: Record<BarState, { width: string; color: string }> = {
-    idle: { width: "0%", color: "#E65C2E" },
-    ring: { width: "50%", color: "#E65C2E" },
-    live: { width: "100%", color: "#22C55E" },
-  };
-
-  const feedEl = document.querySelector("[data-console-feed]");
-  const dialsEl = document.querySelector("[data-console-dials]");
-  const connectsEl = document.querySelector("[data-console-connects]");
-
-  function applyBarState(line: number, state: BarState) {
-    const bar = document.querySelector<HTMLElement>(
-      `[data-line-bar="${line}"] [data-line-fill]`,
-    );
-    if (!bar) return;
-    const { width, color } = barStyles[state];
-    bar.style.width = width;
-    bar.style.backgroundColor = color;
+<style>
+  .glow-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    pointer-events: none;
+    will-change: transform;
+    z-index: 0;
   }
 
-  if (feedEl && dialsEl && connectsEl) {
-    let dials = Number((dialsEl.textContent || "").replace(/\D/g, "")) || 1440;
-    let connects = Number((connectsEl.textContent || "").replace(/\D/g, "")) || 153;
-    let liveLine: number | null = 2;
+  .glow-blue {
+    top: -18%;
+    left: -24%;
+    width: 26rem;
+    height: 26rem;
+    background: radial-gradient(
+      circle,
+      var(--accent-blue-soft) 0%,
+      rgba(211, 227, 253, 0) 72%
+    );
+    opacity: 0.9;
+  }
 
-    const pulseState: Record<number, boolean> = { 1: false, 2: false, 3: false };
+  .glow-orange {
+    right: -24%;
+    bottom: -22%;
+    width: 28rem;
+    height: 28rem;
+    background: radial-gradient(
+      circle,
+      var(--accent-orange-soft) 0%,
+      rgba(252, 228, 216, 0) 72%
+    );
+    opacity: 0.95;
+  }
 
-    const pulse = (line: number) => {
-      if (line === liveLine) return;
-      pulseState[line] = !pulseState[line];
-      applyBarState(line, pulseState[line] ? "ring" : "idle");
-    };
+  @media (min-width: 640px) {
+    .glow-blue,
+    .glow-orange {
+      width: 46rem;
+      height: 46rem;
+    }
+  }
 
-    for (const line of [1, 2, 3]) {
-      window.setTimeout(() => {
-        pulse(line);
-        window.setInterval(() => pulse(line), 1500 + line * 350);
-      }, 700 + line * 450);
+  .reveal-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+  }
+
+  .reveal-line {
+    transform: translateY(112%);
+    opacity: 0;
+    will-change: transform, opacity;
+    transition:
+      transform 0.82s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.65s ease;
+  }
+
+  .is-revealed .reveal-line {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .is-revealed .line-1 {
+    transition-delay: 0.08s;
+  }
+
+  .is-revealed .line-2 {
+    transition-delay: 0.2s;
+  }
+
+  .is-revealed .line-3 {
+    transition-delay: 0.32s;
+  }
+
+  .accent-word {
+    position: relative;
+    display: inline-block;
+    color: var(--color-brand-accent);
+  }
+
+  .accent-underline {
+    position: absolute;
+    left: 0;
+    bottom: 0.04em;
+    width: 100%;
+    height: 0.09em;
+    border-radius: 9999px;
+    background-color: var(--color-brand-accent);
+    opacity: 0.9;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.56s;
+  }
+
+  .is-revealed .accent-underline {
+    transform: scaleX(1);
+  }
+
+  .reveal-fade {
+    opacity: 0;
+    transform: translateY(20px);
+    will-change: transform, opacity;
+    transition:
+      opacity 0.7s ease,
+      transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .is-revealed .reveal-copy {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.52s;
+  }
+
+  .is-revealed .reveal-cta {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.66s;
+  }
+
+  .is-revealed .reveal-caption {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.78s;
+  }
+
+  .polaroid-parallax-layer {
+    will-change: transform;
+    transform-origin: center center;
+  }
+
+  .polaroid-card {
+    border-radius: 20px;
+    background-color: var(--bg-surface);
+    box-shadow:
+      0 32px 64px -20px rgba(30, 41, 59, 0.14),
+      0 10px 24px -10px rgba(30, 41, 59, 0.06),
+      inset 0 0 0 1px rgba(30, 41, 59, 0.04);
+    opacity: 0;
+    transform: rotate(-1.25deg) translateY(28px);
+    transition:
+      opacity 0.9s ease 0.3s,
+      transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s,
+      box-shadow 0.4s ease;
+  }
+
+  .is-revealed .polaroid-card {
+    opacity: 1;
+    transform: rotate(-1.25deg) translateY(0);
+  }
+
+  @media (min-width: 640px) {
+    .polaroid-card {
+      border-radius: 26px;
+      transform: rotate(-2deg) translateY(28px);
     }
 
-    setInterval(() => {
-      if (document.hidden) return;
-      dials += 1 + Math.floor(Math.random() * 4);
-      if (Math.random() < 0.35) connects += 1;
+    .is-revealed .polaroid-card {
+      transform: rotate(-2deg) translateY(0);
+    }
+  }
 
-      dialsEl.textContent = dials.toLocaleString("en-US");
-      connectsEl.textContent = connects.toLocaleString("en-US");
+  .polaroid-card:hover {
+    box-shadow:
+      0 40px 80px -22px rgba(30, 41, 59, 0.18),
+      0 14px 30px -12px rgba(30, 41, 59, 0.08),
+      inset 0 0 0 1px rgba(30, 41, 59, 0.06);
+  }
 
-      const event = events[Math.floor(Math.random() * events.length)];
-      const lineNumber = 1 + Math.floor(Math.random() * 3);
-      const lineNum = `Line ${String(lineNumber).padStart(2, "0")}`;
-      const timeVal = `0:${String(2 + Math.floor(Math.random() * 50)).padStart(2, "0")}`;
+  .photo-placeholder {
+    background-color: #f4efe9;
+    background-image:
+      linear-gradient(to right, rgba(30, 41, 59, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 41, 59, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
 
-      if (event.bar === "live") {
-        if (liveLine !== null && liveLine !== lineNumber) {
-          applyBarState(liveLine, "idle");
+  .pulse-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background-color: var(--color-brand-accent);
+    opacity: 0.45;
+    animation: signal-pulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  @keyframes signal-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    55% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  .waveform-path {
+    stroke-dasharray: 260;
+    stroke-dashoffset: 0;
+    animation: breathe-wave 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  @keyframes breathe-wave {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    55% {
+      opacity: 1;
+    }
+  }
+
+  .magnetic-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    min-height: 3.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-brand-accent);
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    box-shadow: 0 10px 24px -8px rgba(230, 92, 46, 0.5);
+    will-change: transform;
+    transition:
+      box-shadow 0.3s ease,
+      background-color 0.25s ease;
+  }
+
+  .magnetic-btn:hover {
+    background-color: #d85225;
+    box-shadow: 0 18px 34px -10px rgba(230, 92, 46, 0.62);
+  }
+
+  .magnetic-btn:focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+  }
+
+  .magnetic-btn .btn-arrow {
+    width: 18px;
+    margin-left: 10px;
+    flex-shrink: 0;
+    transition:
+      width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.25s ease,
+      transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .magnetic-btn .btn-arrow {
+      width: 0;
+      margin-left: 0;
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+
+    .magnetic-btn:hover .btn-arrow,
+    .magnetic-btn:focus-visible .btn-arrow {
+      width: 18px;
+      margin-left: 10px;
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  :global(html:not(.js)) .reveal-line,
+  :global(html:not(.js)) .reveal-fade {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(html:not(.js)) .polaroid-card {
+    opacity: 1;
+    transform: rotate(-2deg);
+  }
+
+  :global(html:not(.js)) .accent-underline {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-line,
+    .reveal-fade,
+    .polaroid-card {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .polaroid-card,
+    :global(html:not(.js)) .polaroid-card {
+      transform: rotate(-2deg) !important;
+    }
+
+    .accent-underline {
+      transform: scaleX(1);
+      transition: none;
+    }
+
+    .pulse-ring,
+    .waveform-path {
+      animation: none;
+    }
+
+    .waveform-path {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+
+    [data-glow-blue],
+    [data-glow-orange],
+    [data-polaroid-layer],
+    [data-pulse-overlay] {
+      transform: none !important;
+    }
+  }
+</style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>("[data-hero]");
+
+  if (hero) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+    const parallaxTargets = {
+      glowBlue: hero.querySelector<HTMLElement>("[data-glow-blue]"),
+      glowOrange: hero.querySelector<HTMLElement>("[data-glow-orange]"),
+      polaroid: hero.querySelector<HTMLElement>("[data-polaroid-layer]"),
+      pulse: hero.querySelector<HTMLElement>("[data-pulse-overlay]"),
+    };
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let parallaxFrame = 0;
+
+    const showParallax = () => {
+      if (reducedMotion.matches || !finePointer.matches) {
+        Object.values(parallaxTargets).forEach((el) => {
+          if (el) el.style.transform = "";
+        });
+        return;
+      }
+
+      if (parallaxTargets.glowBlue) {
+        parallaxTargets.glowBlue.style.transform = `translate3d(${(currentX * -26).toFixed(2)}px, ${(currentY * -22).toFixed(2)}px, 0)`;
+      }
+      if (parallaxTargets.glowOrange) {
+        parallaxTargets.glowOrange.style.transform = `translate3d(${(currentX * 28).toFixed(2)}px, ${(currentY * 24).toFixed(2)}px, 0)`;
+      }
+      if (parallaxTargets.polaroid) {
+        parallaxTargets.polaroid.style.transform = `translate3d(${(currentX * 10).toFixed(2)}px, ${(currentY * 8).toFixed(2)}px, 0)`;
+      }
+      if (parallaxTargets.pulse) {
+        parallaxTargets.pulse.style.transform = `translate3d(${(currentX * 5).toFixed(2)}px, ${(currentY * 4).toFixed(2)}px, 0)`;
+      }
+    };
+
+    const parallaxTick = () => {
+      parallaxFrame = 0;
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+      showParallax();
+
+      if (
+        Math.abs(targetX - currentX) > 0.001 ||
+        Math.abs(targetY - currentY) > 0.001
+      ) {
+        parallaxFrame = requestAnimationFrame(parallaxTick);
+      }
+    };
+
+    const scheduleParallax = () => {
+      if (!parallaxFrame) parallaxFrame = requestAnimationFrame(parallaxTick);
+    };
+
+    hero.addEventListener(
+      "pointermove",
+      (event) => {
+        if (reducedMotion.matches || !finePointer.matches) return;
+        const rect = hero.getBoundingClientRect();
+        targetX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+        targetY = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+        scheduleParallax();
+      },
+      { passive: true },
+    );
+
+    hero.addEventListener(
+      "pointerleave",
+      () => {
+        targetX = 0;
+        targetY = 0;
+        scheduleParallax();
+      },
+      { passive: true },
+    );
+
+    const wrap = hero.querySelector<HTMLElement>("[data-magnetic-wrap]");
+    const cta = hero.querySelector<HTMLElement>("[data-magnetic-cta]");
+
+    if (wrap && cta) {
+      let btnTargetX = 0;
+      let btnTargetY = 0;
+      let btnCurrentX = 0;
+      let btnCurrentY = 0;
+      let btnFrame = 0;
+      const pullStrength = 0.22;
+
+      const btnTick = () => {
+        btnFrame = 0;
+        btnCurrentX += (btnTargetX - btnCurrentX) * 0.16;
+        btnCurrentY += (btnTargetY - btnCurrentY) * 0.16;
+        cta.style.transform = `translate3d(${btnCurrentX.toFixed(2)}px, ${btnCurrentY.toFixed(2)}px, 0)`;
+
+        if (
+          Math.abs(btnTargetX - btnCurrentX) > 0.01 ||
+          Math.abs(btnTargetY - btnCurrentY) > 0.01
+        ) {
+          btnFrame = requestAnimationFrame(btnTick);
         }
-        applyBarState(lineNumber, "live");
-        liveLine = lineNumber;
-      } else if (event.bar !== null && liveLine === lineNumber) {
-        applyBarState(lineNumber, "idle");
-        liveLine = null;
-      }
+      };
 
-      const row = document.createElement("div");
-      row.className =
-        "feed-row flex h-10 items-center gap-3 rounded-[10px] border border-[#E2E8F0] bg-[#FDF7F2] px-3 text-base";
-      row.innerHTML = `
-        <span class="feed-dot h-2 w-2 shrink-0 rounded-full ${toneClassMap[event.tone] || toneClassMap.idle}"></span>
-        <span class="feed-line w-16 shrink-0 font-semibold text-[#1E293B]">${lineNum}</span>
-        <span class="feed-status min-w-0 flex-1 truncate text-[#64748B]">${event.text}</span>
-        <span class="feed-time text-base text-[#64748B] tabular-nums">${timeVal}</span>
-      `;
+      const scheduleBtn = () => {
+        if (!btnFrame) btnFrame = requestAnimationFrame(btnTick);
+      };
 
-      feedEl.prepend(row);
-      while (feedEl.children.length > 4) {
-        feedEl.lastElementChild?.remove();
-      }
-    }, 1900);
+      wrap.addEventListener(
+        "pointermove",
+        (event) => {
+          if (reducedMotion.matches || !finePointer.matches) return;
+          const rect = cta.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+          btnTargetX = (event.clientX - centerX) * pullStrength;
+          btnTargetY = (event.clientY - centerY) * pullStrength;
+          scheduleBtn();
+        },
+        { passive: true },
+      );
+
+      wrap.addEventListener(
+        "pointerleave",
+        () => {
+          btnTargetX = 0;
+          btnTargetY = 0;
+          scheduleBtn();
+        },
+        { passive: true },
+      );
+    }
   }
 </script>

@@ -8,6 +8,7 @@ interface PartnerLogo {
 
 interface Props {
   label?: string;
+  signals?: string[];
   partners?: PartnerLogo[];
 }
 
@@ -20,43 +21,73 @@ const defaultPartners: PartnerLogo[] = [
   { name: 'TruBuyers', src: '/images/truebuyers.webp', width: 180, height: 100 },
 ];
 
-const { label = "Outbound floors running MateDial", partners = defaultPartners } = Astro.props;
+const defaultSignals = [
+  "Registered caller IDs",
+  "Rotation by design",
+  "Floor-wide visibility",
+];
+
+const {
+  label = "Floors running MateDial",
+  signals = defaultSignals,
+  partners = defaultPartners,
+} = Astro.props;
 ---
 
 <section
-  aria-label="Brokerages our users work at"
-  class="overflow-hidden border-y border-[#E2E8F0] bg-[#FFFFFF] py-6"
+  aria-label="Teams and signals"
+  class="border-b border-white/10 bg-brand-ink text-white"
 >
-  <p class="mb-4 px-5 text-center text-lg font-semibold tracking-[0.22em] text-[#64748B] uppercase">
-    {label}
-  </p>
+  <div
+    class="mx-auto flex max-w-360 flex-col gap-6 px-5 py-7 sm:flex-row sm:items-center sm:justify-between sm:gap-8 lg:px-8"
+  >
+    <p
+      class="shrink-0 text-xs font-semibold tracking-[0.22em] text-white/55 uppercase"
+    >
+      {label}
+    </p>
 
-  <div class="overflow-hidden">
-    <div class="animate-marquee flex w-max [--marquee-duration:55s]">
-      <div class="flex shrink-0 items-center gap-12 pr-12 md:gap-16 md:pr-16">
-        {partners.map((partner) => (
-          <img
-            src={partner.src}
-            alt={partner.name}
-            width={partner.width}
-            height={partner.height}
-            loading="lazy"
-            decoding="async"
-            class="max-w-none opacity-60 grayscale transition hover:opacity-90"
-          />
-        ))}
-      </div>
-      <div aria-hidden="true" class="flex shrink-0 items-center gap-20 pr-12 md:gap-16 md:pr-16">
-        {partners.map((partner) => (
-          <img
-            src={partner.src}
-            alt=""
-            width={partner.width}
-            height={partner.height}
-            loading="lazy"
-            decoding="async"
-            class="max-w-none opacity-60 grayscale transition hover:opacity-90 hover:grayscale-0"
-          />
+    <ul class="flex flex-wrap items-center gap-x-5 gap-y-3">
+      {signals.map((signal, index) => (
+        <li class="flex items-center gap-5">
+          <span
+            class="text-xs font-bold tracking-[0.16em] text-white/85 uppercase sm:text-sm"
+          >
+            {signal}
+          </span>
+          {index < signals.length - 1 && (
+            <span aria-hidden="true" class="flex items-center gap-1 text-brand-accent">
+              <span class="h-1.5 w-1.5 rounded-full bg-brand-accent" />
+              <span class="h-px w-5 bg-brand-accent/60" />
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="marquee-pause border-t border-white/10 py-6">
+    <div class="overflow-hidden">
+      <div class="animate-marquee flex w-max [--marquee-duration:64s]">
+        {[0, 1, 2, 3, 4, 5].map((copy) => (
+          <ul
+            aria-hidden={copy !== 0 ? "true" : undefined}
+            class="flex shrink-0 items-center gap-8 pr-8"
+          >
+            {partners.map((partner) => (
+              <li class="flex h-16 shrink-0 items-center justify-center rounded-xl bg-white px-5 sm:px-6">
+                <img
+                  src={partner.src}
+                  alt={copy === 0 ? partner.name : ""}
+                  width={partner.width}
+                  height={partner.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="h-10 w-auto max-w-32 object-contain"
+                />
+              </li>
+            ))}
+          </ul>
         ))}
       </div>
     </div>
